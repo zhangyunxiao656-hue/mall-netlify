@@ -1,27 +1,43 @@
-/* 宝库商城离线缓存：页面网络优先，静态资源缓存优先；订单 API 永不缓存。 */
-const CACHE = 'baoku-v20261226-cleanurl';
-self.addEventListener('install', e => { self.skipWaiting(); });
+/* 宝库商城离线缓存 perf-stability-20261226：弱网先给缓存，API/下载永不缓存。 */
+const CACHE = 'baoku-v20261226-perf';
+const CORE = ['./', 'services', 'samples', 'flow', 'order', 'shop.css?v=20261226f', 'shop.js?v=20261226f', 'detail.css?v=20261226f', 'detail.js?v=20261226f'];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(CORE.map(u => c.add(u)))).then(() => self.skipWaiting()));
+});
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys =>
-    Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+  e.waitUntil(caches.keys()
+    .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
+function cachePut(req, res) {
+  if (!res || !res.ok || res.type !== 'basic') return res;
+  const copy = res.clone();
+  caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+  return res;
+}
+function withTimeout(promise, ms) {
+  return Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))]);
+}
 self.addEventListener('fetch', e => {
-  const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.pathname.includes('/api/') || url.pathname.endsWith('/config.js')) return;
-  if (e.request.mode === 'navigate' || url.pathname.endsWith('.css') || url.pathname.endsWith('.js')) {
-    e.respondWith(fetch(e.request).then(r => {
-      const copy = r.clone();
-      caches.open(CACHE).then(c => c.put(e.request, copy));
-      return r;
-    }).catch(() => caches.match(e.request)));
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+  if (url.pathname.includes('/api/') || url.pathname.endsWith('/config.js')) return;
+  if (/\.(pdf|docx|pptx|xlsx|mp4|dxf|obj|stl|csv|md|py|srt|txt|cs|cpp|h|cir|gbr)$/i.test(url.pathname)
+      && !url.pathname.endsWith('/llms.txt') && !url.pathname.endsWith('/robots.txt')
+      && !url.pathname.endsWith('/security.txt')) return;
+  if (req.mode === 'navigate') {
+    e.respondWith(withTimeout(fetch(req), 2800).then(r => cachePut(req, r))
+      .catch(() => caches.match(req, {ignoreSearch: true})
+        .then(hit => hit || caches.match('./'))
+        .then(hit => hit || fetch(req))));
     return;
   }
-  e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(r => {
-    if (r.ok && url.origin === location.origin) {
-      const copy = r.clone();
-      caches.open(CACHE).then(c => c.put(e.request, copy));
-    }
-    return r;
-  })));
+  const isCode = /\.(css|js)$/.test(url.pathname);
+  e.respondWith(caches.match(req).then(hit => {
+    const network = fetch(req).then(r => cachePut(req, r)).catch(() => hit);
+    if (hit) { e.waitUntil(network.catch(() => {})); return hit; }
+    return isCode ? withTimeout(network, 5000).catch(() => caches.match(req)) : network;
+  }));
 });

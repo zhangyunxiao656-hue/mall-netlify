@@ -1157,3 +1157,23 @@ select option{background:#f6f0e2;color:#191307}
 .auth-box{background:#17131f!important;color:#f5efe4!important}
 .sc-badge{background:#241f33!important;color:#f5efe4!important}
 .showcase{background:#1d1830!important;color:#fff7e6!important}
+
+/* perf-stability-20261226: 流畅优先，保留点击/悬停反馈，停常驻重绘 */
+html{scroll-behavior:smooth}
+body{text-rendering:optimizeLegibility;-webkit-tap-highlight-color:transparent}
+a,button,summary,input,select,textarea{touch-action:manipulation}
+.aurora i,.glow{animation:none!important;filter:none!important;opacity:.16!important}
+.showcase::after,.btn-p::after{animation:none!important}
+.card,.sc-card,.sample{will-change:auto!important;transform-style:flat!important}
+.sc-card>*{transform:none!important}
+.samples .sample,.reviews .review{content-visibility:auto;contain-intrinsic-size:auto 430px}
+.sample-img img,.sample-main img{aspect-ratio:4/3;object-fit:cover}
+@media(max-width:820px){
+ .card,.sc-card,.sample,.panel,.showcase{box-shadow:0 8px 24px rgba(0,0,0,.32)!important}
+ .card:hover,.sc-card:hover,.sample:hover{transform:none!important}
+ .aurora,.glow,.cursor-glow,#heroParticles{display:none!important}
+}
+@media(prefers-reduced-data:reduce){
+ .aurora,.glow,.cursor-glow,#heroParticles{display:none!important}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
