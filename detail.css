@@ -10,7 +10,7 @@ body{background:var(--ink);color:var(--txt);font:16px/1.75 "BK Sans","PingFang S
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 :focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
-nav{position:sticky;top:0;z-index:20;background:rgba(10,9,16,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,164,92,.25)}
+nav{position:sticky;top:0;z-index:20;background:#0a0910;border-bottom:1px solid rgba(201,164,92,.25)}
 .nav-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px}
 .logo{font-family:"BK Serif","Songti SC",serif;font-weight:700;font-size:18px;letter-spacing:.04em;white-space:nowrap}
 .logo b{color:var(--gold2)}
@@ -67,7 +67,7 @@ details p{padding:0 16px 16px;color:#e8dfc9;font-size:14px}
 .dl a:active{transform:scale(.97)}
 footer{max-width:1080px;margin:40px auto 0;padding:20px 16px;color:var(--mut);font-size:13px;border-top:1px solid rgba(201,164,92,.2)}
 footer a{color:var(--gold2);margin-right:14px}
-.sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;max-width:720px;margin:0 auto;background:rgba(20,18,29,.94);backdrop-filter:blur(12px);border:1px solid rgba(201,164,92,.4);border-radius:999px;padding:8px 8px 8px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;max-width:720px;margin:0 auto;background:#14121d;border:1px solid rgba(201,164,92,.4);border-radius:999px;padding:8px 8px 8px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .sticky .s-price{font-family:"BK Serif","Songti SC",serif;font-size:22px;font-weight:700;white-space:nowrap}
 .sticky .s-price small{font-size:12px;color:var(--mut);font-family:"BK Sans",sans-serif}
 .sticky a{background:var(--gold2);color:var(--ink);font-weight:700;border-radius:999px;padding:0 26px;min-height:48px;display:flex;align-items:center;transition:transform .12s ease-out;white-space:nowrap}
@@ -93,3 +93,13 @@ body{color:#f3ecdc}
 /* dark-mode-black-card-20261226: 本站深色设计, 禁浏览器自动反色把米白卡压成黑卡 */
 :root{color-scheme:only dark}
 html{color-scheme:only dark}
+/* solid-no-glass-20261226: 去毛玻璃, 全部表面实色, 底字成对防黑卡 */
+body{background:#0a0910;color:#f3ecdc}
+nav{background:#0a0910!important;color:#f3ecdc!important}
+.sticky{background:#14121d!important;color:#f3ecdc!important}
+.panel,details,.sample-main{background:#14121d!important;color:#f3ecdc!important}
+.panel h3,summary,.sticky .s-price{color:#fff7e6!important}
+.panel li,details p,.sample-main figcaption{color:#e8dfc9!important;opacity:1!important}
+.buy-card,.tier{background:#f7f1e3!important;color:#241f16!important}
+.buy-card h1,.tier .t-name,.tier .t-price,.buy-card .price{color:#241f16!important}
+.buy-card .tag,.buy-card .trust,.tier p{color:#5c5340!important}

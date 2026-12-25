@@ -1,5 +1,5 @@
 /* 宝库商城离线缓存：页面网络优先，静态资源缓存优先；订单 API 永不缓存。 */
-const CACHE = 'baoku-v20261226-blackcard';
+const CACHE = 'baoku-v20261226-solid';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys =>
