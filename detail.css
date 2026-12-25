@@ -123,3 +123,9 @@ a,button,summary,input,select,textarea{touch-action:manipulation}
  .aurora,.glow,.cursor-glow,#heroParticles{display:none!important}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* footer-scale-20261226 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,video{max-width:100%;height:auto}
+footer{line-height:1.7;letter-spacing:normal;box-sizing:border-box}
+footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:18px;white-space:nowrap;line-height:1.4}
