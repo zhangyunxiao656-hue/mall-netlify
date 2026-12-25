@@ -1,0 +1,8 @@
+* LED constant-current driver sample (sample, not a client case)
+V1 IN 0 DC 12
+U1 IN OUT DRIVER
+R1 OUT 0 10
+D1 OUT 0 LED
+.model LED D(IS=1e-14 RS=2)
+.op
+.end
