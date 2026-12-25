@@ -27,7 +27,7 @@
     var card=t.closest?t.closest('[data-order]'):null;
     if(card&&page!=='order.html'){
       ev.preventDefault();ev.stopPropagation();
-      location.href='order.html#order-'+card.getAttribute('data-order');return;
+      location.href=['service-resume.html','service-translation.html','service-paper.html','service-ppt.html','service-design.html','service-cad.html','service-video.html','service-circuit.html','service-website.html','service-model3d.html','service-unity.html','service-ue.html'][+card.getAttribute('data-order')]||'services.html';return;
     }
     var a=t.closest?t.closest('a[href^="#order"]'):null;
     if(a&&page!=='order.html'){
@@ -51,6 +51,7 @@ var SERVICES=[
  {name:"Unity 开发",cat:"开发",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6 8h12a4 4 0 0 1 4 4c0 2-2 4-4 3l-2-2H8l-2 2c-2 1-4-1-4-3a4 4 0 0 1 4-4z M8 11v4 M6 13h4 M16 11h.1 M18 13h.1'/></svg>",bg:"#f3eaff",price:120,unit:"元起",desc:"场景与交互实现，可运行演示。",tags:["可演示"]},
  {name:"UE 开发",cat:"开发",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 4h14v16H5z M9 16V8l6 8V8'/></svg>",bg:"#fff3e0",price:150,unit:"元起",desc:"场景搭建与蓝图逻辑，画面质感拉满。",tags:["蓝图"]}
 ];
+var DETAIL_PAGES=['service-resume.html', 'service-translation.html', 'service-paper.html', 'service-ppt.html', 'service-design.html', 'service-cad.html', 'service-video.html', 'service-circuit.html', 'service-website.html', 'service-model3d.html', 'service-unity.html', 'service-ue.html'];
 var CATS=["全部","文档","设计","工程","开发"];
 var grid=document.getElementById("grid"),sel=document.getElementById("svc"),filters=document.getElementById("filters");
 var curCat="全部";var curSort="hot",onlyFav=false;var FAVS=[];try{FAVS=JSON.parse(localStorage.getItem("baoku-favs")||"[]")}catch(e){}
@@ -71,19 +72,19 @@ function render(cat){
       "<div class='price-row'><div class='price'>¥"+s.price+" <small>"+s.unit+"</small></div></div>";
     var b=document.createElement("button");b.className="buy";b.textContent=s.auto?"立即购买":"下单";b.setAttribute("aria-label","下单"+s.name);
     b.onclick=function(ev){ev.stopPropagation();goOrder(i)};
-    d.setAttribute("role","button");d.setAttribute("tabindex","0");d.setAttribute("aria-label","查看并下单"+s.name+"，¥"+s.price+s.unit);
-    d.onclick=function(){goOrder(i)};
-    d.onkeydown=function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();goOrder(i)}};
+    d.setAttribute("role","button");d.setAttribute("tabindex","0");d.setAttribute("aria-label","查看详情"+s.name+"，¥"+s.price+s.unit);
+    d.onclick=function(){location.href=DETAIL_PAGES[i]};
+    d.onkeydown=function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();location.href=DETAIL_PAGES[i]}};
     d.querySelector(".price-row").appendChild(b);
     var fb=document.createElement("button");fb.className="fav-btn";fb.type="button";fb.textContent="★";fb.setAttribute("aria-label","收藏"+s.name);fb.setAttribute("aria-pressed",FAVS.indexOf(i)>=0?"true":"false");
     fb.onclick=function(ev){ev.stopPropagation();var k=FAVS.indexOf(i);if(k>=0)FAVS.splice(k,1);else FAVS.push(i);try{localStorage.setItem("baoku-favs",JSON.stringify(FAVS))}catch(e){}render(curCat)};
     d.appendChild(fb);
     var sh=document.createElement("button");sh.className="buy share-btn";sh.type="button";sh.textContent="分享";
-    sh.onclick=function(ev){ev.stopPropagation();var url=location.origin+location.pathname+"#order-"+i;if(navigator.clipboard)navigator.clipboard.writeText(url);sh.textContent="已复制";setTimeout(function(){sh.textContent="分享"},1500)};
+    sh.onclick=function(ev){ev.stopPropagation();var url=location.origin+location.pathname.replace(/[^/]*$/,DETAIL_PAGES[i]);if(navigator.clipboard)navigator.clipboard.writeText(url);sh.textContent="已复制";setTimeout(function(){sh.textContent="分享"},1500)};
     d.querySelector(".price-row").appendChild(sh);grid.appendChild(d);
   });
   var meta=document.getElementById("searchMeta");
-  if(meta)meta.textContent="找到 "+shown+" 项"+(curCat!=="全部"?"（"+curCat+"类）":"")+(q?"（含搜索）":"")+"，点卡片直接下单";
+  if(meta)meta.textContent="找到 "+shown+" 项"+(curCat!=="全部"?"（"+curCat+"类）":"")+(q?"（含搜索）":"")+"，点卡片看详情";
   if(!shown)grid.innerHTML="<div class='empty'><b>没找到这个服务</b><p>换个词试试，或直接下单写需求，我们核对能不能做。</p><button class='btn btn-s' type='button' id='searchReset'>查看全部12项</button></div>";
   var rb=document.getElementById("searchReset");
   if(rb)rb.onclick=function(){document.getElementById("search").value="";document.querySelectorAll("#filters .chip").forEach(function(x,j){x.classList.toggle("on",j===0);x.setAttribute("aria-pressed",j===0?"true":"false")});render("全部");document.getElementById("search").focus()};
@@ -210,6 +211,7 @@ function showOrder(i){
   document.getElementById("homeExtra").classList.add("view-hidden");
   var ov=document.getElementById("orderView");ov.classList.remove("view-hidden");
   ov.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in")});
+  try{var tv=sessionStorage.getItem("baoku-tier");if(tv){var te=document.getElementById("tier");for(var k=0;k<te.options.length;k++)if(te.options[k].value===tv)te.selectedIndex=k;}}catch(e){}
   document.title=SERVICES[sel.selectedIndex].name+"下单，宝库接单";
   window.scrollTo(0,0);
   document.getElementById("ordName").focus({preventScroll:true});
@@ -1007,4 +1009,21 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
  var top=document.getElementById("toTop");
  if(top){var on=function(){top.classList.toggle("bk-show",window.scrollY>600)};
    window.addEventListener("scroll",on,{passive:true});on();}
+})();
+
+/* click-anim-20261226 */
+(function(){
+ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var SEL=".btn,.buy,.chip,.nav-cta,.back-btn,.page-entry,.sample-links a,.sticky-cta a,.nav-links a,.card,.sample,.sc-card,summary";
+ document.addEventListener("pointerdown",function(e){
+  if(e.button!==undefined&&e.button!==0)return;
+  var t=e.target.closest?e.target.closest(SEL):null;
+  if(!t||t.disabled||t.closest("#xmFab"))return;
+  var r=t.getBoundingClientRect();if(!r.width)return;
+  var d=Math.max(r.width,r.height)*2.2,s=document.createElement("span");
+  s.className="bk-ripple";s.setAttribute("aria-hidden","true");
+  s.style.width=s.style.height=d+"px";
+  s.style.left=(e.clientX-r.left)+"px";s.style.top=(e.clientY-r.top)+"px";
+  t.appendChild(s);setTimeout(function(){s.remove()},700);
+ },{passive:true});
 })();

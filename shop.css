@@ -1086,3 +1086,13 @@ input,select,textarea{border-radius:12px!important;font-size:16px!important}
  .filters{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px!important;flex-wrap:nowrap!important;overflow:visible!important;width:100%;padding:2px 0 6px!important}
  .filters .chip{min-width:0;padding:0 2px!important;font-size:14px;white-space:nowrap}
 }
+
+/* click-anim-20261226: 统一点击反馈 按下缩放+涟漪+弹簧回弹 */
+.btn,.buy,.chip,.nav-cta,.back-btn,.page-entry,.sample-links a,.sticky-cta a,.nav-links a,summary{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease,background-color .25s ease,color .25s ease,border-color .25s ease}
+.card,.sample,.sc-card{position:relative;-webkit-tap-highlight-color:transparent;transition:transform .5s cubic-bezier(.34,1.4,.64,1),box-shadow .35s ease,border-color .35s ease}
+.btn:active,.buy:active,.chip:active,.nav-cta:active,.back-btn:active,.sticky-cta a:active{transform:scale(.955);transition-duration:.09s;filter:brightness(1.12)}
+.page-entry:active,.sample-links a:active,.nav-links a:active{transform:scale(.97);transition-duration:.09s}
+.card:active,.sample:active,.sc-card:active{transform:scale(.985);transition-duration:.1s}
+.bk-ripple{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(230,200,135,.55) 0%,rgba(230,200,135,.25) 45%,transparent 70%);transform:translate(-50%,-50%) scale(0);animation:bkRipple .65s ease-out forwards;z-index:2}
+@keyframes bkRipple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bk-ripple{display:none}.btn:active,.buy:active,.chip:active,.card:active,.sample:active,.sc-card:active{transform:none;filter:none}}
