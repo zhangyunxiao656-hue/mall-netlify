@@ -1,13 +1,15 @@
+/* clean-url-20261226: 旧 .html 网址跳干净路径 */
+(function(){if(/\.html$/.test(location.pathname)){var p=location.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'');location.replace(p+location.search+location.hash);}})();
 
 /* multipage-router-20261226 */
 (function(){
-  var page=(location.pathname.split('/').pop()||'index.html');
-  var map={'#services':'services.html','#samples':'samples.html','#flow':'flow.html',
-    '#acceptance':'flow.html#acceptance','#paykey':'flow.html#paykey','#faq':'flow.html#faq',
-    '#expand':'services.html#expand','#bundles':'services.html#bundles',
-    '#myorders':'order.html#myorders','#reviews':'samples.html#reviews','#admin':'order.html#admin'};
+  var page=(location.pathname.split('/').pop()||'').replace(/\.html$/,'');
+  var map={'#services':'services','#samples':'samples','#flow':'flow',
+    '#acceptance':'flow#acceptance','#paykey':'flow#paykey','#faq':'flow#faq',
+    '#expand':'services#expand','#bundles':'services#bundles',
+    '#myorders':'order#myorders','#reviews':'samples#reviews','#admin':'order#admin'};
   var h=location.hash||'';
-  if(h.indexOf('#order')===0 && page!=='order.html'){location.replace('order.html'+h);return;}
+  if(h.indexOf('#order')===0 && page!=='order'){location.replace('order'+h);return;}
   if(map[h] && map[h].split('#')[0]!==page){location.replace(map[h]);return;}
   try{
     var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
@@ -18,20 +20,20 @@
     }
   }catch(e){}
   window.addEventListener('hashchange',function(){
-    if((location.hash||'').indexOf('#order')===0&&page!=='order.html')
-      location.href='order.html'+location.hash;
+    if((location.hash||'').indexOf('#order')===0&&page!=='order')
+      location.href='order'+location.hash;
   });
   document.addEventListener('click',function(ev){
-    if(ev.target&&ev.target.id==='backBtn'){ev.preventDefault();ev.stopPropagation();location.href='services.html';return;}
+    if(ev.target&&ev.target.id==='backBtn'){ev.preventDefault();ev.stopPropagation();location.href='services';return;}
     var t=ev.target;
     var card=t.closest?t.closest('[data-order]'):null;
-    if(card&&page!=='order.html'){
+    if(card&&page!=='order'){
       ev.preventDefault();ev.stopPropagation();
-      location.href=['service-resume.html','service-translation.html','service-paper.html','service-ppt.html','service-design.html','service-cad.html','service-video.html','service-circuit.html','service-website.html','service-model3d.html','service-unity.html','service-ue.html'][+card.getAttribute('data-order')]||'services.html';return;
+      location.href=['service-resume','service-translation','service-paper','service-ppt','service-design','service-cad','service-video','service-circuit','service-website','service-model3d','service-unity','service-ue'][+card.getAttribute('data-order')]||'services';return;
     }
     var a=t.closest?t.closest('a[href^="#order"]'):null;
-    if(a&&page!=='order.html'){
-      ev.preventDefault();location.href='order.html'+a.getAttribute('href');
+    if(a&&page!=='order'){
+      ev.preventDefault();location.href='order'+a.getAttribute('href');
     }
   },true);
 })();
@@ -51,7 +53,7 @@ var SERVICES=[
  {name:"Unity 开发",cat:"开发",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6 8h12a4 4 0 0 1 4 4c0 2-2 4-4 3l-2-2H8l-2 2c-2 1-4-1-4-3a4 4 0 0 1 4-4z M8 11v4 M6 13h4 M16 11h.1 M18 13h.1'/></svg>",bg:"#f3eaff",price:120,unit:"元起",desc:"场景与交互实现，可运行演示。",tags:["可演示"]},
  {name:"UE 开发",cat:"开发",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 4h14v16H5z M9 16V8l6 8V8'/></svg>",bg:"#fff3e0",price:150,unit:"元起",desc:"场景搭建与蓝图逻辑，画面质感拉满。",tags:["蓝图"]}
 ];
-var DETAIL_PAGES=['service-resume.html', 'service-translation.html', 'service-paper.html', 'service-ppt.html', 'service-design.html', 'service-cad.html', 'service-video.html', 'service-circuit.html', 'service-website.html', 'service-model3d.html', 'service-unity.html', 'service-ue.html'];
+var DETAIL_PAGES=['service-resume', 'service-translation', 'service-paper', 'service-ppt', 'service-design', 'service-cad', 'service-video', 'service-circuit', 'service-website', 'service-model3d', 'service-unity', 'service-ue'];
 var CATS=["全部","文档","设计","工程","开发"];
 var grid=document.getElementById("grid"),sel=document.getElementById("svc"),filters=document.getElementById("filters");
 var curCat="全部";var curSort="hot",onlyFav=false;var FAVS=[];try{FAVS=JSON.parse(localStorage.getItem("baoku-favs")||"[]")}catch(e){}
