@@ -2,29 +2,33 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<script>/* clean-url-20261226 */if(/\.html$/.test(location.pathname)){location.replace(location.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'')+location.search+location.hash);}</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>服务条款｜宝库接单</title>
 <meta name="description" content="宝库接单服务条款：先报价后付款，定金比例以报价单为准，修改档位1/3/5次，未开始全额退、看样不满意退70%，交付后7天可重发。">
 <meta name="theme-color" content="#0a0910">
+<meta name="color-scheme" content="only dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2224%22%20fill%3D%22%230a0910%22%2F%3E%3Cpath%20d%3D%22M18%2082V42a32%2032%200%200%201%2064%200v40H68V42a18%2018%200%200%200-36%200v40Z%22%20fill%3D%22%23e6c887%22%2F%3E%3Cpath%20d%3D%22M50%2038l11%2014-11%2014-11-14Z%22%20fill%3D%22%23fff7e6%22%2F%3E%3C%2Fsvg%3E">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;color:#f5efe4;background:radial-gradient(1100px 600px at 85% -10%,#2a2140 0,transparent 55%),radial-gradient(900px 500px at 0 20%,#1d1830 0,transparent 50%),#0a0910;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+body{margin:0;color:#f5efe4;background:radial-gradient(1100px 600px at 85% -10%,#2a2140 0,transparent 55%),radial-gradient(900px 500px at 0 20%,#1d1830 0,transparent 50%),#0a0910;font-family:var(--bk-sans);line-height:1.75;-webkit-font-smoothing:antialiased}
 a{color:#e6c887;text-decoration:none}a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid #e6c887;outline-offset:3px;border-radius:6px}
 .wrap{max-width:920px;margin:0 auto;padding:0 20px 72px}
-nav{position:sticky;top:0;z-index:10;background:rgba(10,9,16,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(230,200,135,.16)}
+nav{position:sticky;top:0;z-index:10;background:#0a0910;border-bottom:1px solid rgba(230,200,135,.16)}
 .nav-in{max-width:920px;margin:0 auto;padding:14px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.brand{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:20px;font-weight:700;color:#f5efe4;letter-spacing:.06em;margin-right:auto}
+.brand{font-family:var(--bk-serif);font-size:20px;font-weight:700;color:#f5efe4;letter-spacing:.06em;margin-right:auto}
 .brand b{color:#e6c887}
 nav a{color:#cfc4ab;font-size:14px}nav a[aria-current]{color:#e6c887;font-weight:700}
 .hero{padding:56px 0 10px}
 .kicker{color:#c9a45c;letter-spacing:.32em;font-size:12px;text-transform:uppercase}
-h1{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:clamp(32px,6vw,48px);line-height:1.25;margin:12px 0 14px;font-weight:700}
+h1{font-family:var(--bk-serif);font-size:clamp(32px,6vw,48px);line-height:1.25;margin:12px 0 14px;font-weight:700}
 .lede{color:#b8ad94;font-size:17px;max-width:42em;margin:0}
 .rule{height:1px;background:linear-gradient(90deg,#c9a45c,rgba(230,200,135,.12),transparent);margin:34px 0}
 .card{background:rgba(255,255,255,.045);border:1px solid rgba(230,200,135,.18);border-radius:20px;padding:26px 28px;margin:18px 0;box-shadow:0 30px 70px rgba(0,0,0,.35)}
-h2{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:23px;margin:0 0 12px;color:#fff7e6}
+h2{font-family:var(--bk-serif);font-size:23px;margin:0 0 12px;color:#fff7e6}
 h3{font-size:16px;margin:20px 0 6px;color:#e6c887}
 p,li{color:#d8cfb8}ul,ol{padding-left:1.3em;margin:8px 0}li{margin:6px 0}
 strong{color:#fff7e6}.mut{color:#9a917f;font-size:14px}
@@ -33,7 +37,7 @@ table{width:100%;border-collapse:collapse;margin:10px 0}th,td{text-align:left;pa
 .steps{counter-reset:s;list-style:none;padding:0}
 .steps li{counter-increment:s;position:relative;padding:14px 0 14px 58px;border-bottom:1px solid rgba(230,200,135,.12);margin:0}
 .steps li:last-child{border-bottom:0}
-.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:38px;height:38px;border:1px solid rgba(230,200,135,.45);border-radius:50%;display:grid;place-items:center;color:#e6c887;font-family:"Songti SC",serif;font-size:17px;background:rgba(230,200,135,.06)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:38px;height:38px;border:1px solid rgba(230,200,135,.45);border-radius:50%;display:grid;place-items:center;color:#e6c887;font-family:var(--bk-serif);font-size:17px;background:rgba(230,200,135,.06)}
 .steps b{display:block;color:#fff7e6;font-size:16px}
 label{display:block;font-size:14px;color:#cfc4ab;margin:16px 0 6px}
 input,textarea,select{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(230,200,135,.28);border-radius:12px;color:#f5efe4;padding:13px 15px;font:inherit}
@@ -47,39 +51,58 @@ summary{cursor:pointer;color:#fff7e6;font-weight:600}details p{margin:10px 0 2px
 footer{border-top:1px solid rgba(230,200,135,.16);margin-top:48px;padding-top:26px;color:#9a917f;font-size:14px}
 .foot-links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px}
 @media(max-width:640px){.card{padding:20px}th{white-space:normal}.btn-s{margin-left:0}}
+/*detail-audit2-nav*/@media(max-width:720px){nav .nav-in,nav{display:flex;flex-wrap:nowrap!important;gap:8px;align-items:center}nav .nav-in{overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap;font-size:12.5px;letter-spacing:0!important}nav .brand{font-size:15px}table th{white-space:nowrap;width:4.6em;text-align:left;vertical-align:top}table{width:100%;table-layout:auto}}</style>
+<link rel="canonical" href="https://baoku.cc.cd/terms"><meta property="og:type" content="website"><meta property="og:url" content="https://baoku.cc.cd/terms"><meta property="og:image" content="https://baoku.cc.cd/og.png">
+<style id="bk-typography">
+@font-face{font-family:"BK Serif";src:url("fonts/bk-serif-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"BK Sans";src:url("fonts/bk-sans-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"BK Sans";src:url("fonts/bk-sans-700.woff2") format("woff2");font-weight:600 800;font-style:normal;font-display:swap}
+:root{--bk-serif:"BK Serif","Songti SC","STSong","Noto Serif SC",serif;--bk-sans:"BK Sans","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body{font-family:var(--bk-sans)!important;font-size:16px;line-height:1.75;letter-spacing:.012em;font-feature-settings:"kern" 1,"liga" 1}
+h1,h2{font-family:var(--bk-serif)!important;font-weight:700;letter-spacing:.02em;line-height:1.18;text-wrap:balance}
+h1{letter-spacing:.03em}
+h3{font-family:var(--bk-serif)!important;font-weight:700;letter-spacing:.015em;line-height:1.3}
+p,li{line-height:1.8;text-wrap:pretty}
+button,input,select,textarea{font-family:var(--bk-sans)!important;letter-spacing:.02em}
+button{font-weight:600}
+.price,.ord-price{font-family:var(--bk-serif)!important;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+nav a{letter-spacing:.08em}
+::selection{background:rgba(201,164,92,.35)}
 </style>
+
 </head>
-<body>
-<nav><div class="nav-in"><a class="brand" href="index.html">宝库<b>接单</b></a><a href="index.html">首页</a><a href="status.html">订单状态</a><a href="help.html">帮助中心</a><a href="privacy.html">隐私说明</a><a href="terms.html" aria-current="page">服务条款</a><a href="en.html">English</a></div></nav>
+<body><noscript><p style="padding:16px;text-align:center">请启用 JavaScript。</p></noscript>
+<nav><div class="nav-in"><a class="brand" href="./">宝库<b>接单</b></a><a href="./">首页</a><a href="status">订单状态</a><a href="help">帮助中心</a><a href="privacy">隐私说明</a><a href="terms" aria-current="page">服务条款</a></div></nav>
 <main class="wrap">
-<header class="hero"><div class="kicker">Terms</div><h1>服务条款</h1><p class="lede">下单前请先看这一页：怎么报价、定金怎么付、能改几次、怎么退款、哪些活不接。规则先讲清，再开工。</p></header>
+<header class="hero"><h1>服务条款</h1><p class="lede"></p></header>
 <div class="rule"></div>
 
 <section class="card"><h2>先报价，后付款</h2>
 <ul>
-<li>首页价格为<strong>起步价</strong>。字数、页数、复杂度、加急都会影响报价。</li>
-<li>提交订单<strong>不等于付款</strong>：我们先核对需求、确认能否在你的截止时间前完成，再给你一口确认的报价；你确认后才付款开工。赶不上会提前说，不硬接。</li>
+<li>首页价格为<strong>起步价</strong>，复杂/加急另报。</li>
+<li>提交订单<strong>不等于付款</strong>，确认报价后再付。赶不上提前说。</li>
 <li>同一笔重复提交只生成一个订单号，不会重复扣款。</li>
 </ul></section>
 
 <section class="card"><h2>定金与尾款</h2>
 <table>
-<tr><th>定金</th><td>建议为报价的 <strong>50%</strong>，但这只是建议比例，<strong>待确认、以报价单为准</strong>。报价单上写多少，就按多少付；没写清之前不要付款。</td></tr>
+<tr><th>定金</th><td>建议为报价的 <strong>50%</strong>，<strong>待确认、以报价单为准</strong>。</td></tr>
 <tr><th>开工</th><td>定金到账后开工。</td></tr>
 <tr><th>尾款</th><td>验收确认后付尾款（定金抵扣）。尾款到账分毫不差才生成密钥，填密钥解锁无水印交付。</td></tr>
 </table>
-<p class="mut">付款方式与收款码以客服在报价时给出的为准；金额对不上时先联系客服微信 <span class="wx">Z_Z_LOVE_Z_Z</span> 核对，不要自行改金额重试。</p></section>
+<p class="mut">金额对不上找小墨，不要改金额重试。</p></section>
 
 <section class="card"><h2>修改次数（按档位）</h2>
 <table>
 <tr><th>基础档</th><td>含修改 <strong>1 次</strong></td></tr>
 <tr><th>进阶档</th><td>含修改 <strong>3 次</strong></td></tr>
-<tr><th>旗舰档</th><td>含修改 <strong>5 次</strong></td></tr>
+<tr><th>精修档</th><td>含修改 <strong>5 次</strong></td></tr>
 </table>
 <ul>
-<li>你选的档位和包含的修改次数，以报价单写明的为准。</li>
-<li>每次修改后重新发新版预览，再由你确认。</li>
-<li>需求大改（换题、换方向、大幅增加内容）另行报价，不硬塞进原订单。</li>
+
+
+<li>需求大改另行报价。</li>
 </ul></section>
 
 <section class="card"><h2>退款规则</h2>
@@ -88,31 +111,31 @@ footer{border-top:1px solid rgba(230,200,135,.16);margin-top:48px;padding-top:26
 <tr><th>看样不满意</th><td>退 <strong>70%</strong>，且不付尾款</td></tr>
 <tr><th>交付不合格</th><td>按比例退</td></tr>
 </table>
-<p>退款联系客服微信 <span class="wx">Z_Z_LOVE_Z_Z</span>，提供订单号核对后处理。</p></section>
+<p>退款原路退回。</p></section>
 
 <section class="card"><h2>验收与交付</h2>
 <ul>
 <li>先看带水印预览再确认：文档 / PPT 看带水印 PDF 逐页核对；设计 / 3D 看带水印图；视频看带水印低清版；网站 / 开发用临时链接实测。</li>
-<li>确认后付尾款，到账即发无水印源文件加 PDF，并按交付清单逐项核对格式、字数与完整性。</li>
-<li><strong>交付后文件保留 7 天，期间可重发。</strong>请在 7 天内下载并自行备份；过期后不保证还能重发。</li>
+<li>确认后付尾款，发无水印源文件。</li>
+<li><strong>交付后文件保留 7 天，期间可重发。</strong>请及时下载备份。</li>
 </ul></section>
 
 <section class="card"><h2>不接的活</h2>
-<div class="note">以下需求不接，请不要下单：<strong>代写、代考、伪造材料（假证明、假数据、假签名等）、刷量刷粉刷好评</strong>，以及其他违法违规用途。</div>
-<p>论文类服务是辅导性质：选题思路、结构梳理、格式排版、查重降重指导等，具体范围在报价时逐项确认。</p></section>
+<div class="note">不接：<strong>代写、代考、伪造材料（假证明、假数据、假签名等）、刷量刷粉刷好评</strong>。</div>
+<p>论文只做辅导和排版。</p></section>
 
 <section class="card"><h2>其他约定</h2>
 <ul>
-<li>请如实说明需求、截止时间和交付格式；需求不清时我们会先问清再报价。</li>
-<li>你提供的素材请确保有权使用；因素材侵权引起的纠纷由提供方负责。</li>
-<li>条款如有更新，以本页最新版本为准；已确认的订单按报价单当时的约定执行。</li>
+<li>需求不清先问清。</li>
+<li>素材须有权使用。</li>
+<li>已确认订单按报价单执行。</li>
 </ul>
-<p>下单流程细节见<a href="help.html">帮助中心</a>，信息处理见<a href="privacy.html">隐私说明</a>。</p></section>
+<p>下单流程细节见<a href="help">帮助中心</a>，信息处理见<a href="privacy">隐私说明</a>。</p></section>
 
 <footer>
-<div class="foot-links"><a href="index.html">首页</a><a href="status.html">订单状态</a><a href="help.html">帮助中心</a><a href="privacy.html">隐私说明</a><a href="terms.html">服务条款</a><a href="en.html">English</a></div>
-<p>宝库接单 · 作业与设计服务。客服微信：<span class="wx">Z_Z_LOVE_Z_Z</span>（下单、付款、密钥问题找客服）。先报价后付款，交付逐项核验，未开始全额退。</p>
+<div class="foot-links"><a href="./">首页</a><a href="status">订单状态</a><a href="help">帮助中心</a><a href="privacy">隐私说明</a><a href="terms">服务条款</a></div>
+<p>宝库接单</p>
 </footer>
 </main>
-</body>
+<section><h2>订单与交付</h2><p>先报价确认再付款。付款金额带尾数、备注写订单号，30分钟内付；到账分毫不差才发交付密钥，一单一把、用过作废。资料原件、预览、验收、交付都在网页订单里完成。单个文件不超过3MB，大文件拆分或压缩。</p></section></body>
 </html>
