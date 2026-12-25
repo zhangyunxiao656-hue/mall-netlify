@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Baoku Studio — Documents, Design & Development Services</title>
 <meta name="description" content="Resume, translation, slides, design, CAD, video, PCB, websites, 3D, Unity and Unreal services. Transparent CNY starting prices, quote first, pay after confirmation.">
@@ -46,7 +48,7 @@ footer{color:var(--mut);border-top:1px solid var(--line);margin-top:60px;padding
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Baoku Studio","url":"https://zhangyunxiao656-hue.github.io/mall-netlify/en.html","inLanguage":"en"}</script>
 </head>
-<body>
+<body><noscript><p style="padding:16px;text-align:center">未启用 JavaScript：请加客服微信 Z_Z_LOVE_Z_Z 咨询下单。</p></noscript>
 <nav aria-label="Main"><div class="nav">
 <a class="logo" href="./"><b>Baoku</b> Studio</a>
 <div class="links"><a href="#services">Services</a><a href="#samples">Samples</a><a href="#how">How it works</a><a href="#pay">Payment</a><a href="#faq">FAQ</a><a class="lang" href="./" hreflang="zh-CN">中文</a><a class="cta" href="#order">Get a quote</a></div>
@@ -100,7 +102,7 @@ footer{color:var(--mut);border-top:1px solid var(--line);margin-top:60px;padding
 <label for="req">Brief</label><textarea id="req" required placeholder="Goal, materials you have, length or size, style references, must-haves..."></textarea>
 <button class="btn" type="submit">Generate brief to copy</button>
 <pre id="out" hidden></pre>
-<p class="note">This form runs entirely in your browser and stores nothing. Copy the generated brief and send it to WeChat <b>Z_Z_LOVE_Z_Z</b>; we confirm the quote before any payment.</p>
+<p class="note">This form runs entirely in your browser and stores nothing. Copy the generated brief and send it to WeChat <b>Z_Z_LOVE_Z_Z</b>; we confirm the quote before any payment. Your contact is used only for delivery communication, never sold. See our <a href="privacy.html">Privacy notice</a> (Chinese, with English summary).</p>
 </form></section>
 
 <section id="faq"><h2>FAQ</h2>
@@ -110,7 +112,7 @@ footer{color:var(--mut);border-top:1px solid var(--line);margin-top:60px;padding
 <details><summary>What if I do not like the preview?</summary><p>Request revisions within your plan (basic 1, standard 3, premium 5), or reject at preview stage for a 70% refund without paying the balance.</p></details>
 <details><summary>Is my contact information public?</summary><p>No. It is used only for delivery communication and never displayed publicly.</p></details>
 </section>
-<footer>Baoku Studio · WeChat Z_Z_LOVE_Z_Z · Working time zone Asia/Shanghai (UTC+8) · <a href="./">中文版</a></footer>
+<footer>Baoku Studio · WeChat Z_Z_LOVE_Z_Z · Working time zone Asia/Shanghai (UTC+8) · <a href="privacy.html">Privacy</a> · <a href="./">中文版</a></footer>
 </main>
 <script>
 var SERVICES=[
