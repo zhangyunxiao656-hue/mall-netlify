@@ -85,7 +85,7 @@ function render(cat){
     b.onclick=function(ev){ev.stopPropagation();goOrder(i)};
     d.setAttribute("role","button");d.setAttribute("tabindex","0");d.setAttribute("aria-label","查看详情"+s.name+"，¥"+s.price+s.unit);
     d.onclick=function(){location.href=DETAIL_PAGES[i]};
-    d.onkeydown=function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();location.href=DETAIL_PAGES[i]}};
+    d.onkeydown=function(ev){if(ev.target!==d)return;if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();location.href=DETAIL_PAGES[i]}};
     d.querySelector(".price-row").appendChild(b);
     var fb=document.createElement("button");fb.className="fav-btn";fb.type="button";fb.textContent="★";fb.setAttribute("aria-label","收藏"+s.name);fb.setAttribute("aria-pressed",FAVS.indexOf(i)>=0?"true":"false");
     fb.onclick=function(ev){ev.stopPropagation();var k=FAVS.indexOf(i);if(k>=0)FAVS.splice(k,1);else FAVS.push(i);try{localStorage.setItem("baoku-favs",JSON.stringify(FAVS))}catch(e){}render(curCat)};
@@ -168,6 +168,8 @@ document.getElementById("orderBtn").onclick=function(){
   var audVal=document.getElementById("audience").value,sceneVal=document.getElementById("scene").value.trim();
   var brief="提交简报\n身份/场景："+audVal+(sceneVal?"（"+sceneVal+"）":"")+"\n服务："+s.name+"（¥"+s.price+s.unit+"，起步价待确认）\n档位："+tier+"\n交付格式："+fmt+"\n科目/主题："+subject+"\n截止时间："+(document.getElementById("deadline").value||"未填")+"\n联系方式："+contact+"\n需求："+req+"\n资料清单："+matBrief()+(dep?("\n定金试算：报价 ¥"+dep.quote.toFixed(2)+"，50% 定金 ¥"+dep.deposit.toFixed(2)+"，尾款 ¥"+dep.rest.toFixed(2)+"（以报价单为准）"):"")+"\n原件在网页提交，并备注订单号。";
   var box=document.getElementById("result");box.style.display="block";
+  var __bt=req.toLowerCase().replace(/\s/g,""),__banned=["代写","代考","降重","降ai","刷粉","刷单","伪造","破解账号","绕过验证码"];
+  for(var __bi=0;__bi<__banned.length;__bi++){if(__bt.indexOf(__banned[__bi])>-1){box.style.background="#fff6e8";box.style.borderColor="#ffb020";box.textContent="这类需求我们不接：代写、代考、降重、刷量、伪造、破解都不做。可以改成辅导、排版、润色或讲解需求再提交。";document.getElementById("req").focus();return}}
   function warn(msg){box.style.background="#fff6e8";box.style.borderColor="#ffb020";box.textContent=msg}
   ["subject","contact","req","deadline"].forEach(function(id){document.getElementById(id).classList.remove("err")});
   if(document.getElementById("hp").value){return}
@@ -177,8 +179,8 @@ document.getElementById("orderBtn").onclick=function(){
   if(contact&&contact.length<5)document.getElementById("contact").classList.add("err");
   var dlVal=document.getElementById("deadline").value;
   if(dlVal&&new Date(dlVal).getTime()<Date.now()){document.getElementById("deadline").classList.add("err");warn("截止时间已经过了，改一个未来的时间再提交。");document.getElementById("deadline").focus();return}
-  if(!subject||contact.length<5||req.length<20){warn("还差必填项：科目填好、联系方式至少5位、需求说明写够 20 字，报价才准。");var fe=document.querySelector(".err");if(fe){fe.setAttribute("aria-invalid","true");fe.focus()}return}
-  var key=s.name+"|"+subject+"|"+contact+"|"+req;
+  if(!subject||contact.length<5||req.length<20||!dlVal){if(!dlVal)document.getElementById("deadline").classList.add("err");warn("还差必填项：科目填好、截止时间选好、联系方式至少5位、需求说明写够 20 字，报价才准。");var fe=document.querySelector(".err");if(fe){fe.setAttribute("aria-invalid","true");fe.focus()}return}
+  var key=s.name+"|"+tier+"|"+fmt+"|"+(document.getElementById("deadline").value||"")+"|"+subject+"|"+contact+"|"+req;
   if(submitted[key]){box.style.background="#f2fbf6";box.style.borderColor="#12b981";
     box.innerHTML="这笔订单已提交过，订单号 <b>"+esc(submitted[key])+"</b>，不会重复提交。";return}
   var apiBase=((window.SHOP_CONFIG||{}).API_BASE||"").replace(/\/$/,"");
@@ -199,7 +201,7 @@ document.getElementById("orderBtn").onclick=function(){
     submitted[key]=x.d.order_id;try{localStorage.setItem("bk_last_order",x.d.order_id)}catch(e){}try{localStorage.removeItem("baoku-draft");localStorage.removeItem("baoku-draft2")}catch(e){}
     box.style.background="#f2fbf6";box.style.borderColor="#12b981";
     box.innerHTML="订单号：<b>"+esc(x.d.order_id)+"</b><br>服务："+esc(s.name)+"（¥"+s.price+s.unit+"，起步价）<br>档位："+esc(tier)+"<br>交付格式："+esc(fmt)+"<br>资料清单："+esc(matBrief())+(dep?("<br>定金试算：报价 ¥"+dep.quote.toFixed(2)+"，50% 定金 ¥"+dep.deposit.toFixed(2)+"，尾款 ¥"+dep.rest.toFixed(2)+"（以报价单为准）"):"")+
-      "<br>下一步：客服核对需求并确认报价，确认后再付款；资料原件在网页提交并备注订单号<br>状态："+esc(x.d.status_label||"待问清要求")+"<div class='brief-box'>"+esc(brief)+"</div>";
+      "<br>下一步：工作时间 2 小时内核对并报价（夜间次日上午），报价后在「我的订单」查看，也会按你留的联系方式通知；确认报价后再付款，资料原件在「我的订单」上传并备注订单号。<br><a href=\"order#myorders\">去我的订单看进度</a><br>状态："+esc(x.d.status_label||"待问清要求")+"<div class='brief-box'>"+esc(brief)+"</div>";
   })
   .catch(function(){warn("网络不通，提交失败，未生成订单号。请检查网络后重试。")})
   .finally(function(){btn.disabled=false;btn.removeAttribute("aria-busy");btn.textContent="提交订单"});
@@ -351,10 +353,12 @@ syncSummary();
 /* 扫码付款密钥交付：付款单参数 order/amount/tail/channel，密钥兑换走订单API，不假解锁 */
 (function(){
  var q=new URLSearchParams(location.search);
+ if(!q.get("order")){try{var __saved=sessionStorage.getItem("baoku-pay");if(__saved)q=new URLSearchParams(__saved)}catch(e){}}
+ else{try{sessionStorage.setItem("baoku-pay",location.search.slice(1))}catch(e){}}
  if(location.search){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}
  var order=q.get("order")||"",amount=parseFloat(q.get("amount")||""),tail=parseInt(q.get("tail")||"0",10);
  if(!/^[A-Za-z0-9_-]{4,40}$/.test(order))order="";
- if(!(amount>0&&amount<=100000)||Math.round(amount*100)!==amount*100)amount=NaN;
+ if(!(amount>0&&amount<=100000)||Math.abs(amount*100-Math.round(amount*100))>1e-6)amount=NaN;else amount=Math.round(amount*100)/100;
  if(!(tail>=0&&tail<100))tail=0;
  if(order&&!isNaN(amount)){var ph=document.getElementById("payHint");if(ph)ph.textContent="付款前核对：金额和备注须与网页报价单一致，对不上不要付，先问网页客服小墨。尾数认单，多付少付都认不了；截图不算到账，以到账为准。";}
  var cfg=window.SHOP_CONFIG||{};
@@ -416,6 +420,7 @@ syncSummary();
       var subj=document.getElementById("subject"),req=document.getElementById("req");
       if(subj&&!subj.value.trim()){subj.value=name;subj.dispatchEvent(new Event("input"))}
       if(req&&req.value.trim().length<20){req.value="我想咨询"+name+"，请先看样例后给我报价。我的具体需求是：";req.dispatchEvent(new Event("input"))}
+      try{sessionStorage.setItem("baoku-prefill",JSON.stringify({subject:name,req:"我想咨询"+name+"，请先看样例后给我报价。我的具体需求是："}))}catch(e){}
     });
   });
   function copyText(t,okEl,okMsg){
@@ -611,10 +616,10 @@ if(req&&btn){btn.addEventListener("click",function(e){
 /* antiBotGuard: client layer only; server must enforce rate-limit/lockout */
 (function(){var t0=Date.now();
 window.__fillTooFast=function(){return Date.now()-t0<3000};
-var fails=+(localStorage.getItem("redeemFails")||0),lock=+(localStorage.getItem("redeemLock")||0);
+var fails=0,lock=0;try{fails=+(localStorage.getItem("redeemFails")||0);lock=+(localStorage.getItem("redeemLock")||0)}catch(e){}
 window.__redeemLocked=function(){return Date.now()<lock?Math.ceil((lock-Date.now())/1000):0};
-window.__redeemFail=function(){fails++;localStorage.setItem("redeemFails",fails);if(fails>=5){lock=Date.now()+Math.min(3600000,300000*Math.pow(2,fails-5));localStorage.setItem("redeemLock",lock)}};
-window.__redeemOk=function(){localStorage.removeItem("redeemFails");localStorage.removeItem("redeemLock")};
+window.__redeemFail=function(){fails++;try{localStorage.setItem("redeemFails",fails)}catch(e){}if(fails>=5){lock=Date.now()+Math.min(3600000,300000*Math.pow(2,fails-5));try{localStorage.setItem("redeemLock",lock)}catch(e){}}};
+window.__redeemOk=function(){fails=0;lock=0;try{localStorage.removeItem("redeemFails");localStorage.removeItem("redeemLock")}catch(e){}};
 document.addEventListener("DOMContentLoaded",function(){var f=document.querySelector("form")||document.body;var h=document.createElement("input");h.type="text";h.name="company_website";h.tabIndex=-1;h.autocomplete="off";h.setAttribute("aria-hidden","true");h.style.cssText="position:absolute;left:-9999px;width:1px;height:1px";f.appendChild(h);window.__honeypot=function(){return h.value!==""}});
 })();
 
@@ -625,8 +630,8 @@ var sel=document.getElementById("estSvc");
 if(sel&&typeof SERVICES!=="undefined"){SERVICES.forEach(function(v,i){var o=document.createElement("option");o.value=i;o.textContent=v.name+" ¥"+v.price+v.unit;sel.appendChild(o)})}
 function est(){if(!sel||typeof SERVICES==="undefined")return 0;var v=SERVICES[+sel.value||0];var q=Math.max(1,Math.min(100,+document.getElementById("estQty").value||1));var t=+document.getElementById("estTier").value||1;var n=Math.round(v.price*q*t);document.getElementById("estOut").textContent="估算起价：¥"+n+"（最终以报价单为准）";return n}
 ["estSvc","estTier","estQty"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("input",est)});est();
-var go=document.getElementById("estGo");if(go)go.onclick=function(){var v=SERVICES[+sel.value||0];var r=document.getElementById("req");if(r&&!r.value)r.value="估价咨询："+v.name+"，估算起价¥"+est()+"，请核对需求后报价。";location.hash="#order"};
-document.querySelectorAll("[data-bundle]").forEach(function(a){a.addEventListener("click",function(){var r=document.getElementById("req");if(r)r.value="组合咨询："+a.getAttribute("data-bundle")+"，请核对需求后报价。";})});
+var go=document.getElementById("estGo");if(go)go.onclick=function(){var v=SERVICES[+sel.value||0];var t="估价咨询："+v.name+"，估算起价¥"+est()+"，请核对需求后报价。";var r=document.getElementById("req");if(r&&!r.value)r.value=t;try{sessionStorage.setItem("baoku-prefill",JSON.stringify({svc:+sel.value,req:t}))}catch(e){}location.href="order"};
+document.querySelectorAll("[data-bundle]").forEach(function(a){a.addEventListener("click",function(){var t="组合咨询："+a.getAttribute("data-bundle")+"，请核对需求后报价。";var r=document.getElementById("req");if(r)r.value=t;try{sessionStorage.setItem("baoku-prefill",JSON.stringify({req:t}))}catch(e){}})})
 function copy(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t);if(window.__island)window.__island(msg)}
 var cw=document.getElementById("copyWechat");if(cw)cw.onclick=function(){var f=document.getElementById("xmFab");if(f)f.click()};
 var sh=document.getElementById("shareShop");if(sh)sh.onclick=function(){copy(location.origin+location.pathname,"商城链接已复制")};
@@ -643,10 +648,10 @@ var ex=document.getElementById("exportBrief");if(ex)ex.onclick=function(){var id
 var WX="";
 var KB=[
 {k:["价格","多少钱","收费","报价","费用"],a:"来啦来啦，价格都明码标着呢，不用担心被乱报价哦～(๑•̀ㅂ•́)و✧ 简历/翻译 ¥20 起，论文辅导 ¥25/3000字，PPT/平面 ¥30 起，CAD/视频 ¥60 起，电路 ¥80 起，网站/3D ¥100 起，Unity ¥120 起，UE ¥150 起呀。需求复杂一点的话，我会先仔细核对再确认报价，你点头同意了才付款，放心好啦～"},
-{k:["怎么下单","下单","流程","步骤"],a:"下单超简单的，我一步步陪你走哦～(｡･ω･｡)ﾉ♡ 第一步，选好服务点「立即下单」，把需求和想要的交付格式填清楚呀；第二步，我在网页里核对后给你确认报价；第三步，你确认啦就微信或支付宝扫码付定金开工，先看带水印的预览，满意确认后再付尾款，最后在网页交付无水印源文件哒。哪里卡住了随时喊我哦～"},
+{k:["怎么下单","下单","流程","步骤"],a:"下单超简单的，我一步步陪你走哦～(｡･ω･｡)ﾉ♡ 第一步，选好服务点「立即下单」，把需求和想要的交付格式填清楚呀；第二步，我在网页里核对后给你确认报价；第三步，你确认啦就微信扫码付定金开工，先看带水印的预览，满意确认后再付尾款，最后在网页交付无水印源文件哒。哪里卡住了随时喊我哦～"},
 {k:["多久","交付","几天","加急","截止"],a:"这个要看具体内容和截止时间呢～你下单时把截止时间写清楚呀，我核对的时候会认真确认能不能赶上，赶不上一定提前告诉你，绝不耽误你的事哦 (´･ω･`)。如果是急单，记得在需求里大大地写明时间，我优先帮你盯着哒～"},
 {k:["付款","支付","扫码","定金","尾款","支付宝"],a:"付款顺序要记好哦：先报价、你确认了、再付款呀～(๑•̀ㅂ•́)و✧ 报价确认后，网页付款单会给出收款码，金额带小尾数、备注要写订单号，照着抄就好啦。定金建议是报价的50%哦，尾款等你验收确认满意了再付，退款会原路退回哒。还没报价的时候千万不要先付款哦，乖～"},
-{k:["退款","退钱","不满意"],a:"别担心，退款规则写得清清楚楚的呢～还没开始做的话全额退哦；看了预览不满意退70%、尾款也不用付啦；交付不合格就按比例退呀 (´･ω･`)。退款会原路退回微信或支付宝，以订单号和流水为准，不会让你吃亏哒～"},
+{k:["退款","退钱","不满意"],a:"别担心，退款规则写得清清楚楚的呢～还没开始做的话全额退哦；看了预览不满意退70%、尾款也不用付啦；交付不合格就按比例退呀 (´･ω･`)。退款会原路退回付款账户，以订单号和流水为准，不会让你吃亏哒～"},
 {k:["修改","改几次","返工"],a:"可以改的呀，放心放心～基础档含1次修改、进阶档3次、精修档5次哦 (｡･ω･｡)ﾉ♡ 看预览的时候把意见一条一条写清楚，我改完会发新版给你再确认哒。要是需求大改、和原来完全不一样啦，那就另行报价哦，先说清再动手～"},
 {k:["验收","预览","水印","确认"],a:"验收是在线进行的哦，超方便哒～我先发带订单号水印的预览给你看，你慢慢看、仔细核对，确认没问题或者逐条提修改都可以呀 (๑•̀ㅂ•́)و✧。你确认后付尾款，到账我就发无水印源文件加PDF啦，还会保留7天，弄丢了可以重发哦～"},
 {k:["密钥","key","解锁"],a:"密钥是这样用哒，听我慢慢说哦～到账金额分毫不差以后，密钥会在网页订单里给出，你在付款区填上密钥就能解锁啦 (｡･ω･｡)ﾉ♡。一单一把、用过就作废哦。要是没收到密钥，先核对一下金额和备注有没有照抄对，再来问我，我帮你一起找呀～"},
@@ -669,10 +674,10 @@ function answer(q){var s=q.toLowerCase();if(/格式|word|pdf|源文件/.test(s))
 function send(q){q=(q||input.value).trim();if(!q)return;add(q,true);input.value="";setTimeout(function(){add(answer(q),false)},350)}
 CHIPS.forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=function(){send(c)};chips.appendChild(b)});
 function toggle(open){panel.classList.toggle("open",open);fab.setAttribute("aria-expanded",open?"true":"false");if(open){if(!greeted){greeted=true;try{var h=JSON.parse(localStorage.getItem("xmChat")||"[]").filter(function(m){return Date.now()-m.at<7*864e5});if(h.length){h.forEach(function(m){var d=document.createElement("div");d.className="xm-msg "+(m.me?"me":"bot");d.textContent=m.t;msgs.appendChild(d)});msgs.scrollTop=msgs.scrollHeight}else add("你好呀，我是小墨，见到你好开心～(｡･ω･｡)ﾉ♡ 价格、流程、交付、退款都可以问我哦，点下面的快捷问题也超方便哒，慢慢来不着急呀～",false)}catch(e){add("你好呀，我是小墨，见到你好开心～(｡･ω･｡)ﾉ♡ 价格、流程、交付、退款都可以问我哦，点下面的快捷问题也超方便哒，慢慢来不着急呀～",false)}}setTimeout(function(){input.focus()},60)}}
-fab.onclick=function(){toggle(!panel.classList.contains("open"))};
+fab.onclick=function(){if(window.__xmSuppress){window.__xmSuppress=false;return}toggle(!panel.classList.contains("open"))};
 document.getElementById("xmClose").onclick=function(){toggle(false);fab.focus()};
 document.getElementById("xmSend").onclick=function(){send()};
-input.addEventListener("keydown",function(e){if(e.key==="Enter")send();if(e.key==="Escape")toggle(false)});
+input.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.isComposing)send();if(e.key==="Escape")toggle(false)});
 
 window.__xiaomo={open:function(){toggle(true)},ask:send};
 })();
@@ -966,7 +971,7 @@ function endDrag(e){
   if(!drag||e.pointerId!==drag.id)return;
   var moved=drag.moved;drag=null;fab.classList.remove("xm-dragging");
   if(moved){
-    suppressClick=true;setTimeout(function(){suppressClick=false},350);
+    suppressClick=true;window.__xmSuppress=true;setTimeout(function(){suppressClick=false},350);
     var w=fab.offsetWidth;
     applyPos(state.side==="left"?12:innerWidth-w-12,state.top);
     if(state.collapsed)setCollapsed(true);
@@ -1035,3 +1040,11 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
   t.appendChild(s);setTimeout(function(){s.remove()},700);
  },{passive:true});
 })();
+
+/* baoku-prefill-consume：套餐/估价/咨询预填跨页恢复 */
+(function(){try{var raw=sessionStorage.getItem("baoku-prefill");if(!raw)return;sessionStorage.removeItem("baoku-prefill");var d=JSON.parse(raw);
+var subj=document.getElementById("subject"),req=document.getElementById("req"),svc=document.getElementById("svc");
+if(svc&&typeof d.svc==="number"&&svc.options[d.svc]){svc.selectedIndex=d.svc;svc.dispatchEvent(new Event("change"))}
+if(subj&&d.subject&&!subj.value.trim())subj.value=d.subject;
+if(req&&d.req&&req.value.trim().length<20)req.value=d.req;
+[subj,req].forEach(function(e){if(e)e.dispatchEvent(new Event("input"))});}catch(e){}})();

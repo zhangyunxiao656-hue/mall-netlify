@@ -129,3 +129,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 img,video{max-width:100%;height:auto}
 footer{line-height:1.7;letter-spacing:normal;box-sizing:border-box}
 footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:18px;white-space:nowrap;line-height:1.4}
+
+/* audit3-20261226 */
+.buy-card .cat{color:#7a5514}.tier .t-badge{background:#141118;color:#e6c887}::placeholder{color:#9a917f;opacity:1}

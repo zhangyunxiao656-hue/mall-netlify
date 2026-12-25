@@ -1214,3 +1214,16 @@ footer p{margin:8px 0 0!important;line-height:1.7}
 .footer-links,.foot-links{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 20px!important;margin:12px auto 0!important;max-width:560px}
 .footer-links a,.foot-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;white-space:nowrap;line-height:1.4;text-decoration:none;border-bottom:1px solid var(--hair-strong,rgba(230,200,135,.35))}
 @media(max-width:380px){.footer-links,.foot-links{gap:2px 14px!important;font-size:13.5px}}
+
+/* audit3-20261226 全审收口层 */
+@media(max-width:380px){.nav-auth{font-size:12px!important;padding:0 8px!important}.nav-links a{padding:0 5px!important;font-size:12px!important}.logo{font-size:14px!important}}
+@media(max-width:720px){#services .card .hot{margin-right:0!important}.card .fav-btn{top:auto!important;bottom:64px!important;right:10px!important}}
+.buy-card .cat{color:#7a5514!important}
+.tier .t-badge{background:#141118!important;color:#e6c887!important}
+.filters .chip,.nav-links a,.xm-chips button{min-height:44px!important}
+.card .buy{min-height:44px!important}
+::placeholder{color:#9a917f!important;opacity:1}
+@media(max-width:720px){body{padding-bottom:88px}footer{padding-bottom:28px!important}}
+@media(min-width:721px){body{padding-bottom:0}}
+html.bigfont body{font-size:18px}html.bigfont p,html.bigfont li,html.bigfont .desc{font-size:17px!important;line-height:1.75!important}
+html.hicontrast{--mut:#d8cdb2!important;--muted:#d8cdb2!important}
