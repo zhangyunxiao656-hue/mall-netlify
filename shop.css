@@ -1117,3 +1117,7 @@ select option{color:#191307!important}
 #services .card .buy{color:#f6f0e2!important;background:#141118!important}
 #services .card .share-btn{width:auto!important;min-width:52px;padding:0 12px!important}
 #services .card .fav-btn{color:#e6c887!important;background:rgba(20,17,24,.88)!important}
+
+/* dark-mode-black-card-20261226: 本站深色设计, 禁浏览器自动反色把米白卡压成黑卡 */
+:root{color-scheme:only dark}
+html{color-scheme:only dark}
