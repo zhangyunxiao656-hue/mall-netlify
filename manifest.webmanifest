@@ -1,8 +1,8 @@
 {
  "name": "宝库接单",
  "short_name": "宝库接单",
- "description": "12项服务明码标价，先报价后付款",
- "start_url": "/",
+ "description": "12项服务明码起价，先报价后付款",
+ "start_url": ".",
  "display": "standalone",
  "background_color": "#0a0910",
  "theme_color": "#0a0910",
@@ -19,6 +19,21 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any maskable"
+  }
+ ],
+ "scope": ".",
+ "shortcuts": [
+  {
+   "name": "全部服务",
+   "url": "./services"
+  },
+  {
+   "name": "立即下单",
+   "url": "./order"
+  },
+  {
+   "name": "交付样例",
+   "url": "./samples"
   }
  ]
 }

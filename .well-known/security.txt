@@ -1,0 +1,4 @@
+Contact: https://baoku.cc.cd/help
+Expires: 2027-12-26T00:00:00.000Z
+Preferred-Languages: zh-CN, en
+Canonical: https://baoku.cc.cd/.well-known/security.txt

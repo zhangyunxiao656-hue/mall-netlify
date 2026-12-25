@@ -1,8 +1,10 @@
-* LED constant-current driver sample (sample, not a client case)
-V1 IN 0 DC 12
-U1 IN OUT DRIVER
-R1 OUT 0 10
-D1 OUT 0 LED
-.model LED D(IS=1e-14 RS=2)
-.op
+* LED driver sample - ngspice
+V1 in 0 DC 5
+R1 in sw 0.1
+L1 sw out 10u
+D1 0 sw DFAST
+C1 out 0 47u
+Rload out 0 12
+.model DFAST D(IS=1e-14 RS=0.05)
+.tran 1u 5m
 .end
