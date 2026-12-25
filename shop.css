@@ -1096,3 +1096,24 @@ input,select,textarea{border-radius:12px!important;font-size:16px!important}
 .bk-ripple{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(230,200,135,.55) 0%,rgba(230,200,135,.25) 45%,transparent 70%);transform:translate(-50%,-50%) scale(0);animation:bkRipple .65s ease-out forwards;z-index:2}
 @keyframes bkRipple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
 @media(prefers-reduced-motion:reduce){.bk-ripple{display:none}.btn:active,.buy:active,.chip:active,.card:active,.sample:active,.sc-card:active{transform:none;filter:none}}
+
+/* black-card-contrast-20261226: 黑卡文字显式浅色, 米白卡显式深色, 防继承与缓存错位 */
+body{color:#f5efe4}
+.card,.page-entry,.sample,.bundle,.panel,.paykey-panel,.flow-wrap,details,.fstep,.promise .item,.sc-card,.empty,.auth-box,#xmPanel{color:#f5efe4!important}
+.card h3,.page-entry b,.sample h3,.bundle h3,.panel h3,.fstep b,.promise b,.sc-card h4,details summary{color:#fff7e6!important}
+.card .desc,.page-entry span,.sample p,.sample li,.sample-desc,.bundle p,.panel .hint,.panel p,.panel label,.fstep p,.promise p,.sc-card p,details p,.auth-box p{color:#ddd3bf!important;opacity:1!important}
+.sample-links a{color:#f5efe4!important}
+.card .price,.sc-card .p,.bundle .from{color:#e6c887!important}
+.card .price small{color:#cfc6b4!important}
+.sticky-cta{color:#fff7e6!important}
+input,select,textarea{color:#f5efe4!important}
+select option{color:#191307!important}
+#services .card{color:#141118!important}
+#services .card h3,#services .card .icon{color:#141118!important}
+#services .card .desc{color:rgba(20,17,24,.78)!important}
+#services .card .price{color:#7a5514!important}
+#services .card .price small{color:rgba(20,17,24,.72)!important}
+#services .card .meta span{color:rgba(20,17,24,.8)!important}
+#services .card .buy{color:#f6f0e2!important;background:#141118!important}
+#services .card .share-btn{width:auto!important;min-width:52px;padding:0 12px!important}
+#services .card .fav-btn{color:#e6c887!important;background:rgba(20,17,24,.88)!important}

@@ -82,3 +82,12 @@ footer a{color:var(--gold2);margin-right:14px}
  .logo{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* black-card-contrast-20261226: 黑卡显式浅字, 米白卡显式深字 */
+body{color:#f3ecdc}
+.panel,details,.sticky,.sample-main{color:#f3ecdc!important}
+.panel h3,summary,.sticky .s-price{color:#fff7e6!important}
+.panel li,details p,.sample-main figcaption{color:#e8dfc9!important;opacity:1!important}
+.buy-card,.tier{color:#241f16!important}
+.buy-card h1,.tier .t-name,.tier .t-price,.buy-card .price{color:#241f16!important}
+.buy-card .tag,.buy-card .trust,.tier p{color:#5c5340!important}
