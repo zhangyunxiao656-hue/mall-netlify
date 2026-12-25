@@ -1,0 +1,84 @@
+
+/* 宝库详情页单层样式：深墨底、米白卡、金只强调。令牌收敛，勿叠补丁层。 */
+@font-face{font-family:"BK Serif";src:url("fonts/bk-serif-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"BK Sans";src:url("fonts/bk-sans-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"BK Sans";src:url("fonts/bk-sans-700.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#0a0910;--ink2:#14121d;--cream:#f7f1e3;--cream2:#fffaf0;--gold:#c9a45c;--gold2:#e6c887;--txt:#f3ecdc;--mut:#b8ad94;--dark:#241f16;--r:18px;--tap:44px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--txt);font:16px/1.75 "BK Sans","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;-webkit-tap-highlight-color:transparent;padding-bottom:96px}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+nav{position:sticky;top:0;z-index:20;background:rgba(10,9,16,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,164,92,.25)}
+.nav-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px}
+.logo{font-family:"BK Serif","Songti SC",serif;font-weight:700;font-size:18px;letter-spacing:.04em;white-space:nowrap}
+.logo b{color:var(--gold2)}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{padding:8px 12px;border-radius:999px;font-size:14px;color:var(--mut);min-height:var(--tap);display:flex;align-items:center}
+.nav-links a[aria-current]{color:var(--ink);background:var(--gold2);font-weight:700}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 8px}
+.crumb{font-size:13px;color:var(--mut);margin-bottom:14px}
+.crumb a{color:var(--gold2)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+.hero>*{min-width:0}
+.sample-main{border-radius:var(--r);overflow:hidden;border:1px solid rgba(201,164,92,.35);background:var(--ink2)}
+.sample-main img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.sample-main figcaption{padding:10px 14px;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sample-main figcaption a{color:var(--gold2);font-weight:700}
+.buy-card{background:var(--cream);color:var(--dark);border-radius:var(--r);padding:22px}
+.buy-card .cat{font-size:12px;letter-spacing:.18em;color:var(--gold);font-weight:700}
+.buy-card h1{font-family:"BK Serif","Songti SC",serif;font-size:34px;line-height:1.25;margin:6px 0 8px}
+.buy-card .tag{color:#5c5340;font-size:15px}
+.price{font-family:"BK Serif","Songti SC",serif;font-size:36px;font-weight:700;margin:14px 0 2px}
+.price small{font-size:14px;color:#5c5340;font-family:"BK Sans",sans-serif}
+.trust{font-size:13px;color:#5c5340;border-top:1px dashed #d8cba6;margin-top:12px;padding-top:12px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:var(--ink);color:var(--gold2);font-weight:700;font-size:16px;margin-top:16px;transition:transform .12s ease-out,background .25s}
+.btn:active{transform:scale(.97)}
+.btn-sub{display:flex;align-items:center;justify-content:center;min-height:var(--tap);font-size:14px;color:#5c5340;margin-top:6px}
+section{margin-top:36px}
+h2{font-family:"BK Serif","Songti SC",serif;font-size:24px;margin-bottom:14px}
+h2::before{content:"✦ ";color:var(--gold);font-size:18px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tier{background:var(--cream);color:var(--dark);border-radius:var(--r);padding:18px;border:2px solid transparent;cursor:pointer;text-align:left;font:inherit;width:100%;transition:transform .12s ease-out,border-color .25s}
+.tier:active{transform:scale(.98)}
+.tier[aria-checked="true"]{border-color:var(--gold)}
+.tier .t-name{font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.tier .t-badge{font-size:11px;background:var(--gold);color:#fff;padding:2px 8px;border-radius:999px}
+.tier .t-price{font-family:"BK Serif","Songti SC",serif;font-size:26px;font-weight:700;margin:8px 0 2px}
+.tier p{font-size:13px;color:#5c5340}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.panel{background:var(--ink2);border:1px solid rgba(201,164,92,.22);border-radius:var(--r);padding:18px}
+.panel h3{font-size:16px;margin-bottom:10px;color:var(--gold2)}
+.panel ul{list-style:none}
+.panel li{padding:6px 0 6px 20px;position:relative;font-size:14px;color:#e8dfc9}
+.panel li::before{content:"✓";position:absolute;left:0;color:var(--gold)}
+.panel.no li::before{content:"×";color:#c96a5c}
+.cycle{margin-top:12px;font-size:14px;color:var(--mut)}
+.cycle b{color:var(--gold2)}
+details{background:var(--ink2);border:1px solid rgba(201,164,92,.22);border-radius:12px;margin-bottom:8px}
+summary{cursor:pointer;padding:14px 16px;font-weight:700;min-height:var(--tap);list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding:0 16px 16px;color:#e8dfc9;font-size:14px}
+.dl{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.dl a{border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:700;min-height:var(--tap);display:flex;align-items:center;transition:transform .12s ease-out}
+.dl a:active{transform:scale(.97)}
+footer{max-width:1080px;margin:40px auto 0;padding:20px 16px;color:var(--mut);font-size:13px;border-top:1px solid rgba(201,164,92,.2)}
+footer a{color:var(--gold2);margin-right:14px}
+.sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;max-width:720px;margin:0 auto;background:rgba(20,18,29,.94);backdrop-filter:blur(12px);border:1px solid rgba(201,164,92,.4);border-radius:999px;padding:8px 8px 8px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sticky .s-price{font-family:"BK Serif","Songti SC",serif;font-size:22px;font-weight:700;white-space:nowrap}
+.sticky .s-price small{font-size:12px;color:var(--mut);font-family:"BK Sans",sans-serif}
+.sticky a{background:var(--gold2);color:var(--ink);font-weight:700;border-radius:999px;padding:0 26px;min-height:48px;display:flex;align-items:center;transition:transform .12s ease-out;white-space:nowrap}
+.sticky a:active{transform:scale(.97)}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr}
+ .buy-card{order:-1}
+ .buy-card h1{font-size:28px}
+ .tiers{grid-template-columns:1fr}
+ .cols{grid-template-columns:1fr}
+ .nav-links a{padding:8px 9px}
+ .logo{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
