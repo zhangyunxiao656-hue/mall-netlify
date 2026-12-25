@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>订单状态查询｜宝库接单</title>
+<meta name="description" content="宝库接单订单状态：在线查询接口尚未开通，本页可生成客服查询话术一键复制，附7步状态说明。">
+<meta name="theme-color" content="#0a0910">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2224%22%20fill%3D%22%230a0910%22%2F%3E%3Cpath%20d%3D%22M18%2082V42a32%2032%200%200%201%2064%200v40H68V42a18%2018%200%200%200-36%200v40Z%22%20fill%3D%22%23e6c887%22%2F%3E%3Cpath%20d%3D%22M50%2038l11%2014-11%2014-11-14Z%22%20fill%3D%22%23fff7e6%22%2F%3E%3C%2Fsvg%3E">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:#f5efe4;background:radial-gradient(1100px 600px at 85% -10%,#2a2140 0,transparent 55%),radial-gradient(900px 500px at 0 20%,#1d1830 0,transparent 50%),#0a0910;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:#e6c887;text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid #e6c887;outline-offset:3px;border-radius:6px}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 72px}
+nav{position:sticky;top:0;z-index:10;background:rgba(10,9,16,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(230,200,135,.16)}
+.nav-in{max-width:920px;margin:0 auto;padding:14px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.brand{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:20px;font-weight:700;color:#f5efe4;letter-spacing:.06em;margin-right:auto}
+.brand b{color:#e6c887}
+nav a{color:#cfc4ab;font-size:14px}nav a[aria-current]{color:#e6c887;font-weight:700}
+.hero{padding:56px 0 10px}
+.kicker{color:#c9a45c;letter-spacing:.32em;font-size:12px;text-transform:uppercase}
+h1{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:clamp(32px,6vw,48px);line-height:1.25;margin:12px 0 14px;font-weight:700}
+.lede{color:#b8ad94;font-size:17px;max-width:42em;margin:0}
+.rule{height:1px;background:linear-gradient(90deg,#c9a45c,rgba(230,200,135,.12),transparent);margin:34px 0}
+.card{background:rgba(255,255,255,.045);border:1px solid rgba(230,200,135,.18);border-radius:20px;padding:26px 28px;margin:18px 0;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+h2{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:23px;margin:0 0 12px;color:#fff7e6}
+h3{font-size:16px;margin:20px 0 6px;color:#e6c887}
+p,li{color:#d8cfb8}ul,ol{padding-left:1.3em;margin:8px 0}li{margin:6px 0}
+strong{color:#fff7e6}.mut{color:#9a917f;font-size:14px}
+.note{border-left:3px solid #c9a45c;background:rgba(230,200,135,.07);padding:14px 18px;border-radius:0 14px 14px 0;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid rgba(230,200,135,.14);vertical-align:top}th{color:#e6c887;font-weight:600;white-space:nowrap}td{color:#d8cfb8}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:14px 0 14px 58px;border-bottom:1px solid rgba(230,200,135,.12);margin:0}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:38px;height:38px;border:1px solid rgba(230,200,135,.45);border-radius:50%;display:grid;place-items:center;color:#e6c887;font-family:"Songti SC",serif;font-size:17px;background:rgba(230,200,135,.06)}
+.steps b{display:block;color:#fff7e6;font-size:16px}
+label{display:block;font-size:14px;color:#cfc4ab;margin:16px 0 6px}
+input,textarea,select{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(230,200,135,.28);border-radius:12px;color:#f5efe4;padding:13px 15px;font:inherit}
+textarea{min-height:118px;resize:vertical}
+.btn{display:inline-block;margin-top:18px;background:linear-gradient(135deg,#e6c887,#c9a45c);color:#191307;font-weight:700;border:0;border-radius:999px;padding:13px 28px;font:inherit;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}.btn-s{background:transparent;color:#e6c887;border:1px solid rgba(230,200,135,.5);margin-left:10px}
+.msg{min-height:1.6em;color:#7fd8b4;font-size:14px;margin-top:10px}
+details{background:rgba(255,255,255,.045);border:1px solid rgba(230,200,135,.18);border-radius:16px;padding:16px 20px;margin:12px 0}
+summary{cursor:pointer;color:#fff7e6;font-weight:600}details p{margin:10px 0 2px}
+.wx{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(230,200,135,.1);border:1px solid rgba(230,200,135,.3);padding:2px 10px;border-radius:8px;color:#fff7e6;white-space:nowrap}
+footer{border-top:1px solid rgba(230,200,135,.16);margin-top:48px;padding-top:26px;color:#9a917f;font-size:14px}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+@media(max-width:640px){.card{padding:20px}th{white-space:normal}.btn-s{margin-left:0}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="brand" href="index.html">宝库<b>接单</b></a><a href="index.html">首页</a><a href="status.html" aria-current="page">订单状态</a><a href="help.html">帮助中心</a><a href="privacy.html">隐私说明</a><a href="terms.html">服务条款</a><a href="en.html">English</a></div></nav>
+<main class="wrap">
+<header class="hero"><div class="kicker">Order Status</div><h1>订单状态查询</h1><p class="lede">先说实话：在线订单查询接口还没有开通，这一页查不到后台实时状态。它能做的是帮你把查询话术写好，一键复制发给客服，客服按订单号回复你当前到哪一步。</p></header>
+<div class="rule"></div>
+
+<section class="card"><h2>生成客服查询话术</h2>
+<label for="oid">订单号（必填）</label>
+<input id="oid" type="text" placeholder="例如下单后客服给你的订单号" autocomplete="off">
+<label for="svc">服务名称（选填）</label>
+<input id="svc" type="text" placeholder="例如：简历优化 / PPT排版" autocomplete="off">
+<label for="tail">下单联系方式尾号（选填，方便客服核对）</label>
+<input id="tail" type="text" placeholder="例如手机号后4位" autocomplete="off">
+<button class="btn" type="button" id="gen">生成话术</button>
+<label for="out">查询话术（生成后复制，发给客服微信 <span class="wx">Z_Z_LOVE_Z_Z</span>）</label>
+<textarea id="out" readonly placeholder="点「生成话术」后，这里会出现可复制的文字"></textarea>
+<button class="btn" type="button" id="copy">一键复制</button>
+<div class="msg" id="msg" role="status" aria-live="polite"></div>
+<p class="mut">本页填写的内容只在本机生成文字，不会发送到服务器。不要在话术里写密码、验证码等敏感信息，客服也不会向你要。</p></section>
+
+<section class="card"><h2>订单 7 步状态说明</h2>
+<p>客服回复你的状态，对照下表就知道现在到哪一步、下一步做什么：</p>
+<ol class="steps">
+<li><b>已提交，待核对</b>订单已收到，正在核对需求与截止时间。下一步：等报价；需求不清客服会先问你。</li>
+<li><b>已报价，待确认</b>报价已给出（定金比例以报价单为准）。下一步：你确认报价后付定金；不确认不付款、不开工。</li>
+<li><b>已付定金，制作中</b>定金到账，正在制作。下一步：等带水印预览。</li>
+<li><b>预览待验收</b>带水印预览已发到你下单的联系方式。下一步：逐项核对，确认或提出修改意见。</li>
+<li><b>修改中</b>按你的意见修改中（次数按档位 1 / 3 / 5 次）。改完重新发新版预览再确认。</li>
+<li><b>已付尾款，待交付</b>验收确认、尾款到账，正在生成密钥并准备无水印文件。下一步：填密钥解锁交付。</li>
+<li><b>已交付</b>无水印源文件加 PDF 已发出。文件保留 7 天可重发，请及时下载备份。</li>
+</ol></section>
+
+<section class="card"><h2>查不到订单号怎么办</h2>
+<ul>
+<li>先翻下单时留的联系方式（微信 / 邮箱）里的确认消息，订单号在那里。</li>
+<li>实在找不到，加客服微信 <span class="wx">Z_Z_LOVE_Z_Z</span>，报下单联系方式和服务名称，客服帮你核对。</li>
+<li>重复提交同一笔只生成一个订单号，不用担心重复扣款。</li>
+</ul></section>
+<script>
+var oid=document.getElementById('oid'),svc=document.getElementById('svc'),tail=document.getElementById('tail'),
+out=document.getElementById('out'),msg=document.getElementById('msg');
+function gen(){
+  var id=oid.value.trim();
+  if(!id){msg.textContent='请先填写订单号，再生成话术。';oid.focus();return;}
+  var lines=['你好，我想查询订单状态。','订单号：'+id];
+  if(svc.value.trim())lines.push('服务：'+svc.value.trim());
+  if(tail.value.trim())lines.push('下单联系方式尾号：'+tail.value.trim());
+  lines.push('请问现在到哪一步了？预计什么时候能看预览 / 交付？谢谢。');
+  out.value=lines.join('\n');
+  msg.textContent='话术已生成，点「一键复制」后发给客服微信 Z_Z_LOVE_Z_Z。';
+}
+document.getElementById('gen').addEventListener('click',gen);
+document.getElementById('copy').addEventListener('click',function(){
+  if(!out.value)gen();
+  if(!out.value)return;
+  function done(){msg.textContent='已复制，粘贴发给客服微信 Z_Z_LOVE_Z_Z 即可。';}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(out.value).then(done,function(){out.select();document.execCommand('copy');done();});
+  }else{out.select();document.execCommand('copy');done();}
+});
+</script>
+
+<footer>
+<div class="foot-links"><a href="index.html">首页</a><a href="status.html">订单状态</a><a href="help.html">帮助中心</a><a href="privacy.html">隐私说明</a><a href="terms.html">服务条款</a><a href="en.html">English</a></div>
+<p>宝库接单 · 作业与设计服务。客服微信：<span class="wx">Z_Z_LOVE_Z_Z</span>（下单、付款、密钥问题找客服）。先报价后付款，交付逐项核验，未开始全额退。</p>
+</footer>
+</main>
+</body>
+</html>

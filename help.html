@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>帮助中心｜宝库接单</title>
+<meta name="description" content="宝库接单帮助中心：怎么下单、付款与密钥、怎么验收、文件怎么发给客服，以及常见问题。">
+<meta name="theme-color" content="#0a0910">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2224%22%20fill%3D%22%230a0910%22%2F%3E%3Cpath%20d%3D%22M18%2082V42a32%2032%200%200%201%2064%200v40H68V42a18%2018%200%200%200-36%200v40Z%22%20fill%3D%22%23e6c887%22%2F%3E%3Cpath%20d%3D%22M50%2038l11%2014-11%2014-11-14Z%22%20fill%3D%22%23fff7e6%22%2F%3E%3C%2Fsvg%3E">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:#f5efe4;background:radial-gradient(1100px 600px at 85% -10%,#2a2140 0,transparent 55%),radial-gradient(900px 500px at 0 20%,#1d1830 0,transparent 50%),#0a0910;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:#e6c887;text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid #e6c887;outline-offset:3px;border-radius:6px}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 72px}
+nav{position:sticky;top:0;z-index:10;background:rgba(10,9,16,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(230,200,135,.16)}
+.nav-in{max-width:920px;margin:0 auto;padding:14px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.brand{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:20px;font-weight:700;color:#f5efe4;letter-spacing:.06em;margin-right:auto}
+.brand b{color:#e6c887}
+nav a{color:#cfc4ab;font-size:14px}nav a[aria-current]{color:#e6c887;font-weight:700}
+.hero{padding:56px 0 10px}
+.kicker{color:#c9a45c;letter-spacing:.32em;font-size:12px;text-transform:uppercase}
+h1{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:clamp(32px,6vw,48px);line-height:1.25;margin:12px 0 14px;font-weight:700}
+.lede{color:#b8ad94;font-size:17px;max-width:42em;margin:0}
+.rule{height:1px;background:linear-gradient(90deg,#c9a45c,rgba(230,200,135,.12),transparent);margin:34px 0}
+.card{background:rgba(255,255,255,.045);border:1px solid rgba(230,200,135,.18);border-radius:20px;padding:26px 28px;margin:18px 0;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+h2{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:23px;margin:0 0 12px;color:#fff7e6}
+h3{font-size:16px;margin:20px 0 6px;color:#e6c887}
+p,li{color:#d8cfb8}ul,ol{padding-left:1.3em;margin:8px 0}li{margin:6px 0}
+strong{color:#fff7e6}.mut{color:#9a917f;font-size:14px}
+.note{border-left:3px solid #c9a45c;background:rgba(230,200,135,.07);padding:14px 18px;border-radius:0 14px 14px 0;margin:16px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid rgba(230,200,135,.14);vertical-align:top}th{color:#e6c887;font-weight:600;white-space:nowrap}td{color:#d8cfb8}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:14px 0 14px 58px;border-bottom:1px solid rgba(230,200,135,.12);margin:0}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:38px;height:38px;border:1px solid rgba(230,200,135,.45);border-radius:50%;display:grid;place-items:center;color:#e6c887;font-family:"Songti SC",serif;font-size:17px;background:rgba(230,200,135,.06)}
+.steps b{display:block;color:#fff7e6;font-size:16px}
+label{display:block;font-size:14px;color:#cfc4ab;margin:16px 0 6px}
+input,textarea,select{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(230,200,135,.28);border-radius:12px;color:#f5efe4;padding:13px 15px;font:inherit}
+textarea{min-height:118px;resize:vertical}
+.btn{display:inline-block;margin-top:18px;background:linear-gradient(135deg,#e6c887,#c9a45c);color:#191307;font-weight:700;border:0;border-radius:999px;padding:13px 28px;font:inherit;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}.btn-s{background:transparent;color:#e6c887;border:1px solid rgba(230,200,135,.5);margin-left:10px}
+.msg{min-height:1.6em;color:#7fd8b4;font-size:14px;margin-top:10px}
+details{background:rgba(255,255,255,.045);border:1px solid rgba(230,200,135,.18);border-radius:16px;padding:16px 20px;margin:12px 0}
+summary{cursor:pointer;color:#fff7e6;font-weight:600}details p{margin:10px 0 2px}
+.wx{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(230,200,135,.1);border:1px solid rgba(230,200,135,.3);padding:2px 10px;border-radius:8px;color:#fff7e6;white-space:nowrap}
+footer{border-top:1px solid rgba(230,200,135,.16);margin-top:48px;padding-top:26px;color:#9a917f;font-size:14px}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+@media(max-width:640px){.card{padding:20px}th{white-space:normal}.btn-s{margin-left:0}}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="brand" href="index.html">宝库<b>接单</b></a><a href="index.html">首页</a><a href="status.html">订单状态</a><a href="help.html" aria-current="page">帮助中心</a><a href="privacy.html">隐私说明</a><a href="terms.html">服务条款</a><a href="en.html">English</a></div></nav>
+<main class="wrap">
+<header class="hero"><div class="kicker">Help Center</div><h1>帮助中心</h1><p class="lede">下单、付款、验收、发文件，四件事一次讲清。看完还有疑问，加客服微信直接问。</p></header>
+<div class="rule"></div>
+
+<section class="card"><h2>怎么下单</h2>
+<ol class="steps">
+<li><b>选服务</b>在<a href="index.html">首页</a>看 12 项服务与起步价，可先点开样例文件看交付长什么样（样例均为演示，非客户案例）。</li>
+<li><b>写需求</b>点「立即下单」填写：要做什么、多少字 / 页、截止时间、交付格式，越具体报价越准。草稿保存在你本机浏览器，可随时回来接着填。</li>
+<li><b>等报价确认</b>提交不等于付款。我们核对需求、确认能否赶上截止时间，再给一口确认的报价；你确认后才付款。</li>
+<li><b>付定金开工</b>定金建议 50%，以报价单为准。定金到账后开工，进度可按<a href="status.html">订单状态页</a>的方法问客服。</li>
+</ol></section>
+
+<section class="card"><h2>付款与密钥</h2>
+<ul>
+<li>付款分两步：<strong>报价确认后</strong>扫店号码付定金开工；<strong>验收确认后</strong>扫码付尾款（定金抵扣）。</li>
+<li>尾款<strong>到账分毫不差</strong>才生成密钥，填密钥解锁无水印交付。金额对不上时不要自行改金额重试，先联系客服微信 <span class="wx">Z_Z_LOVE_Z_Z</span> 核对。</li>
+<li>密钥只发给你下单的联系方式，不要转发给他人；丢了联系客服凭订单号核对处理。</li>
+<li>任何人让你付到报价单之外的账号、或向你要支付密码 / 验证码，都不要给，先找客服核实。</li>
+</ul></section>
+
+<section class="card"><h2>怎么验收</h2>
+<ul>
+<li>先看<strong>带水印预览</strong>再确认：文档 / PPT 逐页看带水印 PDF；设计 / 3D 看带水印图、多角度；视频看带水印低清版全程；网站 / 开发用临时链接实测。</li>
+<li>按交付清单逐项核对格式、字数、完整性。有问题提出修改意见，改完重新发新版预览；修改次数按档位 1 / 3 / 5 次。</li>
+<li>确认满意再付尾款；看样不满意退 70%、不付尾款；未开始全额退。细则见<a href="terms.html">服务条款</a>。</li>
+<li>交付后文件保留 <strong>7 天</strong>可重发，请及时下载并自行备份。</li>
+</ul></section>
+
+<section class="card"><h2>文件怎么发给客服</h2>
+<ol>
+<li>加客服微信 <span class="wx">Z_Z_LOVE_Z_Z</span>，先发订单号，说明这是哪个订单的素材 / 模板 / 修改意见。</li>
+<li>文件直接在微信里发原文件（不要截图代替文档、不要压缩到看不清）。文件名建议写成「订单号 + 文件名」，例如「订单号-简历原稿.docx」。</li>
+<li>文件较大发不过去时，先问客服再发，不要用不明网盘链接；客服会告诉你可用的发送方式。</li>
+<li>不要发送身份证、银行卡、账号密码等与交付无关的敏感信息。</li>
+</ol></section>
+
+<section class="card"><h2>常见问题</h2>
+<details><summary>提交订单就要付款吗？</summary><p>不用。先核对需求、确认报价，你确认后才付款；不确认不开工、不收费。</p></details>
+<details><summary>价格怎么算？</summary><p>首页为起步价，字数、页数、复杂度、加急会影响报价，核对后一口确认再付款。定金建议 50%，以报价单为准。</p></details>
+<details><summary>能改几次？</summary><p>按档位含修改次数：基础档 1 次、进阶档 3 次、旗舰档 5 次，以报价单写明的为准。需求大改另行报价。</p></details>
+<details><summary>不满意能退吗？</summary><p>未开始全额退；看样不满意退 70%、不付尾款；交付不合格按比例退。联系客服微信 <span class="wx">Z_Z_LOVE_Z_Z</span> 提供订单号处理。</p></details>
+<details><summary>多久能交付？赶得上我的截止时间吗？</summary><p>下单写清截止时间，核对时确认能否赶上，赶不上提前说、不硬接。具体工期以报价单确认为准。</p></details>
+<details><summary>重复提交会重复扣款吗？</summary><p>不会，同一笔重复提交只生成一个订单号。</p></details>
+<details><summary>怎么查订单进度？</summary><p>在线查询接口尚未开通。用<a href="status.html">订单状态页</a>生成查询话术，一键复制发给客服微信，客服按订单号回复当前步骤。</p></details>
+<details><summary>我的联系方式会被卖掉吗？</summary><p>不会。联系方式只用于报价、预览与交付沟通，不出售。详见<a href="privacy.html">隐私说明</a>，也可按其中方法要求删除。</p></details>
+<details><summary>哪些活不接？</summary><p>代写、代考、伪造材料、刷量刷粉刷好评等不接。论文类为辅导性质，范围报价时逐项确认。</p></details>
+</section>
+
+<section class="card"><h2>还是没解决？</h2>
+<p>加客服微信 <span class="wx">Z_Z_LOVE_Z_Z</span>，带上订单号直接问。下单、付款、密钥问题都找客服。</p></section>
+
+<footer>
+<div class="foot-links"><a href="index.html">首页</a><a href="status.html">订单状态</a><a href="help.html">帮助中心</a><a href="privacy.html">隐私说明</a><a href="terms.html">服务条款</a><a href="en.html">English</a></div>
+<p>宝库接单 · 作业与设计服务。客服微信：<span class="wx">Z_Z_LOVE_Z_Z</span>（下单、付款、密钥问题找客服）。先报价后付款，交付逐项核验，未开始全额退。</p>
+</footer>
+</main>
+</body>
+</html>
