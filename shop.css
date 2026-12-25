@@ -594,11 +594,6 @@ footer{padding:68px 24px 52px;font-size:14px;line-height:2.05;letter-spacing:.08
  box-shadow:inset 0 1px 0 var(--lg-rim),inset 0 -1px 0 var(--lg-rim-soft),
   inset 1px 0 0 rgba(255,255,255,.10),inset -1px 0 0 rgba(255,255,255,.10),
   0 12px 32px rgba(0,0,0,.32),0 2px 8px rgba(0,0,0,.22)}
-/* Chromium 真折射: SVG 位移图弯折边缘背景, 中心保持清晰 */
-@supports ({
- .nav-in,.sticky-cta{}
- .pill,.btn-s,.chip,.hero-stats,.back-btn,.search{}
-}
 /* 镜面高光: 锥形渐变只留 1px 轮廓环, 光角 --lg-ang 随指针/滚动移动 */
 .nav-in::before,.pill::before,.btn-s::before,.chip::before,.hero-stats::before,.sticky-cta::before{
  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
@@ -1018,7 +1013,6 @@ input,select,textarea{border-radius:12px!important;font-size:16px!important}
 .note,.search-meta,small{font-size:12px!important}
 /* 动效减法：关粒子/光标光晕/光晕团/液态折射，留淡入按压微抬升 */
 .glow,.cursor-glow,canvas#dust,.dust,#heroParticles{display:none!important}
-*{}
 .card,.sample,.sc-card{transition:transform .18s ease,box-shadow .18s ease!important}
 .card:hover,.sample:hover{transform:translateY(-3px)}
 .btn:active,.buy:active{transform:scale(.98)}
