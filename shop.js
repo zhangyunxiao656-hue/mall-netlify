@@ -143,7 +143,7 @@ document.getElementById("matFiles").addEventListener("change",function(){matItem
 document.getElementById("quoteAmt").addEventListener("input",depositCalc);
 document.getElementById("clearDraft").addEventListener("click",function(){matItems=[];document.getElementById("matFiles").value="";document.getElementById("tier").selectedIndex=0;document.getElementById("quoteAmt").value="";renderMats();depositCalc()});
 var dl=document.getElementById("deadline");dl.min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
-var STEPS=[["已下单","提交需求"],["核对需求","确认能做"],["确认报价","点头再付"],["扫码付款","尾数认单发密钥"],["制作中","状态可查"],["交付核验","逐项检查"],["确认收货","满意收官"]];
+var STEPS=[["已下单","提交需求"],["核对需求","确认能做"],["确认报价","点头再付"],["扫码付款","认单发密钥"],["制作中","状态可查"],["交付核验","逐项检查"],["确认收货","满意收官"]];
 var flow=document.getElementById("flowSteps");
 STEPS.forEach(function(s,i){var e=document.createElement("div");e.className="fstep";e.innerHTML="<div class='n'>"+(i+1)+"</div><b>"+s[0]+"</b><p>"+s[1]+"</p>";flow.appendChild(e)});
 var submitted={};
@@ -906,8 +906,10 @@ function save(){try{localStorage.setItem("xmFabState",JSON.stringify(state))}cat
 function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v))}
 function applyPos(left,top){
   var w=fab.offsetWidth,h=fab.offsetHeight;
+  var cta=document.querySelector(".sticky-cta"),reserve=12;
+  if(cta&&getComputedStyle(cta).display!=="none"){var cr=cta.getBoundingClientRect();if(cr.height>0)reserve=Math.max(reserve,innerHeight-cr.top+10)}
   left=clamp(left,4,Math.max(4,innerWidth-w-4));
-  top=clamp(top,4,Math.max(4,innerHeight-h-4));
+  top=clamp(top,4,Math.max(4,innerHeight-h-reserve));
   fab.style.left=left+"px";fab.style.top=top+"px";fab.style.right="auto";fab.style.bottom="auto";
   state.left=left;state.top=top;
   state.side=(left+w/2<innerWidth/2)?"left":"right";
