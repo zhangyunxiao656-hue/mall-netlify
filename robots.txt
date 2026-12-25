@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://strong-halva-4a24c3.netlify.app/sitemap.xml
