@@ -160,9 +160,85 @@ summary{font-weight:800;cursor:pointer}details p{color:var(--mut);line-height:1.
 @media(max-width:640px){.order-summary .ord-price{margin-left:0;text-align:left}}
 @media(prefers-color-scheme:dark){.back-btn{background:#1e1830}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}.showcase{transform:none}}
+
+/* ===== 高端灵动重设计 ===== */
+:root{--ink:#f5efe4;--ink2:#cfc6b4;--mut:#9a917f;--paper:#0a0910;--card:rgba(255,255,255,.045);--vio:#c9a45c;--vio2:#e6c887;--coral:#e8b06a;--amber:#e6c887;--mint:#7fd8b4;--line:rgba(230,200,135,.18);--shadow:0 30px 70px rgba(0,0,0,.5);--shadow2:0 14px 40px rgba(0,0,0,.35);--r:24px}
+body{background:radial-gradient(1100px 600px at 80% -10%,#2a2140 0,transparent 55%),radial-gradient(900px 500px at 0% 20%,#1d1830 0,transparent 50%),#0a0910;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+.aurora{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 18s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:520px;height:520px;background:#4a3577;top:-180px;left:-120px}
+.aurora i:nth-child(2){width:460px;height:460px;background:#7a5320;top:10%;right:-160px;animation-delay:-6s;opacity:.35}
+.aurora i:nth-child(3){width:380px;height:380px;background:#173f3a;bottom:-160px;left:38%;animation-delay:-12s;opacity:.4}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,50px) scale(1.12)}}
+.cursor-glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(230,200,135,.09),transparent 65%);transform:translate(-50%,-50%);left:50%;top:30%}
+nav,main,header,section,footer,.sticky-cta{position:relative;z-index:1}
+.nav-in{background:rgba(16,14,24,.62);border:1px solid rgba(230,200,135,.22);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5)}
+.logo{font-family:"Songti SC","STSong","Noto Serif SC",serif;letter-spacing:2px}
+.logo-mark{background:linear-gradient(140deg,#e6c887,#a97f3d);color:#191307;box-shadow:0 10px 24px rgba(201,164,92,.35);font-family:"Songti SC",serif}
+.nav-links a{position:relative;padding:4px 0}.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--vio2);transition:width .35s}.nav-links a:hover::after{width:100%}
+.nav-cta{background:linear-gradient(120deg,#e6c887,#b98d45);color:#191307}
+.nav-cta:hover{background:linear-gradient(120deg,#f2d9a0,#c9a45c)}
+.pill{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--ink2);backdrop-filter:blur(10px)}
+h1,h2{font-family:"Songti SC","STSong","Noto Serif SC","PingFang SC",serif;font-weight:700;letter-spacing:1px}
+h1{font-size:clamp(42px,6.4vw,72px)}
+h1 .grad{background:linear-gradient(95deg,#f2d9a0,#c9a45c 45%,#fff3d6 70%,#b98d45);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:shine 6s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.lede{color:var(--ink2)}
+.btn{letter-spacing:1px;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.btn-p{background:linear-gradient(120deg,#e6c887,#b98d45);color:#191307;box-shadow:0 16px 36px rgba(201,164,92,.32)}
+.btn-p:hover{box-shadow:0 22px 44px rgba(201,164,92,.45)}
+.btn-s{background:rgba(255,255,255,.05);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.hero-stats{display:flex;gap:0;justify-content:center;margin:44px auto 6px;max-width:720px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(14px);overflow:hidden}
+.hero-stats div{flex:1;padding:18px 6px;border-left:1px solid var(--line)}.hero-stats div:first-child{border-left:0}
+.hero-stats b{display:block;font-family:"Songti SC",serif;font-size:28px;color:var(--vio2)}
+.hero-stats span{font-size:12.5px;color:var(--mut);letter-spacing:1px}
+.trust span{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--ink2)}
+.showcase{background:linear-gradient(150deg,rgba(42,33,64,.92),rgba(24,19,38,.94) 55%,rgba(58,42,24,.9));border:1px solid rgba(230,200,135,.28)}
+.sc-card{background:rgba(255,255,255,.06);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+.sc-card:hover{transform:translateY(-5px);border-color:rgba(230,200,135,.55)}
+.sc-card .ic{color:var(--vio2);font-size:22px}.sc-card .p{color:var(--vio2)}
+.chip{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--ink2);backdrop-filter:blur(8px)}
+.chip:hover{border-color:var(--vio2);color:var(--vio2)}
+.chip.on{background:linear-gradient(120deg,#e6c887,#b98d45);color:#191307;border-color:transparent}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid var(--line);backdrop-filter:blur(14px);will-change:transform}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(150deg,rgba(230,200,135,.5),transparent 40%,transparent 65%,rgba(230,200,135,.25));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.card:hover{box-shadow:0 28px 60px rgba(0,0,0,.5),0 0 0 1px rgba(230,200,135,.15)}
+.card .icon,.order-summary .icon{background:rgba(230,200,135,.1)!important;border:1px solid rgba(230,200,135,.3);color:var(--vio2)}
+.icon svg{width:26px;height:26px}
+.order-summary .icon svg{width:34px;height:34px}
+.hot{background:rgba(230,200,135,.14);color:var(--vio2);border:1px solid rgba(230,200,135,.35)}
+.card h3{font-family:"Songti SC","Noto Serif SC",serif;letter-spacing:1px}
+.card .meta span{background:rgba(255,255,255,.06);color:var(--ink2)}
+.price{color:var(--vio2);font-family:"Songti SC",serif}
+.buy{background:transparent;color:var(--vio2);border:1px solid rgba(230,200,135,.5);transition:all .3s}
+.buy:hover{background:linear-gradient(120deg,#e6c887,#b98d45);color:#191307}
+.flow-wrap,.panel,details,.promise .item{background:rgba(255,255,255,.045);border-color:var(--line);backdrop-filter:blur(14px)}
+.fstep{background:rgba(255,255,255,.04);border-color:var(--line);transition:transform .3s,border-color .3s}
+.fstep:hover{transform:translateY(-4px);border-color:rgba(230,200,135,.5)}
+.fstep .n{background:linear-gradient(140deg,#e6c887,#a97f3d);color:#191307}
+input,select,textarea{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--vio2);box-shadow:0 0 0 4px rgba(230,200,135,.15);background:rgba(255,255,255,.07)}
+select option{color:#191307}
+::placeholder{color:#6f675a}
+.promise .ic{color:var(--vio2)}
+.order-summary{background:linear-gradient(135deg,rgba(42,33,64,.95),rgba(58,42,24,.92));border:1px solid rgba(230,200,135,.3)}
+.order-summary .ord-price b{color:var(--vio2);font-family:"Songti SC",serif}
+.back-btn{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--ink);backdrop-filter:blur(10px)}
+.back-btn:hover{color:var(--vio2)}
+#result{background:rgba(127,216,180,.08)}
+.sticky-cta{background:rgba(16,14,24,.85)!important;border:1px solid var(--line)}
+.sticky-cta a{background:linear-gradient(120deg,#e6c887,#b98d45)!important;color:#191307!important}
+.reveal{transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+.sec-head h2::before{content:"✦ ";color:var(--vio2);font-size:.7em;vertical-align:middle}
+footer{letter-spacing:2px}
+::selection{background:rgba(230,200,135,.35)}
+:focus-visible{outline-color:rgba(230,200,135,.7)}
+@media(prefers-color-scheme:dark){:root{--ink:#f5efe4;--ink2:#cfc6b4;--mut:#9a917f;--paper:#0a0910;--card:rgba(255,255,255,.045);--line:rgba(230,200,135,.18)}.nav-in,.pill,.btn-s,.chip,.flow-wrap,.panel,.promise .item,details{background:rgba(255,255,255,.045)}.fstep{background:rgba(255,255,255,.04)}input,select,textarea{background:rgba(255,255,255,.05)}.card .meta span{background:rgba(255,255,255,.06)}.back-btn{background:rgba(255,255,255,.05)}}
+@media(max-width:720px){.hero{padding-top:48px}.hero-stats b{font-size:21px}.showcase{padding:24px}}
 </style>
 </head>
-<body>
+<body><div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="cursor-glow" aria-hidden="true"></div>
 <a class="skip" href="#services">跳到服务列表</a>
 <nav aria-label="主导航"><div class="nav-in">
   <a class="logo" href="#"><span class="logo-mark">宝</span>宝库接单</a>
@@ -180,13 +256,13 @@ summary{font-weight:800;cursor:pointer}details p{color:var(--mut);line-height:1.
     <a class="btn btn-p" href="#services">看看服务和价格</a>
     <a class="btn btn-s" href="#order">直接下单</a>
   </div>
-  <div class="trust"><span>✓ 先报价后付款</span><span>✓ 交付逐项核验</span><span>✓ 订单防重复扣款</span><span>✓ 未开始全额退</span></div>
+  <div class="hero-stats"><div><b>12</b><span>项明码服务</span></div><div><b>¥20</b><span>起步价</span></div><div><b>7</b><span>步状态可查</span></div><div><b>0</b><span>先付款风险</span></div></div><div class="trust"><span>✓ 先报价后付款</span><span>✓ 交付逐项核验</span><span>✓ 订单防重复扣款</span><span>✓ 未开始全额退</span></div>
 
   <div class="stage"><div class="showcase">
     <div class="sc-top"><b>本周主推</b><span class="sc-badge">价格与之前一致</span></div>
     <div class="sc-grid">
-      <div class="sc-card" data-order="0" role="button" tabindex="0" aria-label="下单简历优化" style="cursor:pointer"><div class="ic">🧾</div><h4>简历优化</h4><p>按目标岗位重写排版，Word + PDF 双交付。</p><div class="p">¥20 起</div></div>
-      <div class="sc-card" data-order="3" role="button" tabindex="0" aria-label="下单PPT排版" style="cursor:pointer"><div class="ic">🎨</div><h4>PPT 排版美化</h4><p>模板套用加排版精修，汇报答辩都体面。</p><div class="p">¥30 起</div></div>
+      <div class="sc-card" data-order="0" role="button" tabindex="0" aria-label="下单简历优化" style="cursor:pointer"><div class="ic">✦</div><h4>简历优化</h4><p>按目标岗位重写排版，Word + PDF 双交付。</p><div class="p">¥20 起</div></div>
+      <div class="sc-card" data-order="3" role="button" tabindex="0" aria-label="下单PPT排版" style="cursor:pointer"><div class="ic">◆</div><h4>PPT 排版美化</h4><p>模板套用加排版精修，汇报答辩都体面。</p><div class="p">¥30 起</div></div>
     </div>
   </div></div>
 </header>
@@ -210,7 +286,7 @@ summary{font-weight:800;cursor:pointer}details p{color:var(--mut);line-height:1.
 <section class="wrap order-page view-hidden" id="orderView" aria-label="独立下单页">
     <button class="back-btn" id="backBtn" type="button">← 返回全部服务</button>
     <div class="order-summary">
-      <div class="icon" id="ordIcon">🧾</div>
+      <div class="icon" id="ordIcon">✦</div>
       <div><h2 id="ordName" tabindex="-1">简历优化</h2><p id="ordDesc"></p></div>
       <div class="ord-price"><b id="ordPrice">¥20</b><span id="ordUnit">元起 · 先报价后付款</span></div>
     </div>
@@ -238,10 +314,10 @@ summary{font-weight:800;cursor:pointer}details p{color:var(--mut);line-height:1.
         <div id="result" role="status" aria-live="polite"></div>
       </div>
       <div class="promise reveal">
-        <div class="item"><span class="ic">🛡️</span><div><b>先确认，再付款</b><p>人工服务先核对需求、报准价，你点头才付款；</p></div></div>
-        <div class="item"><span class="ic">🔍</span><div><b>交付逐项核验</b><p>格式、字数、完整性逐项查过才交付，不交半成品。</p></div></div>
-        <div class="item"><span class="ic">↩️</span><div><b>退款规则写明</b><p>未开始全额退；看样不满意退 70%；交付不合格按比例退。</p></div></div>
-        <div class="item"><span class="ic">🧷</span><div><b>订单防重复</b><p>同一笔重复提交只生成一个订单号，不会重复扣款。</p></div></div>
+        <div class="item"><span class="ic">✦</span><div><b>先确认，再付款</b><p>人工服务先核对需求、报准价，你点头才付款；</p></div></div>
+        <div class="item"><span class="ic">◎</span><div><b>交付逐项核验</b><p>格式、字数、完整性逐项查过才交付，不交半成品。</p></div></div>
+        <div class="item"><span class="ic">↺</span><div><b>退款规则写明</b><p>未开始全额退；看样不满意退 70%；交付不合格按比例退。</p></div></div>
+        <div class="item"><span class="ic">⬡</span><div><b>订单防重复</b><p>同一笔重复提交只生成一个订单号，不会重复扣款。</p></div></div>
       </div>
     </div>
 </section>
@@ -260,18 +336,18 @@ summary{font-weight:800;cursor:pointer}details p{color:var(--mut);line-height:1.
 <script src="config.js"></script>
 <script>
 var SERVICES=[
- {name:"简历优化",cat:"文档",icon:"🧾",bg:"#e8f6ff",price:20,unit:"元起",desc:"按目标岗位重写与排版，交付 Word + PDF。",tags:["Word+PDF","按岗位改"],hot:true},
- {name:"翻译",cat:"文档",icon:"🌐",bg:"#e9f9f1",price:20,unit:"元起",desc:"中英互译，保留原排版与术语一致。",tags:["保留排版"]},
- {name:"普通论文辅导",cat:"文档",icon:"✍️",bg:"#f3eaff",price:25,unit:"元 / 3000字",desc:"选题、提纲、写作辅导与修改，格式对齐学校要求。",tags:["提纲+修改","格式对齐"]},
- {name:"PPT 排版",cat:"设计",icon:"🎨",bg:"#ffeef2",price:30,unit:"元起",desc:"模板套用加排版美化，汇报答辩都体面。",tags:["模板+精修"],hot:true},
- {name:"平面设计",cat:"设计",icon:"🖼️",bg:"#fff6e0",price:30,unit:"元起",desc:"海报、封面、配图，审美第一关过稿。",tags:["海报","封面"]},
- {name:"CAD 绘图",cat:"工程",icon:"📐",bg:"#e8f6ff",price:60,unit:"元起",desc:"二维绘图与出图，标注规范。",tags:["出图"]},
- {name:"视频剪辑 / 动画",cat:"设计",icon:"🎬",bg:"#f3eaff",price:60,unit:"元起",desc:"剪辑、字幕、简单动画，抽帧核验后交付。",tags:["字幕","动画"]},
- {name:"电路仿真 / PCB",cat:"工程",icon:"🔌",bg:"#e9f9f1",price:80,unit:"元起",desc:"仿真搭建与 PCB 绘制，结果可复现。",tags:["仿真","PCB"]},
- {name:"网站 / 小程序",cat:"开发",icon:"💻",bg:"#e8f6ff",price:100,unit:"元起",desc:"页面搭建与部署，上线实测给你链接。",tags:["部署上线"]},
- {name:"3D 建模",cat:"设计",icon:"🧊",bg:"#ffeef2",price:100,unit:"元起",desc:"建模与渲染出图，多角度预览。",tags:["渲染出图"]},
- {name:"Unity 开发",cat:"开发",icon:"🎮",bg:"#f3eaff",price:120,unit:"元起",desc:"场景与交互实现，可运行演示。",tags:["可演示"]},
- {name:"UE 开发",cat:"开发",icon:"🕹️",bg:"#fff3e0",price:150,unit:"元起",desc:"场景搭建与蓝图逻辑，画面质感拉满。",tags:["蓝图"]}
+ {name:"简历优化",cat:"文档",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h5'/></svg>",bg:"#e8f6ff",price:20,unit:"元起",desc:"按目标岗位重写与排版，交付 Word + PDF。",tags:["Word+PDF","按岗位改"],hot:true},
+ {name:"翻译",cat:"文档",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 6h9 M8 4v2c0 5-3 9-6 11 M6 9c2 4 5 7 9 9 M13 20l4-9 4 9 M14.5 17h5'/></svg>",bg:"#e9f9f1",price:20,unit:"元起",desc:"中英互译，保留原排版与术语一致。",tags:["保留排版"]},
+ {name:"普通论文辅导",cat:"文档",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 20c8-1 14-7 15-15-8 1-14 7-15 15z M5 20c1-6 5-10 10-12'/></svg>",bg:"#f3eaff",price:25,unit:"元 / 3000字",desc:"选题、提纲、写作辅导与修改，格式对齐学校要求。",tags:["提纲+修改","格式对齐"]},
+ {name:"PPT 排版",cat:"设计",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 5h16v11H4z M12 16v4 M8 20h8 M8 12l3-3 2 2 3-4'/></svg>",bg:"#ffeef2",price:30,unit:"元起",desc:"模板套用加排版美化，汇报答辩都体面。",tags:["模板+精修"],hot:true},
+ {name:"平面设计",cat:"设计",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 20l4-1L19 8l-3-3L5 16z M14 7l3 3'/></svg>",bg:"#fff6e0",price:30,unit:"元起",desc:"海报、封面、配图，审美第一关过稿。",tags:["海报","封面"]},
+ {name:"CAD 绘图",cat:"工程",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 20L20 4 M4 16v4h4 M16 4h4v4 M9 15l-2-2 M13 11l-2-2'/></svg>",bg:"#e8f6ff",price:60,unit:"元起",desc:"二维绘图与出图，标注规范。",tags:["出图"]},
+ {name:"视频剪辑 / 动画",cat:"设计",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 6h16v12H4z M10 9l5 3-5 3z'/></svg>",bg:"#f3eaff",price:60,unit:"元起",desc:"剪辑、字幕、简单动画，抽帧核验后交付。",tags:["字幕","动画"]},
+ {name:"电路仿真 / PCB",cat:"工程",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M9 3v4 M15 3v4 M7 7h10v5a5 5 0 0 1-10 0z M12 17v4'/></svg>",bg:"#e9f9f1",price:80,unit:"元起",desc:"仿真搭建与 PCB 绘制，结果可复现。",tags:["仿真","PCB"]},
+ {name:"网站 / 小程序",cat:"开发",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 5h16v11H4z M2 20h20 M9 9l-2 2 2 2 M15 9l2 2-2 2'/></svg>",bg:"#e8f6ff",price:100,unit:"元起",desc:"页面搭建与部署，上线实测给你链接。",tags:["部署上线"]},
+ {name:"3D 建模",cat:"设计",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3l8 4v10l-8 4-8-4V7z M12 3v18 M4 7l8 4 8-4'/></svg>",bg:"#ffeef2",price:100,unit:"元起",desc:"建模与渲染出图，多角度预览。",tags:["渲染出图"]},
+ {name:"Unity 开发",cat:"开发",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6 8h12a4 4 0 0 1 4 4c0 2-2 4-4 3l-2-2H8l-2 2c-2 1-4-1-4-3a4 4 0 0 1 4-4z M8 11v4 M6 13h4 M16 11h.1 M18 13h.1'/></svg>",bg:"#f3eaff",price:120,unit:"元起",desc:"场景与交互实现，可运行演示。",tags:["可演示"]},
+ {name:"UE 开发",cat:"开发",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 4h14v16H5z M9 16V8l6 8V8'/></svg>",bg:"#fff3e0",price:150,unit:"元起",desc:"场景搭建与蓝图逻辑，画面质感拉满。",tags:["蓝图"]}
 ];
 var CATS=["全部","文档","设计","工程","开发"];
 var grid=document.getElementById("grid"),sel=document.getElementById("svc"),filters=document.getElementById("filters");
@@ -376,7 +452,7 @@ document.getElementById("orderBtn").onclick=function(){
 var HOME_TITLE=document.title;
 function syncSummary(){
   var s=SERVICES[sel.selectedIndex];if(!s)return;
-  document.getElementById("ordIcon").textContent=s.icon;
+  document.getElementById("ordIcon").innerHTML=s.icon;
   document.getElementById("ordIcon").style.background=s.bg;
   document.getElementById("ordName").textContent=s.name;
   document.getElementById("ordDesc").textContent=s.desc;
@@ -436,6 +512,27 @@ document.querySelectorAll("[data-order]").forEach(function(el){
 syncSummary();route();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+
+/* 高端灵动：卡片倾斜 + 光标光晕 + 交错入场 */
+(function(){
+  var glow=document.querySelector(".cursor-glow");
+  if(glow&&matchMedia("(pointer:fine)").matches){
+    var tx=innerWidth/2,ty=innerHeight*.3,cx=tx,cy=ty;
+    addEventListener("pointermove",function(e){tx=e.clientX;ty=e.clientY},{passive:true});
+    (function loop(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;glow.style.left=cx+"px";glow.style.top=cy+"px";requestAnimationFrame(loop)})();
+  }
+  function tilt(el){
+    if(!matchMedia("(pointer:fine)").matches)return;
+    el.addEventListener("pointermove",function(e){
+      var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform="perspective(900px) rotateY("+(x*7)+"deg) rotateX("+(-y*7)+"deg) translateY(-6px)";
+    });
+    el.addEventListener("pointerleave",function(){el.style.transform=""});
+  }
+  document.querySelectorAll(".card,.sc-card").forEach(tilt);
+  new MutationObserver(function(){document.querySelectorAll(".card:not([data-tilt])").forEach(function(c){c.dataset.tilt=1;tilt(c)})}).observe(document.getElementById("grid"),{childList:true});
+  document.querySelectorAll(".grid .card").forEach(function(c,i){c.style.transitionDelay=(i%4*70)+"ms"});
+})();
 </script>
 </body>
 </html>
