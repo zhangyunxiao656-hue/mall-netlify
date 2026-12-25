@@ -1,8 +1,19 @@
-// UE sample actor (sample, not a client case)
-#include "SampleDoor.h"
-ASampleDoor::ASampleDoor(){ PrimaryActorTick.bCanEverTick = true; }
-void ASampleDoor::BeginPlay(){ Super::BeginPlay(); }
-void ASampleDoor::Tick(float DeltaTime){
-  Super::Tick(DeltaTime);
-  if (bOpening) AddActorLocalRotation(FRotator(0.f, 45.f * DeltaTime, 0.f));
+#include "WalkPawn.h"
+AWalkPawn::AWalkPawn() { PrimaryActorTick.bCanEverTick = true; }
+void AWalkPawn::Tick(float DeltaTime)
+{
+    Super::Tick(DeltaTime);
+    FVector Dir = GetInputVector();          // WASD 输入向量
+    AddMovementInput(Dir, Speed);
+    TraceInteract();                          // 射线 300cm 交互检测
+}
+void AWalkPawn::TraceInteract()
+{
+    FHitResult Hit;
+    FVector Start = GetActorLocation();
+    FVector End = Start + GetActorForwardVector() * 300.f;
+    if (GetWorld()->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility))
+    {
+        // 命中可交互物：显示提示，E 键触发
+    }
 }

@@ -1,8 +1,14 @@
-# 中英对照翻译样例（样例，非客户案例）
+# 翻译样例 · 中英对照（术语表锁定）
 
-| 原文 | 译文 |
-|---|---|
-| The city library will extend its opening hours from next month to better serve readers. | 市图书馆将从下月起延长开放时间，以便更好地服务读者。 |
-| Please submit the application before Friday, together with a copy of your ID card. | 请于周五前提交申请，并附身份证复印件一份。 |
+| 原文 Source | 译文 Target | 术语注 |
+|---|---|---|
+| The device shall withstand 1.5x rated pressure for 30 min without leakage. | 设备应能承受 1.5 倍额定压力，持续 30 分钟无泄漏。 | shall=应（强制）；rated pressure=额定压力 |
+| Torque: 25 N·m ±5% | 扭矩：25 N·m，公差 ±5% | 单位保留 SI |
+| See Appendix B, Fig. 4-2. | 见附录 B 图 4-2。 | 交叉引用同步 |
+| The warranty does not cover consumables. | 保修不涵盖耗材。 | consumables=耗材 |
 
-术语表：opening hours 开放时间；application 申请表；ID card 身份证；submit 提交。
+## 术语表（节选）
+- rated pressure 额定压力 / torque 扭矩 / consumables 耗材 / appendix 附录
+
+## 质检
+同一术语全文统一；数字、单位、图号逐项对账；长句拆分不断义。样例虚构文本。
