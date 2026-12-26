@@ -150,11 +150,11 @@ var submitted={};
 /* 商城服务 -> orders_api 的 type/service_type（后端白名单，改名须同步 orders_api.py） */
 var API_MAP={
  "简历制作":["文科","简历/求职材料"],"翻译":["文科","翻译/英语"],
- "论文成稿":["论文","论文成稿写作与撰写"],"PPT 制作":["设计","PPT/视频"],
+ "论文成稿":["论文","论文成稿修改与排版"],"PPT 制作":["设计","PPT/视频"],
  "平面设计":["设计","平面设计"],"CAD 制图":["理工","CAD 制图"],
- "视频制作":["设计","视频剪辑/动画"],"电路 / PCB 制作":["理工","电路仿真/PCB"],
- "网站制作":["计算机","网站/小程序开发"],"3D 建模":["设计","3D 建模"],
- "Unity 制作":["计算机","Unity 游戏开发"],"UE 制作":["计算机","虚幻引擎 (UE) 制作"]
+ "视频制作":["设计","视频制作"],"电路 / PCB 制作":["理工","电路/PCB制作"],
+ "网站制作":["计算机","网站制作"],"3D 建模":["设计","3D 建模"],
+ "Unity 制作":["计算机","Unity 制作"],"UE 制作":["计算机","虚幻引擎 (UE) 制作"]
 };
 var FMT_MAP={"Word 文档":"Word","PDF":"PDF","PPT 文件":"PPT","源文件 + PDF":"其他","图片":"设计图","其他（备注里写）":"其他"};
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -659,9 +659,9 @@ var KB=[
 {k:["论文","代写","降重","降ai","考试","代考"],a:"这个要先和你说清楚哦，乖～论文做排版、结构梳理与修改，成品交付和表达润色哒，不代写、不降重降AI、也不代考哦 (´･ω･`)。你把自己的稿子和学校格式要求发来，我按成品交付认真帮你改好、排漂亮，放心交给我呀～"},
 {k:["简历"],a:"简历制作 ¥20 起哦，一页版加 Word/PDF 都给你哒～(๑•̀ㅂ•́)و✧ 你把现有简历和目标岗位在网页下单时提交就好啦，我先核对报价，你确认了我再开工。岗位写得越具体，我帮你改得越贴合哦～"},
 {k:["ppt","课件","答辩"],a:"PPT制作 ¥30 起呀，封面加内页会统一成一套好看的风格哦～(｡･ω･｡)ﾉ♡ 你把内容大纲、页数和截止时间发来，我先报价，你点头我再做哒。有喜欢的配色或者模板感觉，也一起告诉我哦～"},
-{k:["cad","图纸","法兰"],a:"CAD绘图 ¥60 起哦，交工程图加DXF源文件哒～你把尺寸要求或者草图发来呀，我先仔细核对能不能做、怎么做，再给你报价哦 (๑•̀ㅂ•́)و✧。尺寸写得越全，画出来越准呢～"},
-{k:["视频","剪辑","动画"],a:"视频剪辑/动画 ¥60 起呀～你把素材发来，再告诉我想做多长、什么风格、要不要字幕哦 (｡･ω･｡)ﾉ♡。我先核对素材再报价，你确认了才开工哒。有参考视频的话也可以一起发我看看哦～"},
-{k:["网站","小程序","网页"],a:"网站/小程序 ¥100 起哦，交能直接打开的页面和源码说明哒～你说清想要什么功能、做几页呀，我先核对再报价哦 (๑•̀ㅂ•́)و✧。功能列得越细，我估得越准，不会中途乱加价哒～"},
+{k:["cad","图纸","法兰"],a:"CAD制图 ¥60 起哦，交工程图加DXF源文件哒～你把尺寸要求或者草图发来呀，我先仔细核对能不能做、怎么做，再给你报价哦 (๑•̀ㅂ•́)و✧。尺寸写得越全，画出来越准呢～"},
+{k:["视频","剪辑","动画"],a:"视频制作 ¥60 起呀～你把素材发来，再告诉我想做多长、什么风格、要不要字幕哦 (｡･ω･｡)ﾉ♡。我先核对素材再报价，你确认了才开工哒。有参考视频的话也可以一起发我看看哦～"},
+{k:["网站","小程序","网页"],a:"网站制作 ¥100 起哦，交能直接打开的页面和源码说明哒～你说清想要什么功能、做几页呀，我先核对再报价哦 (๑•̀ㅂ•́)و✧。功能列得越细，我估得越准，不会中途乱加价哒～"},
 {k:["微信","支付宝","联系","人工","客服电话"],a:"就在这里问我就可以啦，我一直在线陪你哒～(｡･ω･｡)ﾉ♡ 价格、流程、交付、退款，什么都可以问哦。问得具体一点，我答得更准呢，快试试呀～"},
 {k:["你好","在吗","hi","hello"],a:"你好呀你好呀，我是小墨，见到你超开心的～(｡･ω･｡)ﾉ♡ 价格、流程、交付都可以直接打字问我哦，或者点下面可爱的快捷问题也行哒。慢慢来，不着急，我陪你慢慢看呀～"}
 ];
@@ -670,7 +670,7 @@ var fab=document.getElementById("xmFab"),panel=document.getElementById("xmPanel"
 if(!panel||!msgs||!input||!chips){window.__xiaomo={open:function(){location.href="chat"}};return}
 var greeted=false;
 function add(text,me){var d=document.createElement("div");d.className="xm-msg "+(me?"me":"bot");d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;try{var h=JSON.parse(localStorage.getItem("xmChat")||"[]");h.push({t:text,me:!!me,at:Date.now()});localStorage.setItem("xmChat",JSON.stringify(h.slice(-30)))}catch(e){}}
-function answer(q){var s=q.toLowerCase();if(/格式|word|pdf|源文件/.test(s))return KB[8].a;var svc=[["简历","简历制作 ¥20 起哦，一页版加 Word/PDF 都给你哒～"],["翻译","翻译 ¥20 起呀，按字数和语种核对后确认哦～"],["论文","论文成稿 ¥25/3000字哦，做排版润色成品交付哒～"],["ppt","PPT制作 ¥30 起呀，封面内页统一风格哦～"],["平面","平面设计 ¥30 起哦，海报封面都可以哒～"],["cad","CAD绘图 ¥60 起呀，交工程图加DXF源文件哦～"],["视频","视频剪辑/动画 ¥60 起哦，时长风格先告诉我呀～"],["电路","电路仿真/PCB ¥80 起呀，先核对需求再确认哦～"],["网站","网站/小程序 ¥100 起哦，功能页数说清更准哒～"],["3d","3D建模 ¥100 起呀，先看参考图再确认哦～"],["unity","Unity开发 ¥120 起哦，交脚本和接入说明哒～"],["ue","UE开发 ¥150 起呀，交源码和说明哦～"]];if(/代写|降重|降ai|代考/.test(s))return KB[10].a;if(/多少钱|价格|收费|报价|费用/.test(s)){for(var n=0;n<svc.length;n++){if(s.indexOf(svc[n][0])>-1)return svc[n][1]+"(｡･ω･｡)ﾉ♡ 复杂一点的需求我会先仔细核对，再确认报价，你点头才付款哦～"}}for(var i=0;i<KB.length;i++){for(var j=0;j<KB[i].k.length;j++){if(s.indexOf(KB[i].k[j])>-1)return KB[i].a}}return "唔，这个我怕答不准呢，不敢乱说哦 (´･ω･`)。你把需求在下单页填清楚一点呀，我核对后认真给你报价哒；也可以换个说法再问我，或者点下面的快捷问题试试哦～"}
+function answer(q){var s=q.toLowerCase();if(/格式|word|pdf|源文件/.test(s))return KB[8].a;var svc=[["简历","简历制作 ¥20 起哦，一页版加 Word/PDF 都给你哒～"],["翻译","翻译 ¥20 起呀，按字数和语种核对后确认哦～"],["论文","论文成稿 ¥25/3000字哦，做排版润色成品交付哒～"],["ppt","PPT制作 ¥30 起呀，封面内页统一风格哦～"],["平面","平面设计 ¥30 起哦，海报封面都可以哒～"],["cad","CAD制图 ¥60 起呀，交工程图加DXF源文件哦～"],["视频","视频制作 ¥60 起哦，时长风格先告诉我呀～"],["电路","电路/PCB制作 ¥80 起呀，先核对需求再确认哦～"],["网站","网站制作 ¥100 起哦，功能页数说清更准哒～"],["3d","3D建模 ¥100 起呀，先看参考图再确认哦～"],["unity","Unity制作 ¥120 起哦，交脚本和接入说明哒～"],["ue","UE制作 ¥150 起呀，交源码和说明哦～"]];if(/代写|降重|降ai|代考/.test(s))return KB[10].a;if(/多少钱|价格|收费|报价|费用/.test(s)){for(var n=0;n<svc.length;n++){if(s.indexOf(svc[n][0])>-1)return svc[n][1]+"(｡･ω･｡)ﾉ♡ 复杂一点的需求我会先仔细核对，再确认报价，你点头才付款哦～"}}for(var i=0;i<KB.length;i++){for(var j=0;j<KB[i].k.length;j++){if(s.indexOf(KB[i].k[j])>-1)return KB[i].a}}return "唔，这个我怕答不准呢，不敢乱说哦 (´･ω･`)。你把需求在下单页填清楚一点呀，我核对后认真给你报价哒；也可以换个说法再问我，或者点下面的快捷问题试试哦～"}
 function send(q){q=(q||input.value).trim();if(!q)return;add(q,true);input.value="";setTimeout(function(){add(answer(q),false)},350)}
 CHIPS.forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=function(){send(c)};chips.appendChild(b)});
 function toggle(open){panel.classList.toggle("open",open);fab.setAttribute("aria-expanded",open?"true":"false");if(open){if(!greeted){greeted=true;try{var h=JSON.parse(localStorage.getItem("xmChat")||"[]").filter(function(m){return Date.now()-m.at<7*864e5});if(h.length){h.forEach(function(m){var d=document.createElement("div");d.className="xm-msg "+(m.me?"me":"bot");d.textContent=m.t;msgs.appendChild(d)});msgs.scrollTop=msgs.scrollHeight}else add("你好呀，我是小墨，见到你好开心～(｡･ω･｡)ﾉ♡ 价格、流程、交付、退款都可以问我哦，点下面的快捷问题也超方便哒，慢慢来不着急呀～",false)}catch(e){add("你好呀，我是小墨，见到你好开心～(｡･ω･｡)ﾉ♡ 价格、流程、交付、退款都可以问我哦，点下面的快捷问题也超方便哒，慢慢来不着急呀～",false)}}setTimeout(function(){input.focus()},60)}}

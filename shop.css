@@ -1270,3 +1270,23 @@ html.hicontrast{--mut:#d8cdb2!important;--muted:#d8cdb2!important}
 /* topbar-user-truncate-20261226 */
 .nav-auth{max-width:132px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:720px){.nav-auth{max-width:96px}}
+
+/* mobile-audit-20261226b: 390px全查修复层 */
+/* 样例卡 min-content 撑爆网格: 卡472px右侧被裁且不可达 -> 允许收缩 */
+.samples{grid-template-columns:repeat(auto-fit,minmax(min(248px,100%),1fr))}
+.sample{min-width:0;max-width:100%}
+.sample-img,.sample-img img{min-width:0;max-width:100%}
+.sample-links{min-width:0}
+.sample-links a{min-width:0;text-align:center}
+@media(max-width:720px){
+ .samples{grid-template-columns:minmax(0,1fr)!important}
+ /* 回顶: 此前被 display:none 误杀, 恢复左侧44px圆钮(客服在右下, 不冲突) */
+ #toTop{display:grid!important;place-items:center;left:12px!important;right:auto!important;width:44px!important;height:44px!important;bottom:calc(150px + env(safe-area-inset-bottom))!important;z-index:75}
+ #toTop.show,#toTop.bk-show{visibility:visible!important;opacity:.95!important;pointer-events:auto!important}
+ /* 页脚链接不被客服圆钮压住: 底部留出 fab+sticky 高度 */
+ footer{padding-bottom:150px!important}
+ .logo{display:inline-flex;align-items:center;min-height:44px}
+}
+/* 星标触控区 28->40, 图标 14->18 */
+#services .card .fav-btn{width:40px!important;height:40px!important;min-width:40px;min-height:40px}
+#services .card .fav-btn svg{width:18px;height:18px}

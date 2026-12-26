@@ -13,7 +13,7 @@ header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:
 header a{color:#e6c887;text-decoration:none;font-size:22px;line-height:1;padding:8px}
 .ava{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#3a3348,#12101a);border:1px solid rgba(230,200,135,.6);color:#e6c887;font-size:19px;position:relative}
 .ava i{position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#4ade80;border:2px solid #12101a}
-header b{font-size:18px}header small{display:block;color:#cbbd9d;font-size:13px}
+header b,header h1{font-size:18px;margin:0}header small{display:block;color:#cbbd9d;font-size:13px}
 #xmMsgs{flex:1;overflow-y:auto;padding:18px 14px;display:flex;flex-direction:column;gap:12px;max-width:760px;width:100%;margin:0 auto}
 .xm-msg{max-width:86%;padding:12px 16px;border-radius:20px;white-space:pre-wrap;word-break:break-word}
 .xm-msg.bot{background:#1b1826;border:1px solid rgba(230,200,135,.25);border-bottom-left-radius:6px;align-self:flex-start}
@@ -23,8 +23,9 @@ header b{font-size:18px}header small{display:block;color:#cbbd9d;font-size:13px}
 .foot{display:flex;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(230,200,135,.3);background:#12101a;max-width:760px;width:100%;margin:0 auto}
 .foot input{flex:1;min-height:50px;border-radius:999px;border:1px solid rgba(230,200,135,.4);background:#0a0910;color:#f3ead6;padding:0 18px;font-size:16px;outline:none}
 .foot button{min-height:50px;padding:0 24px;border:0;border-radius:999px;background:#e6c887;color:#141118;font-weight:700;font-size:16px;cursor:pointer}
+/* mobile-audit-20261226b */header>a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
 </style></head><body>
-<header><a href="./" aria-label="返回商城">‹</a><span class="ava">墨<i></i></span><div><b>客服小墨</b><small>在线陪你聊呀～有问题尽管问我哦 (｡･ω･｡)ﾉ♡</small></div></header>
+<header><a href="./" aria-label="返回商城">‹</a><span class="ava">墨<i></i></span><div><h1>客服小墨</h1><small>在线陪你聊呀～有问题尽管问我哦 (｡･ω･｡)ﾉ♡</small></div></header>
 <div id="xmMsgs" aria-live="polite"></div>
 <div id="xmChips"></div>
 <div class="foot"><input id="xmInput" type="text" maxlength="300" placeholder="问我价格、流程、交付都可以呀～" aria-label="输入咨询内容" autocomplete="off"><button id="xmSend" type="button">发送</button></div>
@@ -43,9 +44,9 @@ var KB=[
 {k:["论文","代写","降重","降ai","考试","代考"],a:"这个要先和你说清楚哦，乖～论文做排版、结构梳理与修改，成品交付和表达润色哒，不代写、不降重降AI、也不代考哦 (´･ω･`)。你把自己的稿子和学校格式要求发来，我按成品交付认真帮你改好、排漂亮，放心交给我呀～"},
 {k:["简历"],a:"简历制作 ¥20 起哦，一页版加 Word/PDF 都给你哒～(๑•̀ㅂ•́)و✧ 你把现有简历和目标岗位在网页下单时提交就好啦，我先核对报价，你确认了我再开工。岗位写得越具体，我帮你改得越贴合哦～"},
 {k:["ppt","课件","答辩"],a:"PPT制作 ¥30 起呀，封面加内页会统一成一套好看的风格哦～(｡･ω･｡)ﾉ♡ 你把内容大纲、页数和截止时间发来，我先报价，你点头我再做哒。有喜欢的配色或者模板感觉，也一起告诉我哦～"},
-{k:["cad","图纸","法兰"],a:"CAD绘图 ¥60 起哦，交工程图加DXF源文件哒～你把尺寸要求或者草图发来呀，我先仔细核对能不能做、怎么做，再给你报价哦 (๑•̀ㅂ•́)و✧。尺寸写得越全，画出来越准呢～"},
-{k:["视频","剪辑","动画"],a:"视频剪辑/动画 ¥60 起呀～你把素材发来，再告诉我想做多长、什么风格、要不要字幕哦 (｡･ω･｡)ﾉ♡。我先核对素材再报价，你确认了才开工哒。有参考视频的话也可以一起发我看看哦～"},
-{k:["网站","小程序","网页"],a:"网站/小程序 ¥100 起哦，交能直接打开的页面和源码说明哒～你说清想要什么功能、做几页呀，我先核对再报价哦 (๑•̀ㅂ•́)و✧。功能列得越细，我估得越准，不会中途乱加价哒～"},
+{k:["cad","图纸","法兰"],a:"CAD制图 ¥60 起哦，交工程图加DXF源文件哒～你把尺寸要求或者草图发来呀，我先仔细核对能不能做、怎么做，再给你报价哦 (๑•̀ㅂ•́)و✧。尺寸写得越全，画出来越准呢～"},
+{k:["视频","剪辑","动画"],a:"视频制作 ¥60 起呀～你把素材发来，再告诉我想做多长、什么风格、要不要字幕哦 (｡･ω･｡)ﾉ♡。我先核对素材再报价，你确认了才开工哒。有参考视频的话也可以一起发我看看哦～"},
+{k:["网站","小程序","网页"],a:"网站制作 ¥100 起哦，交能直接打开的页面和源码说明哒～你说清想要什么功能、做几页呀，我先核对再报价哦 (๑•̀ㅂ•́)و✧。功能列得越细，我估得越准，不会中途乱加价哒～"},
 {k:["微信","支付宝","联系","人工","客服电话"],a:"就在这里问我就可以啦，我一直在线陪你哒～(｡･ω･｡)ﾉ♡ 价格、流程、交付、退款，什么都可以问哦。问得具体一点，我答得更准呢，快试试呀～"},
 {k:["你好","在吗","hi","hello"],a:"你好呀你好呀，我是小墨，见到你超开心的～(｡･ω･｡)ﾉ♡ 价格、流程、交付都可以直接打字问我哦，或者点下面可爱的快捷问题也行哒。慢慢来，不着急，我陪你慢慢看呀～"}
 ];
@@ -53,7 +54,7 @@ var CHIPS=["价格怎么算","怎么下单","多久交付","怎么付款","不�
 
 var msgs=document.getElementById("xmMsgs"),input=document.getElementById("xmInput"),chips=document.getElementById("xmChips");
 function add(text,me){var d=document.createElement("div");d.className="xm-msg "+(me?"me":"bot");d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;try{var h=JSON.parse(localStorage.getItem("xmChat")||"[]");h.push({t:text,me:!!me,at:Date.now()});localStorage.setItem("xmChat",JSON.stringify(h.slice(-30)))}catch(e){}}
-function answer(q){var s=q.toLowerCase();if(/格式|word|pdf|源文件/.test(s))return KB[8].a;var svc=[["简历","简历制作 ¥20 起哦，一页版加 Word/PDF 都给你哒～"],["翻译","翻译 ¥20 起呀，按字数和语种核对后确认哦～"],["论文","论文成稿 ¥25/3000字哦，做排版润色成品交付哒～"],["ppt","PPT制作 ¥30 起呀，封面内页统一风格哦～"],["平面","平面设计 ¥30 起哦，海报封面都可以哒～"],["cad","CAD绘图 ¥60 起呀，交工程图加DXF源文件哦～"],["视频","视频剪辑/动画 ¥60 起哦，时长风格先告诉我呀～"],["电路","电路仿真/PCB ¥80 起呀，先核对需求再确认哦～"],["网站","网站/小程序 ¥100 起哦，功能页数说清更准哒～"],["3d","3D建模 ¥100 起呀，先看参考图再确认哦～"],["unity","Unity开发 ¥120 起哦，交脚本和接入说明哒～"],["ue","UE开发 ¥150 起呀，交源码和说明哦～"]];if(/代写|降重|降ai|代考/.test(s))return KB[10].a;if(/多少钱|价格|收费|报价|费用/.test(s)){for(var n=0;n<svc.length;n++){if(s.indexOf(svc[n][0])>-1)return svc[n][1]+"(｡･ω･｡)ﾉ♡ 复杂一点的需求我会先仔细核对，再确认报价，你点头才付款哦～"}}for(var i=0;i<KB.length;i++){for(var j=0;j<KB[i].k.length;j++){if(s.indexOf(KB[i].k[j])>-1)return KB[i].a}}return "唔，这个我怕答不准呢，不敢乱说哦 (´･ω･`)。你把需求在下单页填清楚一点呀，我核对后认真给你报价哒；也可以换个说法再问我，或者点下面的快捷问题试试哦～"}
+function answer(q){var s=q.toLowerCase();if(/格式|word|pdf|源文件/.test(s))return KB[8].a;var svc=[["简历","简历制作 ¥20 起哦，一页版加 Word/PDF 都给你哒～"],["翻译","翻译 ¥20 起呀，按字数和语种核对后确认哦～"],["论文","论文成稿 ¥25/3000字哦，做排版润色成品交付哒～"],["ppt","PPT制作 ¥30 起呀，封面内页统一风格哦～"],["平面","平面设计 ¥30 起哦，海报封面都可以哒～"],["cad","CAD制图 ¥60 起呀，交工程图加DXF源文件哦～"],["视频","视频制作 ¥60 起哦，时长风格先告诉我呀～"],["电路","电路/PCB制作 ¥80 起呀，先核对需求再确认哦～"],["网站","网站制作 ¥100 起哦，功能页数说清更准哒～"],["3d","3D建模 ¥100 起呀，先看参考图再确认哦～"],["unity","Unity制作 ¥120 起哦，交脚本和接入说明哒～"],["ue","UE制作 ¥150 起呀，交源码和说明哦～"]];if(/代写|降重|降ai|代考/.test(s))return KB[10].a;if(/多少钱|价格|收费|报价|费用/.test(s)){for(var n=0;n<svc.length;n++){if(s.indexOf(svc[n][0])>-1)return svc[n][1]+"(｡･ω･｡)ﾉ♡ 复杂一点的需求我会先仔细核对，再确认报价，你点头才付款哦～"}}for(var i=0;i<KB.length;i++){for(var j=0;j<KB[i].k.length;j++){if(s.indexOf(KB[i].k[j])>-1)return KB[i].a}}return "唔，这个我怕答不准呢，不敢乱说哦 (´･ω･`)。你把需求在下单页填清楚一点呀，我核对后认真给你报价哒；也可以换个说法再问我，或者点下面的快捷问题试试哦～"}
 
 function send(q){q=(q||input.value).trim();if(!q)return;add(q,true);input.value="";setTimeout(function(){add(answer(q),false)},350)}
 CHIPS.forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=function(){send(c)};chips.appendChild(b)});
