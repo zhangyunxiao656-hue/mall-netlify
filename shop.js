@@ -245,17 +245,24 @@ function goOrder(i){
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 function route(){
   var h=location.hash||"";
+  var isOrderPage=/(^|\/)order(\.html)?$/.test(location.pathname);
   if(h.indexOf("#order")===0){
     var n=parseInt(h.replace("#order-",""),10);
     showOrder(isNaN(n)||n<0||n>=SERVICES.length?sel.selectedIndex:n);
+  }else if(h==="#myorders"){
+    showHome("myorders");
   }else if(["#services","#samples","#flow","#acceptance","#paykey","#expand","#faq"].indexOf(h)>=0){
     showHome(h.slice(1));
+  }else if(isOrderPage){
+    /* loop-fix-20261227 P0: 游客直达/order默认展示下单表单,不再只剩查单卡 */
+    showOrder(sel.selectedIndex||0);
   }else{
     showHome(null);
   }
 }
 window.addEventListener("hashchange",route);
 document.getElementById("backBtn").onclick=function(){
+  if(/(^|\/)order(\.html)?$/.test(location.pathname)){location.href="services";return}
   if(location.hash==="#services")showHome("services");else location.hash="#services";
 };
 sel.addEventListener("change",function(){

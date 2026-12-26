@@ -393,6 +393,34 @@ nav a{font-size:13.5px!important;min-height:42px!important;white-space:nowrap}
 #view-thread .reply-comp .toolbar{gap:6px}
 #view-thread .reply-comp .tool{padding:5px 10px;font-size:12px;border-radius:999px;min-height:30px}
 .fab{z-index:60!important;bottom:calc(92px + env(safe-area-inset-bottom))!important}
+</style><style id="loop-fix-20261227">
+/* 首屏瘦身: tab/版块排序/分类各一行横滑,不再多行淹没帖子 */
+.mtabs{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;max-width:100%;box-sizing:border-box}
+.mtabs::-webkit-scrollbar,.pills::-webkit-scrollbar,.toolbar-row::-webkit-scrollbar{display:none}
+.mtab{flex:0 0 auto!important}
+.toolbar-row{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;max-width:100%;box-sizing:border-box;scrollbar-width:none}
+#catPills{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;max-width:100%;box-sizing:border-box;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pills{max-width:100%;box-sizing:border-box}
+.pill{flex:0 0 auto!important}
+.panel,.grid,.grid>div{min-width:0;max-width:100%}
+.searchbar{min-width:0}.searchbar input{min-width:0}
+/* FAB不压标题: 帖子行右侧留出按钮位,列表底部留白 */
+.thread-row{padding-right:64px!important;box-sizing:border-box}
+#postList{padding-bottom:120px!important}
+.fab{right:14px!important;bottom:calc(20px + env(safe-area-inset-bottom))!important}
+@media(max-width:720px){
+ .ba-head{padding:10px 2px 6px!important}
+ .id-banner{margin-bottom:8px!important}
+ .mtabs{margin-bottom:8px!important}
+ #catPills{margin-bottom:8px!important}
+}
+@media(max-width:360px){
+ .wrap{padding-left:12px!important;padding-right:12px!important;box-sizing:border-box}
+ .thread-row{padding-right:58px!important}
+ .toolbar-row{gap:5px!important}
+ .toolbar-row .pill{padding:5px 9px!important;font-size:12.5px!important}
+ #catPills .pill{padding:5px 10px!important;font-size:12.5px!important}
+}
 </style></head>
 <body>
 <nav><div class="nav-in"><a class="brand" href="./">宝库<b>接单</b></a><a href="./">首页</a><a href="services">服务</a><a href="forum" aria-current="page">论坛</a><a href="order">订单</a><a href="chat">客服</a></div></nav>

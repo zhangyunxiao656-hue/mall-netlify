@@ -1594,3 +1594,9 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .qr-box{text-align:center}
 #payQrImg{max-width:min(320px,86vw);height:auto;background:#fff;border:2px solid rgba(230,200,135,.65);border-radius:18px;padding:10px;box-shadow:0 14px 36px rgba(0,0,0,.45)}
 @media(max-width:430px){.bk-paycard{padding:16px 12px 12px!important}.bk-paycard .pay-big{font-size:34px}.bk-paycard .pay-qrs{gap:10px}.bk-qr figcaption{font-size:13.5px;padding:8px 4px}.bk-qr p{font-size:12.5px}.bk-pay-remark code{font-size:14.5px}}
+
+/* loop-fix-20261227 客服/回顶不压页脚: 页脚底部留白大于FAB高度,链接行限宽避开两侧按钮 */
+footer{padding-bottom:calc(128px + env(safe-area-inset-bottom))!important}
+@media(max-width:720px){
+ footer .footer-links,footer .foot-links{max-width:calc(100% - 112px)!important;margin-left:auto!important;margin-right:auto!important}
+}

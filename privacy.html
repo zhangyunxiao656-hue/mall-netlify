@@ -93,7 +93,16 @@ table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:to
 .bk-tail-card{margin:28px auto 0!important;max-width:1180px}
 @media(max-width:720px){body{padding-bottom:0!important}}
 </style>
-</head>
+<style id="loop-fix-20261227">
+/* 320不溢出: 表格定宽换行,不再横切第三列 */
+@media(max-width:640px){
+ table{display:table!important;width:100%!important;max-width:100%!important;table-layout:fixed!important;overflow:visible!important}
+ th,td{white-space:normal!important;word-break:break-word;overflow-wrap:anywhere;padding:9px 7px!important;font-size:13.5px;line-height:1.55}
+ th:nth-child(1){width:24%}th:nth-child(3){width:26%}
+ .card,.wrap{box-sizing:border-box;max-width:100%}
+ .card{padding:16px 14px!important}
+}
+</style></head>
 <body><noscript><p style="padding:16px;text-align:center">请开启 JavaScript。</p></noscript>
 <nav><div class="nav-in"><a class="brand" href="./">宝库<b>接单</b></a><a href="./">首页</a><a href="status">订单状态</a><a href="help">帮助中心</a><a href="privacy" aria-current="page">隐私说明</a><a href="terms">服务条款</a><a href="complaint">投诉</a></div></nav>
 <main class="wrap">
@@ -166,6 +175,6 @@ document.getElementById("clearLocal").onclick=function(){
   document.getElementById("clearMsg").textContent="已清除：下单草稿、匿名计数、偏好与核验记录。";
 };
 </script>
-<section><h2>账号、订单与文件</h2><p>邮箱注册，手机号选填。订单与文件仅下单账号、核对联系方式者及后台可见。交付保留7天；删除找客服小墨。评价审核后展示。</p></section><script src="detail.js?v=20261227qrstyle1" defer></script><script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})})}</script>
+<section><h2>账号、订单与文件</h2><p>邮箱注册，手机号选填。订单与文件仅下单账号、核对联系方式者及后台可见。交付保留7天；删除找客服小墨。评价审核后展示。</p></section><script src="detail.js?v=20261227loopfix1" defer></script><script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})})}</script>
 </body>
 </html>

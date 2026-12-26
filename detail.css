@@ -300,3 +300,9 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  .bk-notice-x{min-width:44px!important;min-height:44px!important}
  main.wrap,.wrap{padding-bottom:8px}
 }
+
+/* loop-fix-20261227 客服/回顶不压页脚: 页脚底部留白大于FAB高度,链接行限宽避开两侧按钮 */
+footer{padding-bottom:calc(128px + env(safe-area-inset-bottom))!important}
+@media(max-width:720px){
+ footer .footer-links,footer .foot-links{max-width:calc(100% - 112px)!important;margin-left:auto!important;margin-right:auto!important}
+}
