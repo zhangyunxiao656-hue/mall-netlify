@@ -191,7 +191,6 @@ main:focus,main:focus-visible,section:focus,section:focus-visible,article:focus,
 }
 
 /* detail-dock-fix2-20261226: 底部留白避dock,浮钮合并缩小,卡片紧凑 */
-.bk-font-btn{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid rgba(230,200,135,.45);background:transparent;color:#e6c887;font-size:13px;font-weight:700;cursor:pointer;padding:0}
 @media(max-width:720px){
  body{padding-bottom:calc(190px + env(safe-area-inset-bottom))!important}
  footer{padding-bottom:calc(170px + env(safe-area-inset-bottom))!important}

@@ -1,6 +1,6 @@
 {
  "files": 164,
- "bytes": 38164609,
+ "bytes": 38163601,
  "list": [
   {
    "path": ".nojekyll",
@@ -64,8 +64,8 @@
   },
   {
    "path": "detail.css",
-   "bytes": 16355,
-   "sha256": "ec11ac8812b15e08"
+   "bytes": 16158,
+   "sha256": "ad70c16b088d5a33"
   },
   {
    "path": "detail.js",
@@ -74,8 +74,8 @@
   },
   {
    "path": "flow.html",
-   "bytes": 25056,
-   "sha256": "4c30fb1fe02f8251"
+   "bytes": 25051,
+   "sha256": "2b2ef088ec3f854a"
   },
   {
    "path": "fonts/bk-sans-400.woff2",
@@ -99,8 +99,8 @@
   },
   {
    "path": "help.html",
-   "bytes": 12281,
-   "sha256": "af42b5c46fb7e79f"
+   "bytes": 12280,
+   "sha256": "073167c125cf23fa"
   },
   {
    "path": "icon-192.png",
@@ -114,8 +114,8 @@
   },
   {
    "path": "index.html",
-   "bytes": 28860,
-   "sha256": "c243e5582243d9a2"
+   "bytes": 28855,
+   "sha256": "323f01e7076abe3b"
   },
   {
    "path": "llms.txt",
@@ -139,8 +139,8 @@
   },
   {
    "path": "order.html",
-   "bytes": 26220,
-   "sha256": "519ef3e8ef96b845"
+   "bytes": 26215,
+   "sha256": "a3cdbda57df26efe"
   },
   {
    "path": "pay-alipay-merchant.png",
@@ -159,8 +159,8 @@
   },
   {
    "path": "privacy.html",
-   "bytes": 13677,
-   "sha256": "bc89042dd9e6b5c0"
+   "bytes": 13676,
+   "sha256": "7b086f0fe5199265"
   },
   {
    "path": "resources/baoyan-guide.md",
@@ -719,8 +719,8 @@
   },
   {
    "path": "samples.html",
-   "bytes": 60393,
-   "sha256": "fe974d25fd1dfde8"
+   "bytes": 60388,
+   "sha256": "90b83ab91b577602"
   },
   {
    "path": "security.txt",
@@ -729,78 +729,78 @@
   },
   {
    "path": "service-cad.html",
-   "bytes": 12446,
-   "sha256": "448c4941a2181d49"
+   "bytes": 12442,
+   "sha256": "0d640c2231934032"
   },
   {
    "path": "service-circuit.html",
-   "bytes": 12681,
-   "sha256": "22bf65a1c2abf028"
+   "bytes": 12677,
+   "sha256": "a1d602d2f33c8207"
   },
   {
    "path": "service-design.html",
-   "bytes": 12442,
-   "sha256": "2acfdb13755d895f"
+   "bytes": 12438,
+   "sha256": "272418c0621d1808"
   },
   {
    "path": "service-model3d.html",
-   "bytes": 12412,
-   "sha256": "113ccd89de100f87"
+   "bytes": 12408,
+   "sha256": "0abbef809e1a24e8"
   },
   {
    "path": "service-paper.html",
-   "bytes": 12753,
-   "sha256": "d2d336c94a626494"
+   "bytes": 12749,
+   "sha256": "0f62fb6d27bc1838"
   },
   {
    "path": "service-ppt.html",
-   "bytes": 12416,
-   "sha256": "51faa730059559ed"
+   "bytes": 12412,
+   "sha256": "efd48497ed4155c5"
   },
   {
    "path": "service-resume.html",
-   "bytes": 12652,
-   "sha256": "039bdd73d46baa46"
+   "bytes": 12648,
+   "sha256": "0455d9a9edf46034"
   },
   {
    "path": "service-translation.html",
-   "bytes": 12497,
-   "sha256": "002490da8aee3d9e"
+   "bytes": 12493,
+   "sha256": "69d7d36c76f093a5"
   },
   {
    "path": "service-ue.html",
-   "bytes": 12482,
-   "sha256": "8a2523d593c2d571"
+   "bytes": 12478,
+   "sha256": "31c27b304fdf18e9"
   },
   {
    "path": "service-unity.html",
-   "bytes": 12443,
-   "sha256": "21c42598700e7f69"
+   "bytes": 12439,
+   "sha256": "b62289d429b6ad70"
   },
   {
    "path": "service-video.html",
-   "bytes": 12494,
-   "sha256": "dd8a6f033944a029"
+   "bytes": 12490,
+   "sha256": "224c1a6eb697314e"
   },
   {
    "path": "service-website.html",
-   "bytes": 12452,
-   "sha256": "069b921ce891dc15"
+   "bytes": 12448,
+   "sha256": "01cb92aa62e48b87"
   },
   {
    "path": "services.html",
-   "bytes": 30762,
-   "sha256": "9b9791d4ca017972"
+   "bytes": 30757,
+   "sha256": "dcd59da2f4f1226b"
   },
   {
    "path": "shop.css",
-   "bytes": 104108,
-   "sha256": "9ba245fca8eb74c6"
+   "bytes": 103911,
+   "sha256": "be8f94a677d82608"
   },
   {
    "path": "shop.js",
-   "bytes": 94660,
-   "sha256": "46dfacf3eaaae667"
+   "bytes": 94133,
+   "sha256": "f761303ce907d946"
   },
   {
    "path": "sitemap.xml",
@@ -809,18 +809,18 @@
   },
   {
    "path": "status.html",
-   "bytes": 12542,
-   "sha256": "da6761b7b4e00fa1"
+   "bytes": 12541,
+   "sha256": "7601dab143ece48e"
   },
   {
    "path": "sw.js",
-   "bytes": 3451,
-   "sha256": "a2247326f9b78e55"
+   "bytes": 3441,
+   "sha256": "73fd4105d0cafbd8"
   },
   {
    "path": "terms.html",
-   "bytes": 12188,
-   "sha256": "20652b14b16fc64e"
+   "bytes": 12187,
+   "sha256": "3f46a2be95ec9514"
   }
  ]
 }
