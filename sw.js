@@ -1,6 +1,6 @@
 /* 宝库弱网优化 netopt-20261226: 缓存优先秒开, 后台静默更新, 永不裸奔。 */
-const CACHE = 'baoku-v20261226-library2';
-const CORE = ['./', '/shop.css?v=20261226auditfix1', '/shop.js?v=20261226auditfix1', '/detail.css?v=20261226auditfix1', '/detail.js?v=20261226auditfix1'];
+const CACHE = 'baoku-v20261226-netfix1';
+const CORE = ['./', '/shop.css?v=20261226netfix1', '/shop.js?v=20261226netfix1', '/detail.css?v=20261226netfix1', '/detail.js?v=20261226netfix1'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(CORE.map(u => c.add(u)))).then(() => self.skipWaiting()));
 });
@@ -27,7 +27,7 @@ self.addEventListener('fetch', e => {
     // 弱网: HTML network-first, 3.5秒超时才给缓存, 防旧版长期不更新
     e.respondWith((async () => {
       const hit = await caches.match(req, {ignoreSearch: true}) || await caches.match('./');
-      const net = fetch(req).then(r => cachePut(req, r));
+      const net = fetch(req).then(r => cachePut(req, r)).catch(() => fetch(req).then(r => cachePut(req, r))); /* bk-netfix-retry */
       if (!hit) {
         try { return await net; }
         catch (_) { return new Response(OFFLINE, {headers: {'Content-Type': 'text/html; charset=utf-8'}}); }
@@ -44,7 +44,7 @@ self.addEventListener('fetch', e => {
   // css/js/字体/图片: 缓存优先秒开(带版本号), 后台更新
   e.respondWith((async () => {
     const hit = await caches.match(req, {ignoreSearch: false});
-    const net = fetch(req).then(r => cachePut(req, r));
+    const net = fetch(req).then(r => cachePut(req, r)).catch(() => fetch(req.url + (req.url.includes('?') ? '&' : '?') + 'r=netfix').then(r => cachePut(req, r))).catch(() => fetch(req).then(r => cachePut(req, r)));
     if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
     try { return await net; }
     catch (_) {
