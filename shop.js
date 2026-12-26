@@ -50,7 +50,7 @@ return raw(input,init).finally(function(){clearTimeout(timer)});};})();
 
 var SERVICES=[
  {name:"简历制作",cat:"文档",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/><path d='M14 2v6h6'/><circle cx='12' cy='13' r='3'/><path d='M7.5 20c.8-2 2.4-3 4.5-3s3.7 1 4.5 3'/></svg>",bg:"#e8f6ff",price:20,unit:"元起",desc:"按目标岗位制作成品简历，交付 Word + PDF。",tags:["Word+PDF","按岗位改"],hot:true},
- {name:"翻译",cat:"文档",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 8h7M8.5 5v3c0 4-2.2 7.2-5 9'/><path d='M6.5 10.5c1.6 3.2 4 5.6 7 7'/><path d='M12.5 21l4.5-10 4.5 10M14.2 17h5.6'/></svg>",bg:"#e9f9f1",price:20,unit:"元起",desc:"中英互译，保留原排版与术语一致。",tags:["保留排版"]},
+ {name:"翻译",cat:"文档",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3.5 4.5A2 2 0 0 1 5.5 2.5h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8l-4.5 3.5v-11.5Z'/><path d='M7 6h6M10 4.7v1.3c0 1.5-.7 2.8-2 3.7M8.5 7.8c.6 1 1.5 1.8 2.6 2.4'/><path d='M18.5 11h2a1.5 1.5 0 0 1 1.5 1.5V18a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 12 18v-5.5A1.5 1.5 0 0 1 13.5 11h5Z'/><path d='m14.8 17.5 1.7-3.7 1.7 3.7M15.4 16.2h2.2'/></svg>",bg:"#e9f9f1",price:20,unit:"元起",desc:"中英互译，保留原排版与术语一致。",tags:["保留排版"]},
  {name:"论文成稿",cat:"文档",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5z'/><path d='M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5'/><path d='M9 7h7M9 11h5'/></svg>",bg:"#f3eaff",price:25,unit:"元 / 3000字",desc:"选题、提纲、成稿修改与排版，成品交付，格式对齐学校要求。",tags:["提纲+修改","格式对齐"]},
  {name:"PPT 制作",cat:"设计",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 4h18v12H3z'/><path d='M12 16v3M8.5 21h7'/><path d='M7 13V9.5M11 13V7M15 13v-4.5M19 13V8'/></svg>",bg:"#ffeef2",price:30,unit:"元起",desc:"模板套用加排版美化，汇报和答辩都能直接讲。",tags:["模板+精修"],hot:true},
  {name:"平面设计",cat:"设计",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><circle cx='8' cy='10' r='1.1' fill='currentColor' stroke='none'/><circle cx='12' cy='7.5' r='1.1' fill='currentColor' stroke='none'/><circle cx='16' cy='10' r='1.1' fill='currentColor' stroke='none'/><path d='M12 21c-1.5 0-2.5-1-2.5-2.2 0-1.5 1.4-2.3 3.3-2.3H17a4 4 0 0 0 4-4'/></svg>",bg:"#fff6e0",price:30,unit:"元起",desc:"海报、封面、配图，审美第一关过稿。",tags:["海报","封面"]},
@@ -1000,7 +1000,7 @@ window.__xiaomoDrag={collapse:function(){setCollapsed(true)},expand:function(){s
 })();
 
 ;
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+if('serviceWorker' in navigator){var _swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(_swReloaded||!navigator.serviceWorker.controller)return;_swReloaded=true;location.reload()});window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update()}).catch(function(){})})}
 ;
 
 (function(){

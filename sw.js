@@ -1,6 +1,6 @@
 /* 宝库商城离线缓存 perf-stability-20261226：弱网先给缓存，API/下载永不缓存。 */
-const CACHE = 'baoku-v20261226-cardfix2';
-const CORE = ['./', 'services', 'samples', 'flow', 'order', 'shop.css?v=20261226j', 'shop.js?v=20261226j', 'detail.css?v=20261226j', 'detail.js?v=20261226j'];
+const CACHE = 'baoku-v20261226-transicon3';
+const CORE = ['./', 'services', 'samples', 'flow', 'order', 'shop.css?v=20261226transicon3', 'shop.js?v=20261226transicon3', 'detail.css?v=20261226transicon3', 'detail.js?v=20261226transicon3'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(CORE.map(u => c.add(u)))).then(() => self.skipWaiting()));
 });
@@ -35,9 +35,13 @@ self.addEventListener('fetch', e => {
     return;
   }
   const isCode = /\.(css|js)$/.test(url.pathname);
+  if (isCode) {
+    e.respondWith(withTimeout(fetch(req,{cache:'no-store'}),3500).then(r=>cachePut(req,r)).catch(()=>caches.match(req,{ignoreSearch:true})));
+    return;
+  }
   e.respondWith(caches.match(req).then(hit => {
     const network = fetch(req).then(r => cachePut(req, r)).catch(() => hit);
     if (hit) { e.waitUntil(network.catch(() => {})); return hit; }
-    return isCode ? withTimeout(network, 5000).catch(() => caches.match(req)) : network;
+    return network;
   }));
 });
