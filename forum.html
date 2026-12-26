@@ -229,7 +229,8 @@ footer{border-top:1px solid rgba(230,200,135,.16);margin-top:40px;padding-top:20
 <section class="card"><h2>学校强认证</h2>
 <p class="mut" style="margin-top:0">随便写个学校名用不了。认证通过后校名锁定在你账号上，发帖、回帖、建群、私聊都自动挂这个校名，改不了、冒充不了。未认证只能看帖，不能发帖。</p>
 <div class="steps">
-<div class="step"><b>路径一 · 校园邮箱（自动通过）</b><p class="mut">用 .edu.cn / .edu / .ac.cn 结尾的校园邮箱收验证码，证明邮箱是你本人的，验码即通过。</p></div>
+<div class="step"><b>最简 · 系统先识别（不用填学校）</b><p class="mut" id="vProbe">正在识别你的网络是不是校园网…</p><button class="btn sm" id="vQuick" type="button" hidden>一键确认认证</button></div>
+<div class="step"><b>路径一 · 校园邮箱（自动通过，学校名自动填）</b><p class="mut">用 .edu.cn / .edu / .ac.cn 结尾的校园邮箱收验证码，证明邮箱是你本人的，验码即通过。</p></div>
 <div class="step"><b>路径二 · 学生证（人工审核）</b><p class="mut">填学校全称和学号，只存哈希和尾 4 位，管理员核对后通过或驳回，审核中不能发帖。</p></div>
 <div class="step"><b>认证后</b><p class="mut">帖子旁显示校名加认证标记，能进学校版块发帖、建群加群、私聊其他已认证用户。</p></div>
 </div>
@@ -390,17 +391,34 @@ $('vMethodPills').querySelectorAll('[data-method]').forEach(function(b){b.onclic
  $('vMethodPills').querySelectorAll('[data-method]').forEach(function(x){x.setAttribute('aria-selected','false')});
  b.setAttribute('aria-selected','true');
  $('vEdu').hidden=b.dataset.method!=='edu';$('vCard').hidden=b.dataset.method!=='card';}});
+
+var probeInfo=null;
+function probeNet(){api('GET','/api/forum/verify/probe').then(function(v){if(!v.ok)return;probeInfo=v.d;
+ var t=v.d.detail+(v.d.org?'（网络：'+v.d.org+(v.d.city?' · '+v.d.city:'')+'）':'');
+ $('vProbe').textContent=t;
+ if(v.d.suggested_school){$('vSchool1').value=v.d.suggested_school;$('vSchool2').value=v.d.suggested_school}
+ $('vQuick').hidden=!(v.d.next_step==='one_tap');
+}).catch(function(){$('vProbe').textContent='网络识别失败，填校园邮箱验码即可，学校名会按邮箱自动填。'})}
+$('vEmail').addEventListener('input',function(){var m=this.value.trim().toLowerCase().match(/@([a-z0-9-]+)\.edu\.cn$/);
+ if(m&&!$('vSchool1').value)$('vSchool1').placeholder='学校名将按邮箱域名自动识别';});
+$('vQuick').onclick=function(){var nick=$('vNick1').value.trim()||$('vNick2').value.trim();
+ if(!nick){vSay('先填昵称，再一键确认。',1);$('vNick1').focus();return}
+ this.disabled=true;vSay('认证中…');
+ api('POST','/api/forum/verify/quick',{nickname:nick}).then(function(v){$('vQuick').disabled=false;
+  if(v.ok){saveIdentity({token:v.d.verify_token,verify_id:v.d.verify_id,nickname:v.d.nickname,school:v.d.school,status:'approved'});vSay(v.d.detail);loadPosts();loadSchools()}
+  else vSay(v.d.detail||'一键认证没通过，填校园邮箱验码。',1);
+ }).catch(function(){$('vQuick').disabled=false;vSay('网络不通，认证失败。',1)});};
 function vSay(t,err){$('vMsg').textContent=t;$('vMsg').className='msg'+(err?' err':'')}
 $('vSendCode').onclick=function(){
  var nick=$('vNick1').value.trim(),school=$('vSchool1').value.trim(),email=$('vEmail').value.trim();
- if(!nick||!school||!email){vSay('昵称、学校全称、校园邮箱都要填。',1);return}
+ if(!nick||!email){vSay('填昵称和校园邮箱就行，学校名自动识别。',1);return}
  this.disabled=true;vSay('发送中…');
  api('POST','/api/forum/verify/start',{nickname:nick,school:school,edu_email:email}).then(function(v){
   $('vSendCode').disabled=false;vSay(v.d.detail||(v.ok?'验证码已发送':'发送失败'),!v.ok);
  }).catch(function(){$('vSendCode').disabled=false;vSay('网络不通，发送失败。',1)});};
 $('vConfirm').onclick=function(){
  var nick=$('vNick1').value.trim(),school=$('vSchool1').value.trim(),email=$('vEmail').value.trim(),code=$('vCode').value.trim();
- if(!nick||!school||!email||!code){vSay('把昵称、学校、邮箱、验证码都填上。',1);return}
+ if(!nick||!email||!code){vSay('把昵称、邮箱、验证码填上，学校名自动识别。',1);return}
  this.disabled=true;vSay('认证中…');
  api('POST','/api/forum/verify/confirm',{nickname:nick,school:school,edu_email:email,code:code}).then(function(v){
   $('vConfirm').disabled=false;
@@ -425,7 +443,7 @@ function switchView(v){
  ['hall','groups','dm','verify'].forEach(function(k){$('view-'+k).hidden=k!==v});
  if(v==='groups')loadGroups();
  if(v==='dm'){loadDmList();loadUsers()}
- if(v==='verify')refreshIdentity();
+ if(v==='verify'){refreshIdentity();probeNet()}
 }
 document.querySelectorAll('.mtab').forEach(function(b){b.onclick=function(){switchView(b.dataset.view)}});
 
