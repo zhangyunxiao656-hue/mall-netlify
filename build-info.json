@@ -1,6 +1,6 @@
 {
  "files": 137,
- "bytes": 31445951,
+ "bytes": 31447087,
  "list": [
   {
    "path": ".nojekyll",
@@ -664,8 +664,8 @@
   },
   {
    "path": "shop.js",
-   "bytes": 93223,
-   "sha256": "25d2a9939d880361"
+   "bytes": 94359,
+   "sha256": "25480018312b461c"
   },
   {
    "path": "sitemap.xml",
