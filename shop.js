@@ -1048,3 +1048,10 @@ if(svc&&typeof d.svc==="number"&&svc.options[d.svc]){svc.selectedIndex=d.svc;svc
 if(subj&&d.subject&&!subj.value.trim())subj.value=d.subject;
 if(req&&d.req&&req.value.trim().length<20)req.value=d.req;
 [subj,req].forEach(function(e){if(e)e.dispatchEvent(new Event("input"))});}catch(e){}})();
+
+/* dockfix-20261226: 投诉进底部 dock 胶囊, 不再漂浮压卡 */
+(function(){
+ var bar=document.querySelector(".sticky-cta,.sticky");
+ var c=document.querySelector('a[aria-label="投诉与售后"]');
+ if(bar&&c&&!bar.contains(c)){c.classList.add("dock-complaint");c.removeAttribute("style");bar.insertBefore(c,bar.firstChild);}
+})();

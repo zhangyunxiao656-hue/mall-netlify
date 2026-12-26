@@ -1290,3 +1290,24 @@ html.hicontrast{--mut:#d8cdb2!important;--muted:#d8cdb2!important}
 /* 星标触控区 28->40, 图标 14->18 */
 #services .card .fav-btn{width:40px!important;height:40px!important;min-width:40px;min-height:40px}
 #services .card .fav-btn svg{width:18px;height:18px}
+
+/* dockfix-20261226: 回顶/客服/投诉进底部 dock 一排, 不再漂浮压字压卡 */
+@media(max-width:720px){
+ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+ .sticky-cta{left:64px!important;right:64px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;padding:8px 8px 8px 14px!important;gap:8px!important}
+ .sticky-cta>span{font-size:14px!important}
+ .sticky-cta>a:not(.dock-complaint){padding:0 16px!important;min-height:44px!important}
+ #toTop{display:grid!important;place-items:center;left:12px!important;right:auto!important;top:auto!important;bottom:calc(13px + env(safe-area-inset-bottom))!important;width:44px!important;height:44px!important;z-index:75!important}
+ #xmFab{left:auto!important;top:auto!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;width:46px!important;height:46px!important;min-height:46px!important;transform:none!important;z-index:80!important}
+ #xmFab .xm-fold{display:none!important}
+ #xmPanel{bottom:calc(72px + env(safe-area-inset-bottom))!important}
+ a[aria-label="投诉与售后"]:not(.dock-complaint){right:12px!important;bottom:calc(68px + env(safe-area-inset-bottom))!important;z-index:74!important}
+ .sticky-cta .dock-complaint{position:static!important;flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 4px!important;background:none!important;border:0!important;color:#e6c887!important;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+ footer{padding-bottom:24px!important}
+}
+@media(max-width:360px){
+ .sticky-cta{left:60px!important;right:60px!important;padding-left:10px!important}
+ .sticky-cta>span{display:none!important}
+ #toTop{left:8px!important}
+ #xmFab{right:8px!important}
+}
