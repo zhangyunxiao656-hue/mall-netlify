@@ -795,8 +795,8 @@ function renderOrder(o,files,box){
     html+="<div class='pay-block'><b>扫码付款</b><p class='pay-big'>应付 ¥"+Number(o.pay_amount).toFixed(2)+"</p>"+
     "<p>扫码 · 金额照抄带尾数 · 备注订单号 <code>"+esc(o.order_id)+"</code> · 到账自动认单发密钥</p>"+
     (_exp?("<p class='hint'>"+(_left>0?("剩余约 "+Math.ceil(_left/60)+" 分钟，过期别付，找小墨重报价。"):"已过期，别付，找小墨重报价。")+"</p>"):"")+
-    "<div class='pay-qrs'><figure><img src='/pay-wechat-merchant.png' alt='宝库接单微信收款码' loading='lazy'><figcaption>宝库接单 · 微信</figcaption></figure>"+
-    "<figure><img src='/pay-alipay-merchant.png' alt='宝库接单支付宝收款码' loading='lazy'><figcaption>宝库接单 · 支付宝</figcaption></figure></div>"+
+    "<div class='pay-qrs'><figure><img src='/pay-wechat-merchant.svg?v=20261226home1' alt='微信商户码 夏念晚冬 经营' loading='lazy'><figcaption>微信 · 夏念晚冬（经营）</figcaption></figure>"+
+    "<figure><img src='/pay-alipay-merchant.svg?v=20261226home1' alt='支付宝商户码 宝库 经营' loading='lazy'><figcaption>支付宝 · 宝库（经营）</figcaption></figure></div>"+
     "<p class='hint'>多付少付认不了，以到账为准。对不上别付，问小墨。</p></div>";}
   else if(o.status==="pending_clarify"){html+="<div class='pay-block'><b>付款码生成中</b><p>几秒后本页出码，不用刷新，先别付。</p></div>";}
   if(o.events&&o.events.length)html+="<p class='hint'>"+o.events.map(function(e){return esc(e.note||e.type)}).join(" → ")+"</p>";
