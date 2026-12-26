@@ -1,3 +1,5 @@
+/* netopt-20261226 弱网/省流量检测 */
+(function(){try{var c=navigator.connection||{};if(c.saveData||/(^|-)2g$/.test(c.effectiveType||''))document.documentElement.classList.add('bk-slow-net');}catch(e){}})();
 /* perf-stability-20261226: API 请求超时，避免弱网无限转圈；幂等键防重复下单 */
 (function(){if(!window.fetch||!window.AbortController)return;var raw=window.fetch.bind(window);
 window.fetch=function(input,init){init=init||{};if(init.signal)return raw(input,init);
