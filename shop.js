@@ -171,8 +171,8 @@ document.getElementById("orderBtn").onclick=function(){
   var brief="提交简报\n身份/场景："+audVal+(sceneVal?"（"+sceneVal+"）":"")+"\n服务："+s.name+"（¥"+s.price+s.unit+"，起步价待确认）\n档位："+tier+"\n交付格式："+fmt+"\n科目/主题："+subject+"\n截止时间："+(document.getElementById("deadline").value||"未填")+"\n联系方式："+contact+"\n需求："+req+"\n资料清单："+matBrief()+(dep?("\n定金试算：报价 ¥"+dep.quote.toFixed(2)+"，50% 定金 ¥"+dep.deposit.toFixed(2)+"，尾款 ¥"+dep.rest.toFixed(2)+"（以报价单为准）"):"")+"\n原件在网页提交，并备注订单号。";
   var box=document.getElementById("result");box.style.display="block";
   var __bt=req.toLowerCase().replace(/\s/g,""),__banned=["代写","代考","降重","降ai","刷粉","刷单","伪造","破解账号","绕过验证码"];
-  for(var __bi=0;__bi<__banned.length;__bi++){if(__bt.indexOf(__banned[__bi])>-1){box.style.background="#fff6e8";box.style.borderColor="#ffb020";box.textContent="这类需求我们不接：代写、代考、降重、刷量、伪造、破解都不做。可以改成排版、润色、修改成稿或讲解需求再提交。";document.getElementById("req").focus();return}}
-  function warn(msg){box.style.background="#fff6e8";box.style.borderColor="#ffb020";box.textContent=msg}
+  for(var __bi=0;__bi<__banned.length;__bi++){if(__bt.indexOf(__banned[__bi])>-1){box.style.background="#2a1f0d";box.style.color="#ffe1a8";box.style.borderColor="#ffb020";box.textContent="这类需求我们不接：代写、代考、降重、刷量、伪造、破解都不做。可以改成排版、润色、修改成稿或讲解需求再提交。";document.getElementById("req").focus();return}}
+  function warn(msg){box.style.background="#2a1f0d";box.style.color="#ffe1a8";box.style.borderColor="#ffb020";box.textContent=msg}
   ["subject","contact","req","deadline"].forEach(function(id){document.getElementById(id).classList.remove("err")});
   if(document.getElementById("hp").value){return}
   if(!subject)document.getElementById("subject").classList.add("err");
@@ -183,10 +183,10 @@ document.getElementById("orderBtn").onclick=function(){
   if(dlVal&&new Date(dlVal).getTime()<Date.now()){document.getElementById("deadline").classList.add("err");warn("截止时间已经过了，改一个未来的时间再提交。");document.getElementById("deadline").focus();return}
   if(!subject||contact.length<5||req.length<20||!dlVal){if(!dlVal)document.getElementById("deadline").classList.add("err");warn("还差必填项：科目填好、截止时间选好、联系方式至少5位、需求说明写够 20 字，报价才准。");var fe=document.querySelector(".err");if(fe){fe.setAttribute("aria-invalid","true");fe.focus()}return}
   var key=s.name+"|"+tier+"|"+fmt+"|"+(document.getElementById("deadline").value||"")+"|"+subject+"|"+contact+"|"+req;
-  if(submitted[key]){box.style.background="#f2fbf6";box.style.borderColor="#12b981";
+  if(submitted[key]){box.style.background="#0e2a1e";box.style.color="#b9f2d4";box.style.borderColor="#12b981";
     box.innerHTML="这笔订单已提交过，订单号 <b>"+esc(submitted[key])+"</b>，不会重复提交。";return}
   var apiBase=((window.SHOP_CONFIG||{}).API_BASE||"").replace(/\/$/,"");
-  if(!apiBase){box.style.background="#fff6e8";box.style.borderColor="#ffb020";box.innerHTML="下单 API 未通：本次未提交、未生成订单号、未扣款。请复制下面简报发客服小墨确认报价，资料原件在网页提交。<div class='brief-box'>"+esc(brief)+"</div>";return}
+  if(!apiBase){box.style.background="#2a1f0d";box.style.color="#ffe1a8";box.style.borderColor="#ffb020";box.innerHTML="下单 API 未通：本次未提交、未生成订单号、未扣款。请复制下面简报发客服小墨确认报价，资料原件在网页提交。<div class='brief-box'>"+esc(brief)+"</div>";return}
   var mapped=API_MAP[s.name]||["其他","其他"];
   var payload={subject:subject,type:mapped[0],service_type:mapped[1],
     delivery_format:FMT_MAP[fmt]||"其他",tier:tier,
@@ -201,7 +201,7 @@ document.getElementById("orderBtn").onclick=function(){
   .then(function(x){
     if(!x.ok||!x.d.order_id){warn("提交失败："+(x.d.detail||"服务暂时不可用")+"。未生成订单号，可改好后重试。");return}
     submitted[key]=x.d.order_id;try{localStorage.setItem("bk_last_order",x.d.order_id)}catch(e){}try{localStorage.removeItem("baoku-draft");localStorage.removeItem("baoku-draft2")}catch(e){}
-    box.style.background="#f2fbf6";box.style.borderColor="#12b981";
+    box.style.background="#0e2a1e";box.style.color="#b9f2d4";box.style.borderColor="#12b981";
     box.innerHTML="订单号：<b>"+esc(x.d.order_id)+"</b><br>服务："+esc(s.name)+"（¥"+s.price+s.unit+"，起步价）<br>档位："+esc(tier)+"<br>交付格式："+esc(fmt)+"<br>资料清单："+esc(matBrief())+(dep?("<br>定金试算：报价 ¥"+dep.quote.toFixed(2)+"，50% 定金 ¥"+dep.deposit.toFixed(2)+"，尾款 ¥"+dep.rest.toFixed(2)+"（以报价单为准）"):"")+
       "<br>下一步：工作时间 2 小时内核对并报价（夜间次日上午），报价后在「我的订单」查看，也会按你留的联系方式通知；确认报价后再付款，资料原件在「我的订单」上传并备注订单号。<br><a href=\"order#myorders\">去我的订单看进度</a><br>状态："+esc(x.d.status_label||"待问清要求")+"<div class='brief-box'>"+esc(brief)+"</div>";
   })

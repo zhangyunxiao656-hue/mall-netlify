@@ -1355,3 +1355,19 @@ header nav,.topbar nav{min-width:0}
 }
 /* xm-single-entry-20261226: 客服只留底部dock圆钮 */
 .a11y-bar,#shareShop{display:none!important}
+/* order-fix-20261226 对齐/深色提示/浮钮不压 */
+#result{background:#0e2a1e!important;color:#d9f7e6!important;border-color:#12b981}
+#result a{color:#e6c887!important;text-decoration:underline}
+#result .brief-box{background:rgba(0,0,0,.35)!important;color:#f3ead6!important;border:1px solid rgba(230,200,135,.3);border-radius:12px;padding:12px;margin-top:10px;white-space:pre-wrap;word-break:break-word}
+.row>div{min-width:0}
+input,select,textarea{box-sizing:border-box;max-width:100%;min-width:0}
+input[type="datetime-local"]{-webkit-appearance:none;appearance:none;text-align:left;width:100%}
+input[type="datetime-local"]::-webkit-date-and-time-value{text-align:left;margin:0}
+input[type="datetime-local"]::-webkit-calendar-picker-indicator{filter:invert(.85) sepia(.4);opacity:.85}
+@media(max-width:720px){
+ .panel{padding:22px 18px!important}
+ footer{padding-left:64px!important;padding-right:64px!important;padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
+ #toTop{width:40px!important;height:40px!important;left:10px!important}
+ #xmFab{width:42px!important;height:42px!important;right:10px!important}
+ .count{padding-right:4px}
+}
