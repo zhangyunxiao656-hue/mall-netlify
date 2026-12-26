@@ -1,6 +1,6 @@
 {
  "files": 137,
- "bytes": 31441085,
+ "bytes": 31441654,
  "list": [
   {
    "path": ".nojekyll",
@@ -29,8 +29,8 @@
   },
   {
    "path": "admin.html",
-   "bytes": 21362,
-   "sha256": "405965b8a5ade117"
+   "bytes": 21594,
+   "sha256": "0512d9e586d74634"
   },
   {
    "path": "announcements.json",
@@ -94,8 +94,8 @@
   },
   {
    "path": "forum.html",
-   "bytes": 98388,
-   "sha256": "5a24aa301b8098eb"
+   "bytes": 98606,
+   "sha256": "6c57514f1193d6f1"
   },
   {
    "path": "help.html",
@@ -114,13 +114,13 @@
   },
   {
    "path": "index.html",
-   "bytes": 28109,
-   "sha256": "9a395e05137ef875"
+   "bytes": 28136,
+   "sha256": "a9465eeaaf24e4a2"
   },
   {
    "path": "llms.txt",
-   "bytes": 643,
-   "sha256": "7bfdc3d2c81fc73e"
+   "bytes": 734,
+   "sha256": "3e9eff8599f1c2c5"
   },
   {
    "path": "manifest.webmanifest",
@@ -679,8 +679,8 @@
   },
   {
    "path": "sw.js",
-   "bytes": 3529,
-   "sha256": "25ea9d5e680c60aa"
+   "bytes": 3530,
+   "sha256": "a1bdf567bef3b7ee"
   },
   {
    "path": "terms.html",
