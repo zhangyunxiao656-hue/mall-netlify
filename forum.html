@@ -165,6 +165,11 @@ footer{border-top:1px solid rgba(230,200,135,.16);margin-top:40px;padding-top:20
 <button class="pill" data-scope="lan" aria-selected="false" type="button">同网局域</button>
 </div>
 <p class="mut" id="scopeHint" style="margin:0 0 10px"></p>
+<div class="pills" id="sortPills" style="margin:4px 0 10px">
+<button class="pill" data-sort="new" aria-selected="true" type="button">最新</button>
+<button class="pill" data-sort="hot" aria-selected="false" type="button">热门</button>
+<button class="pill" data-sort="essence" aria-selected="false" type="button">精华</button>
+</div>
 <div class="searchbar"><input id="fQ" placeholder="搜帖子、学校、昵称" aria-label="搜索"><button class="btn ghost sm" id="fSearch" type="button">搜索</button></div>
 <div id="postList"><p class="mut">加载帖子中…</p></div>
 
@@ -173,6 +178,7 @@ footer{border-top:1px solid rgba(230,200,135,.16);margin-top:40px;padding-top:20
 <option value="all">大论坛（所有人可见）</option><option value="school">学校版块（同校可见）</option><option value="lan">同网局域（同校园网可见）</option></select></div>
 <div><label for="pCat">分类</label><select id="pCat"><option>交流</option><option>学习</option><option>校园</option><option>求助</option><option>活动</option><option>闲聊</option></select></div></div>
 <label for="pTitle">标题</label><input id="pTitle" maxlength="80" placeholder="一句话说清主题，贴吧式标题党也别太过">
+<label for="pTags">标签（可选，空格分隔，最多3个）</label><input id="pTags" maxlength="60" placeholder="例如 高数 考研 宿舍">
 <label for="pText">内容</label><textarea id="pText" maxlength="3000" placeholder="想和大家聊什么，可配表情、表情包、语音"></textarea>
 <div id="postComposer"></div>
 <input id="pHp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
@@ -182,7 +188,7 @@ footer{border-top:1px solid rgba(230,200,135,.16);margin-top:40px;padding-top:20
 <aside>
 <section class="card"><h2>学校榜<span class="more">点学校进版块</span></h2><div class="chips" id="schoolChips"><span class="mut">加载中…</span></div></section>
 <section class="card"><h2>热帖榜</h2><div id="hotList"><span class="mut">加载中…</span></div></section>
-<section class="card"><h2>版规</h2><p class="mut" style="margin:0">学校名必须认证后才挂，冒充学校发不了帖。友善交流，不发广告、代考、刷单等违规内容，违规帖管理员直接隐藏。</p></section>
+<section class="card"><h2>版规</h2><p class="mut" style="margin:0">学校名必须认证后才挂，冒充学校发不了帖。友善交流，不发广告、代考、刷单等违规内容，违规帖可举报，3 人举报自动隐藏进管理员审核队列；点赞、回复、精华决定热度排序。</p></section>
 </aside></div>
 </section>
 
@@ -443,11 +449,13 @@ function excerpt(p){
  if(p.voice_data)return '[语音 '+(p.voice_dur||'')+' 秒]';
  return '';
 }
+var sortMode='new';
+document.querySelectorAll('#sortPills [data-sort]').forEach(function(b){b.onclick=function(){sortMode=b.dataset.sort;document.querySelectorAll('#sortPills [data-sort]').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});loadPosts()}});
 function loadPosts(){
  $('scopeHint').textContent=hints[scope]+(scope==='school'&&viewSchool?' 当前看：'+viewSchool+'。':'');
  var list=$('postList');list.innerHTML='<p class="mut">加载帖子中…</p>';
  var school=scope==='school'?(viewSchool||(verified()?identity.school:'')):'';
- var url='/api/forum/posts?scope='+scope+'&school='+encodeURIComponent(school)+'&q='+encodeURIComponent($('fQ').value.trim());
+ var url='/api/forum/posts?sort='+sortMode+'&scope='+scope+'&school='+encodeURIComponent(school)+'&q='+encodeURIComponent($('fQ').value.trim());
  api('GET',url).then(function(v){
   if(!v.ok||!v.d.posts.length){
    list.innerHTML='<p class="mut">'+(scope==='school'&&!school?'先完成学校认证，或点右侧学校榜进某个学校版块看。':'这里还没有帖子，来发第一帖盖楼。')+'</p>';
@@ -456,19 +464,19 @@ function loadPosts(){
   list.innerHTML=allPosts.map(function(p){
    return '<article class="thread-row" data-id="'+esc(p.post_id)+'">'+
     '<div class="reply-n"><div><b>'+p.reply_count+'</b><br><span>回复</span></div></div>'+
-    '<div class="tr-main"><p class="tr-title">'+(p.hot?'<span class="tag hot">热</span>':'')+
+    '<div class="tr-main"><p class="tr-title">'+(p.pinned?'<span class="tag top">置顶</span>':'')+(p.essence?'<span class="tag top">精华</span>':'')+(p.hot?'<span class="tag hot">热</span>':'')+
      '<span class="tag cat">'+esc(p.category||'交流')+'</span>'+esc(p.title)+'</p>'+
     '<p class="tr-ex">'+esc(excerpt(p))+'</p>'+
     '<div class="meta"><span class="who">'+esc(p.nickname)+'</span>'+badge(p)+
-     '<span>'+when(p.createdAt)+'</span><span>👁 '+(p.views||0)+'</span></div></div></article>'+
+     '<span>'+when(p.createdAt)+'</span><span>👁 '+(p.views||0)+'</span><span>👍 '+(p.likes||0)+'</span>'+((p.tags||[]).map(function(t){return '<span class="tag cat">#'+esc(t)+'</span>'}).join(''))+'</div></div></article>'+
     '<div class="thread-box" data-box="'+esc(p.post_id)+'"></div>'}).join('');
  }).catch(function(){list.innerHTML='<p class="mut">网络不通，稍后再刷新。</p>'});
 }
 function renderHot(posts){
- var hot=posts.slice().sort(function(a,b){return b.reply_count-a.reply_count}).slice(0,6);
+ var hot=posts.slice().sort(function(a,b){return (b.heat||0)-(a.heat||0)}).slice(0,6);
  $('hotList').innerHTML=hot.length?hot.map(function(p,i){
   return '<a class="hot-row" href="#" data-hot="'+esc(p.post_id)+'"><span class="rank">'+(i+1)+'</span>'+esc(p.title)+
-   ' <span class="mut">('+p.reply_count+' 回复)</span></a>'}).join('')
+   ' <span class="mut">(热度 '+(p.heat||0)+' · '+p.reply_count+' 回复 · 👍'+(p.likes||0)+')</span></a>'}).join('')
   :'<span class="mut">暂无热帖。</span>';
  $('hotList').querySelectorAll('[data-hot]').forEach(function(a){a.onclick=function(e){
   e.preventDefault();openThread(a.dataset.hot,true)}});
@@ -479,6 +487,9 @@ function floorHtml(p,floorNo,isOp){
   '<div class="lv">'+(isOp?'楼主':'吧友')+(p.verified?' · 已认证':'')+'</div></div></div>'+
   '<div class="f-body">'+contentHtml(p)+
   '<div class="f-foot"><span>'+floorNo+' 楼</span><span>'+when(p.createdAt)+'</span>'+
+  '<a href="#" data-like="'+esc(p.review_id||p.post_id||'')+'">👍 '+(p.likes||0)+'</a>'+
+  (isOp?'<a href="#" data-bookmark="'+esc(p.post_id)+'">收藏</a>':'')+
+  (verified()?'<a href="#" data-report="'+esc(p.post_id)+'">举报</a>':'')+
   (p.author_id&&verified()&&identity.verify_id!==p.author_id?'<a href="#" data-dm="'+esc(p.author_id)+'" data-nick="'+esc(p.nickname)+'">私聊他</a>':'')+
   '</div></div></div>';
 }
@@ -501,6 +512,20 @@ function openThread(id,scroll){
   var ta=box.querySelector('textarea'),comp=makeComposer(box.querySelector('.reply-comp'),ta);
   box.querySelectorAll('[data-dm]').forEach(function(a){a.onclick=function(e){
    e.preventDefault();openDm(a.dataset.dm,a.dataset.nick)}});
+  function act(kind,targetId,el){
+   if(!verified()){switchView('verify');return}
+   var body=kind==='report'?{reason:prompt('举报原因：广告 / 违规 / 冒充学校 / 其他','违规内容')||''}:{};
+   if(kind==='report'&&!body.reason)return;
+   api('POST','/api/forum/posts/'+encodeURIComponent(targetId)+'/'+kind,body).then(function(r){
+    if(!r.ok){alert(r.d.detail||'操作没成功');return}
+    if(kind==='like')el.textContent='👍 '+r.d.likes;
+    if(kind==='bookmark')el.textContent=r.d.bookmarked?'已收藏':'收藏';
+    if(kind==='report')alert(r.d.detail||'举报已收到');
+   }).catch(function(){alert('网络不通')});
+  }
+  box.querySelectorAll('[data-like]').forEach(function(a){a.onclick=function(e){e.preventDefault();e.stopPropagation();act('like',a.dataset.like,a)}});
+  box.querySelectorAll('[data-bookmark]').forEach(function(a){a.onclick=function(e){e.preventDefault();e.stopPropagation();act('bookmark',a.dataset.bookmark,a)}});
+  box.querySelectorAll('[data-report]').forEach(function(a){a.onclick=function(e){e.preventDefault();e.stopPropagation();act('report',a.dataset.report,a)}});
   box.querySelector('[data-act="reply"]').onclick=function(){
    var msg=box.querySelector('.msg');
    if(needVerify(msg))return;
@@ -527,12 +552,12 @@ $('pBtn').onclick=function(){
  if(title.length<2){msg.textContent='标题至少 2 个字。';msg.className='msg err';return}
  var body=msgBody($('pText').value,postComp);
  if(!body.text&&!body.sticker&&!body.voice_data){msg.textContent='写点内容，或发表情包/语音。';msg.className='msg err';return}
- body.title=title;body.scope=$('pScope').value;body.category=$('pCat').value;
+ body.title=title;body.scope=$('pScope').value;body.category=$('pCat').value;body.tags=$('pTags').value.trim().split(/\s+/).filter(Boolean).slice(0,3);
  this.disabled=true;msg.textContent='发布中…';msg.className='msg';
  api('POST','/api/forum/posts',body).then(function(v){
   $('pBtn').disabled=false;
   if(v.ok){msg.textContent='已发布，挂着 '+identity.school+'。';
-   $('pTitle').value='';$('pText').value='';postComp.reset();
+   $('pTitle').value='';$('pText').value='';$('pTags').value='';postComp.reset();
    if(body.scope==='school')viewSchool=identity.school;
    setScope(body.scope);loadSchools();loadStats();}
   else{msg.textContent=v.d.detail||'发布没成功';msg.className='msg err';
