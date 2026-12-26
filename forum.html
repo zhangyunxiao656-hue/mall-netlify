@@ -153,6 +153,8 @@ footer{border-top:1px solid rgba(230,200,135,.16);margin-top:40px;padding-top:20
 
 <div class="mtabs" role="tablist">
 <button class="mtab" data-view="hall" aria-selected="true" type="button">帖子大厅</button>
+<button class="mtab" data-view="resources" aria-selected="false" type="button">资料库</button>
+<button class="mtab" data-view="learn" aria-selected="false" type="button">学习库</button>
 <button class="mtab" data-view="groups" aria-selected="false" type="button">群聊</button>
 <button class="mtab" data-view="dm" aria-selected="false" type="button">私聊<span class="dot" id="dmDot" hidden>0</span></button>
 <button class="mtab" data-view="mine" aria-selected="false" type="button">我的<span class="dot" id="noticeDot" hidden>0</span></button>
@@ -203,6 +205,27 @@ footer{border-top:1px solid rgba(230,200,135,.16);margin-top:40px;padding-top:20
 </aside></div>
 </section>
 
+
+<section class="panel" id="view-resources" hidden>
+<div class="searchbar"><input id="resQ" placeholder="搜资料、科目、学校" aria-label="搜索资料"><button class="btn ghost sm" id="resSearch" type="button">搜索</button></div>
+<div class="pills" id="resCats"></div>
+<div id="resList"><p class="mut">加载中…</p></div>
+<section class="card" style="margin-top:18px"><h2>分享资料 +10积分</h2>
+<div class="row"><div><label for="resTitle">标题</label><input id="resTitle" maxlength="80" placeholder="例如 高数上期末复习提纲"></div>
+<div><label for="resCat">分类</label><select id="resCat"><option>笔记</option><option>真题</option><option>模板</option><option>课件</option><option>教程</option><option>指南</option><option>资料</option></select></div></div>
+<div class="row"><div><label for="resSubject">科目</label><input id="resSubject" maxlength="40" placeholder="例如 高等数学"></div>
+<div><label for="resCost">解锁积分（0=免费）</label><input id="resCost" type="number" min="0" max="50" value="0"></div></div>
+<label for="resDesc">介绍</label><textarea id="resDesc" maxlength="500" placeholder="这份资料有什么、适合谁" style="min-height:64px"></textarea>
+<label for="resLink">链接</label><input id="resLink" maxlength="500" placeholder="https://…">
+<button class="btn sm" id="resBtn" type="button" style="margin-top:12px">上架资料</button>
+<p class="msg" id="resMsg" role="status"></p></section>
+</section>
+
+<section class="panel" id="view-learn" hidden>
+<section class="card"><h2>今日一课</h2><div id="learnDaily"><p class="mut">加载中…</p></div></section>
+<section class="card"><h2>学习库<span class="more" id="learnProg"></span></h2><div id="learnList"><p class="mut">加载中…</p></div></section>
+</section>
+
 <section class="panel" id="view-groups" hidden>
 <div class="grid"><div>
 <section class="card"><h2>建群</h2>
@@ -239,6 +262,7 @@ footer{border-top:1px solid rgba(230,200,135,.16);margin-top:40px;padding-top:20
 <section class="card"><h2>我的</h2><div id="mineHead"><p class="mut">加载中…</p></div>
 <button class="btn sm" id="checkinBtn" type="button" style="margin-top:12px">每日签到</button>
 <p class="msg" id="checkinMsg" role="status"></p></section>
+<section class="card" id="walletCard"><h2>积分 · 勋章 · 折扣</h2><div id="walletBox"><p class="mut">加载中…</p></div><div class="pills" id="redeemPills" style="margin-top:10px"><button class="pill" data-yuan="1" type="button">100分换1元券</button><button class="pill" data-yuan="3" type="button">300分换3元券</button><button class="pill" data-yuan="5" type="button">500分换5元券</button><button class="pill" data-yuan="10" type="button">1000分换10元券</button></div><p class="msg" id="walletMsg" role="status"></p></section>
 <section class="card"><h2>我的帖子</h2><div id="myPosts"><p class="mut">加载中…</p></div></section>
 <section class="card"><h2>我的收藏</h2><div id="myBookmarks"><p class="mut">加载中…</p></div></section>
 <section class="card"><h2>消息提醒</h2><div id="myNotices"><p class="mut">加载中…</p></div>
@@ -480,7 +504,9 @@ $('vApply').onclick=function(){
 /* ---------- views ---------- */
 function switchView(v){
  document.querySelectorAll('.mtab').forEach(function(x){x.setAttribute('aria-selected',x.dataset.view===v?'true':'false')});
- ['hall','groups','dm','mine','verify'].forEach(function(k){$('view-'+k).hidden=k!==v});
+ ['hall','resources','learn','groups','dm','mine','verify'].forEach(function(k){$('view-'+k).hidden=k!==v});
+ if(v==='resources')loadResources();
+ if(v==='learn')loadLearn();
  if(v==='groups')loadGroups();
  if(v==='dm'){loadDmList();loadUsers()}
  if(v==='mine')loadMine();
@@ -664,7 +690,7 @@ function loadStats(){
 }
 /* ---------- mine / checkin ---------- */
 function mineRow(p){return '<div class="list-row"><div class="grow"><h3>'+esc(p.title)+'</h3><div class="meta">'+badge(p)+'<span>'+when(p.createdAt)+'</span><span>'+p.reply_count+' 回复</span></div></div></div>'}
-function loadMine(){
+function loadMine(){loadWallet();
  if(!verified()){$('mineHead').innerHTML='<p class="mut">先完成学校认证。</p>';$('myPosts').innerHTML='';$('myBookmarks').innerHTML='';return}
  api('GET','/api/forum/me').then(function(v){if(!v.ok)return;
   $('mineHead').innerHTML='<b>'+esc(v.d.nickname)+'</b> <span class="badge">✓ '+esc(v.d.school)+'</span> <span class="mut">Lv'+v.d.level.level+' '+esc(v.d.level.title)+' · '+v.d.level.points+' 分 · 已签到 '+(v.d.checkin?v.d.checkin.total:0)+' 天</span>';
@@ -698,7 +724,7 @@ $('checkinBtn').onclick=function(){this.disabled=true;
  }).catch(function(){$('checkinMsg').textContent='网络不通。';$('checkinMsg').className='msg err'});};
 /* ---------- mine / checkin ---------- */
 function mineRow(p){return '<div class="list-row"><div class="grow"><h3>'+esc(p.title)+'</h3><div class="meta">'+badge(p)+'<span>'+when(p.createdAt)+'</span><span>'+p.reply_count+' 回复</span></div></div></div>'}
-function loadMine(){
+function loadMine(){loadWallet();
  if(!verified()){$('mineHead').innerHTML='<p class="mut">先完成学校认证。</p>';$('myPosts').innerHTML='';$('myBookmarks').innerHTML='';return}
  api('GET','/api/forum/me').then(function(v){if(!v.ok)return;
   $('mineHead').innerHTML='<b>'+esc(v.d.nickname)+'</b> <span class="badge">✓ '+esc(v.d.school)+'</span> <span class="mut">Lv'+v.d.level.level+' '+esc(v.d.level.title)+' · '+v.d.level.points+' 分 · 已签到 '+(v.d.checkin?v.d.checkin.total:0)+' 天</span>';
@@ -868,5 +894,65 @@ refreshIdentity().then(function(){
  loadPosts();loadSchools();loadStats();
  if(verified())loadDmList();
 });
+
+/* ---------- 资料库/学习库/积分勋章 ---------- */
+var resCat='';
+function loadResources(){
+ var cats=['','笔记','真题','模板','课件','教程','指南','资料'];
+ $('resCats').innerHTML=cats.map(function(c){return '<button class="pill" data-rcat="'+c+'" aria-selected="'+(c===resCat)+'" type="button">'+(c||'全部')+'</button>'}).join('');
+ $('resCats').querySelectorAll('[data-rcat]').forEach(function(b){b.onclick=function(){resCat=b.dataset.rcat;loadResources()}});
+ api('GET','/api/forum/resources?cat='+encodeURIComponent(resCat)+'&q='+encodeURIComponent($('resQ').value.trim())).then(function(v){
+  if(!v.ok){$('resList').innerHTML='<p class="mut">加载失败。</p>';return}
+  $('resList').innerHTML=v.d.resources.length?v.d.resources.map(function(r){
+   return '<article class="card" style="margin-top:12px"><b>'+esc(r.title)+'</b> <span class="badge">'+esc(r.cat)+'</span>'+
+   (r.cost?'<span class="badge">'+r.cost+'积分解锁</span>':'<span class="badge">免费</span>')+
+   '<p class="mut">'+esc(r.desc)+'</p><p class="mut">'+esc(r.subject||'')+' · '+esc(r.nickname)+' · ✓ '+esc(r.school)+' · 下载 '+r.downloads+' · 赞 '+r.likes+'</p>'+
+   '<button class="btn sm" data-res-dl="'+esc(r.resource_id)+'" type="button">'+(r.unlocked?'打开资料':'积分解锁')+'</button> '+
+   '<button class="btn ghost sm" data-res-like="'+esc(r.resource_id)+'" type="button">'+(r.liked?'已赞':'点赞')+'</button></article>'}).join('')
+   :'<p class="mut">暂无资料,来分享第一份。</p>';
+  $('resList').querySelectorAll('[data-res-dl]').forEach(function(b){b.onclick=function(){
+   if(needVerify($('resMsg')))return;
+   api('POST','/api/forum/resources/'+encodeURIComponent(b.dataset.resDl)+'/download',{}).then(function(x){
+    if(x.ok)window.open(x.d.link,'_blank');else{$('resMsg').textContent=x.d.detail||'打不开';$('resMsg').className='msg err'}});}});
+  $('resList').querySelectorAll('[data-res-like]').forEach(function(b){b.onclick=function(){
+   if(needVerify($('resMsg')))return;
+   api('POST','/api/forum/resources/'+encodeURIComponent(b.dataset.resLike)+'/like',{}).then(loadResources);}});
+ });}
+$('resSearch').onclick=loadResources;
+$('resBtn').onclick=function(){
+ if(needVerify($('resMsg')))return;
+ api('POST','/api/forum/resources',{title:$('resTitle').value.trim(),cat:$('resCat').value,subject:$('resSubject').value.trim(),
+  desc:$('resDesc').value.trim(),link:$('resLink').value.trim(),cost:Number($('resCost').value)||0}).then(function(v){
+  $('resMsg').textContent=v.d.detail||(v.ok?'上架成功':'上架失败');$('resMsg').className='msg'+(v.ok?'':' err');
+  if(v.ok)loadResources();});};
+function lessonHtml(l){
+ return '<article class="card" style="margin-top:12px"><b>'+esc(l.title)+'</b> <span class="badge">'+esc(l.cat)+'</span> <span class="mut">'+l.minutes+'分钟 · +3分</span>'+
+ '<p class="mut">'+esc(l.desc)+'</p><a class="btn ghost sm" href="'+esc(l.url)+'">去学</a> '+
+ '<button class="btn sm" data-learn-done="'+esc(l.id)+'" type="button" '+(l.done?'disabled':'')+'>'+(l.done?'已学完':'学完了')+'</button></article>';}
+function loadLearn(){
+ api('GET','/api/forum/learn').then(function(v){
+  if(!v.ok)return;
+  $('learnDaily').innerHTML=lessonHtml(Object.assign({},v.d.daily,{done:v.d.lessons.some(function(l){return l.id===v.d.daily.id&&l.done})}));
+  $('learnProg').textContent='已学 '+v.d.done_count+'/'+v.d.total;
+  $('learnList').innerHTML=v.d.lessons.map(lessonHtml).join('');
+  document.querySelectorAll('[data-learn-done]').forEach(function(b){b.onclick=function(){
+   if(needVerify($('learnDaily')))return;
+   api('POST','/api/forum/learn/'+encodeURIComponent(b.dataset.learnDone)+'/done',{}).then(loadLearn);}});
+ });}
+function loadWallet(){
+ if(!verified()){$('walletBox').innerHTML='<p class="mut">认证后看积分勋章。</p>';return}
+ api('GET','/api/forum/wallet').then(function(v){
+  if(!v.ok)return;
+  var w=v.d.wallet;
+  $('walletBox').innerHTML='<p><b>'+w.balance+'</b> 可用积分 <span class="mut">累计 '+w.points+' · 已用 '+w.spent+' · '+esc(w.rule)+'</span></p>'+
+  '<div class="chips">'+v.d.badges.map(function(b){return '<span class="chip" style="'+(b.got?'':'opacity:.35')+'" title="'+esc(b.desc)+'">'+b.icon+' '+esc(b.name)+'</span>'}).join('')+'</div>'+
+  (w.coupons.length?'<p class="mut" style="margin-top:10px">我的券:'+w.coupons.map(function(c){return esc(c.code)+' '+c.yuan+'元'+(c.used?'(已用)':'')}).join(' · ')+'</p>':'');
+ });}
+document.querySelectorAll('#redeemPills [data-yuan]').forEach(function(b){b.onclick=function(){
+ if(needVerify($('walletMsg')))return;
+ api('POST','/api/forum/redeem',{yuan:Number(b.dataset.yuan)}).then(function(v){
+  $('walletMsg').textContent=v.ok?(v.d.detail+' 券码 '+v.d.coupon.code):(v.d.detail||'兑换失败');
+  $('walletMsg').className='msg'+(v.ok?'':' err');if(v.ok)loadWallet();});}});
+
 })();
 </script></body></html>
