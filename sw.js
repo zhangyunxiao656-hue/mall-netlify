@@ -1,18 +1,32 @@
 /* 宝库弱网优化 netopt-20261226: 缓存优先秒开, 后台静默更新, 永不裸奔。 */
-const CACHE = 'baoku-v20261226-content1';
-const CORE = ['./', '/shop.css?v=20261226content1', '/shop.js?v=20261226content1', '/detail.css?v=20261226content1', '/detail.js?v=20261226content1'];
+const CACHE = 'baoku-v20261227-front1';
+const CORE = ['./', '/shop.css?v=20261227front1', '/shop.js?v=20261227front1', '/detail.css?v=20261227front1', '/detail.js?v=20261227front1'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(CORE.map(u => c.add(u)))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
     .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()));
+    .then(pruneCache).then(() => self.clients.claim()));
 });
+const MAX_ENTRIES = 140; /* bk-cache-prune */
+async function pruneCache() {
+  try {
+    const c = await caches.open(CACHE);
+    const keys = await c.keys();
+    if (keys.length <= MAX_ENTRIES) return;
+    const core = new Set(CORE.map(u => new URL(u, location.href).href));
+    let excess = keys.length - MAX_ENTRIES;
+    for (const k of keys) { if (excess <= 0) break; if (!core.has(k.url)) { await c.delete(k); excess--; } }
+  } catch (_) {}
+}
 function cachePut(req, res) {
-  if (!res || !res.ok || res.type !== 'basic') return res;
+  if (!res || !res.ok || res.status === 206 || res.type !== 'basic') return res;
+  if (req.headers && req.headers.get('range')) return res;
+  const len = +(res.headers.get('content-length') || 0);
+  if (len > 1500000) return res; /* 大图不占SW缓存, 走HTTP缓存 */
   const copy = res.clone();
-  caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+  caches.open(CACHE).then(c => c.put(req, copy)).then(pruneCache).catch(() => {});
   return res;
 }
 const OFFLINE = '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>宝库接单</title><body style="background:#0a0910;color:#f5ead2;font-family:sans-serif;text-align:center;padding:18vh 24px"><h1 style="color:#e6c887">网络开小差啦</h1><p>页面已保存在本机, 网络恢复后点下面重新打开。</p><p><a href="/" style="color:#e6c887">重新打开宝库</a></p></body></html>';

@@ -78,6 +78,21 @@ nav a{letter-spacing:.08em}
 .acct-fold{margin-top:10px}.acct-fold>summary{cursor:pointer;color:#e6c887;padding:10px 4px;font-weight:700}
 body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a0910"><link rel="apple-touch-icon" href="icon-192.png">
+<style id="frontfix-20261227">
+a{text-decoration:none!important}
+footer .footer-links a,footer .foot-links a{border-bottom:0!important}
+footer{clear:both;margin-top:48px!important;border-top:1px solid rgba(230,200,135,.18);padding:20px 16px calc(80px + env(safe-area-inset-bottom))!important;text-align:center;line-height:1.8}
+footer nav.footer-links,footer .foot-links{position:static!important;display:flex!important;flex-wrap:wrap;justify-content:center;gap:4px 18px!important;max-width:620px;margin:14px auto 0!important;padding:0!important;background:none!important;border:0!important}
+footer .footer-links a,footer .foot-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;white-space:nowrap}
+nav .nav-in,nav{flex-wrap:wrap!important;overflow:visible!important}
+.nav-in{flex-wrap:wrap!important;max-width:100%!important;box-sizing:border-box}
+footer a{display:inline-flex;align-items:center;min-height:44px!important}
+.nav-in a{display:inline-flex;align-items:center;min-height:44px}
+nav a{min-height:44px}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bk-tail-card{margin:28px auto 0!important;max-width:1180px}
+@media(max-width:720px){body{padding-bottom:0!important}}
+</style>
 </head>
 <body><noscript><p style="padding:16px;text-align:center">请开启 JavaScript。</p></noscript>
 <nav><div class="nav-in"><a class="brand" href="./">宝库<b>接单</b></a><a href="./">首页</a><a href="status" aria-current="page">订单状态</a><a href="help">帮助中心</a><a href="privacy">隐私说明</a><a href="terms">服务条款</a><a href="complaint">投诉</a></div></nav>
@@ -141,11 +156,11 @@ document.getElementById('copy').addEventListener('click',function(){
 });
 </script>
 
+<section class="card bk-tail-card"><h2>查订单</h2><p>登录在「我的订单」看状态；未登录用订单号+联系方式查。</p></section>
 <footer>
 <div class="foot-links"><a href="./">首页</a><a href="status">订单状态</a><a href="help">帮助中心</a><a href="privacy">隐私说明</a><a href="terms">服务条款</a><a href="complaint">投诉</a></div>
 <p>宝库接单</p>
 </footer>
-</main>
-<section><h2>查订单</h2><p>登录在「我的订单」看状态；未登录用订单号+联系方式查。</p></section><script src="detail.js?v=20261226globalaudit2" defer></script><script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})})}</script>
+</main><script src="detail.js?v=20261227front1" defer></script><script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})})}</script>
 </body>
 </html>

@@ -4,7 +4,7 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Cache-Control: public, max-age=300
+  Cache-Control: public, max-age=0, must-revalidate
   Permissions-Policy: camera=(), microphone=(self), geolocation=(), payment=()
   Cross-Origin-Opener-Policy: same-origin
 /config.js
@@ -15,3 +15,22 @@
   Cache-Control: public, max-age=86400
 /manifest.webmanifest
   Cache-Control: public, max-age=3600
+# bk-cache-tiers 2026-12-26
+/sw.js
+  Cache-Control: no-cache
+/shop.css
+  Cache-Control: public, max-age=31536000, immutable
+/shop.js
+  Cache-Control: public, max-age=31536000, immutable
+/detail.css
+  Cache-Control: public, max-age=31536000, immutable
+/detail.js
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=2592000
+/samples/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/pay-*.svg
+  Cache-Control: public, max-age=300
+/pay-*.png
+  Cache-Control: public, max-age=300

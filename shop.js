@@ -145,7 +145,7 @@ document.getElementById("matFiles").addEventListener("change",function(){matItem
 document.getElementById("quoteAmt").addEventListener("input",depositCalc);
 document.getElementById("clearDraft").addEventListener("click",function(){matItems=[];document.getElementById("matFiles").value="";document.getElementById("tier").selectedIndex=0;document.getElementById("quoteAmt").value="";renderMats();depositCalc()});
 var dl=document.getElementById("deadline");dl.min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
-var STEPS=[["已下单","提交需求"],["自动报价","起步价×档位"],["本页付款","扫码认单"],["制作交付","预览验收"],["制作中","状态可查"],["交付核验","逐项检查"],["确认收货","满意收官"]];
+var STEPS=[["已下单","提交需求"],["自动报价","起步价×档位"],["本页付款","扫码认单"],["制作中","状态可查"],["预览验收","逐条修改"],["交付核验","逐项检查"],["确认收货","满意收官"]];
 var flow=document.getElementById("flowSteps");
 STEPS.forEach(function(s,i){var e=document.createElement("div");e.className="fstep";e.innerHTML="<div class='n'>"+(i+1)+"</div><b>"+s[0]+"</b><p>"+s[1]+"</p>";flow.appendChild(e)});
 var submitted={};

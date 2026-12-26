@@ -1529,3 +1529,27 @@ footer{line-height:1.9}
  :root{--bk-gap:12px;--bk-pad:16px}
  .card,.sample{padding:16px}
 }
+
+/* frontfix-20261227 删dock/页脚独立/客服不压边/样例不裁/触控44 */
+a{text-decoration:none!important}
+footer .footer-links a,footer .foot-links a{border-bottom:0!important}
+a{text-decoration:none!important}
+footer .footer-links a,footer .foot-links a{border-bottom:0!important}
+footer{clear:both;margin-top:48px!important;border-top:1px solid rgba(230,200,135,.18);padding:20px 16px calc(80px + env(safe-area-inset-bottom))!important;text-align:center;line-height:1.8}
+footer nav.footer-links,footer .foot-links{position:static!important;display:flex!important;flex-wrap:wrap;justify-content:center;gap:4px 18px!important;max-width:620px;margin:14px auto 0!important;padding:0!important;background:none!important;border:0!important}
+footer .footer-links a,footer .foot-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;white-space:nowrap}
+.sample-img{aspect-ratio:auto!important;background:#fff}
+.sample-img img,.sample-main img,.sc-img{object-fit:contain!important;height:auto!important;aspect-ratio:auto!important;background:#fff}
+.sample-links a{display:inline-flex;align-items:center;min-height:44px}
+.buy,.fav-btn,.chip{min-height:44px!important}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+.sticky-cta,.sticky{display:none!important}
+#xmFab{right:16px!important;bottom:calc(16px + env(safe-area-inset-bottom))!important}
+#toTop{left:16px!important;bottom:calc(16px + env(safe-area-inset-bottom))!important;width:44px;height:44px}
+@media(max-width:720px){
+ body{padding-bottom:0!important}
+ #xmFab{width:48px!important;height:48px!important;min-height:48px!important;padding:0!important;justify-content:center}
+ .nav-links a,.logo,.nav-auth{min-height:44px!important}
+ .bk-notice-x{min-width:44px!important;min-height:44px!important}
+ main.wrap,.wrap{padding-bottom:8px}
+}

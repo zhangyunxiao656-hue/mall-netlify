@@ -237,6 +237,42 @@ nav a{font-size:12.5px;min-height:32px}
 details.fold>summary{padding:9px 0;font-size:13.5px}
 .card{padding:11px}
 @media(max-width:640px){.panel{padding:7px 9px}.reply-n{flex-basis:38px;width:38px;height:42px}}
+
+/* forum-friends-v1 交友层 */
+.social-hero{position:relative;overflow:hidden;border:1px solid rgba(230,200,135,.35);border-radius:20px;padding:22px;margin-bottom:14px;background:linear-gradient(135deg,rgba(230,200,135,.16),rgba(90,70,160,.18) 55%,rgba(20,16,40,.35))}
+.social-hero h2{font-size:24px;margin:0 0 6px;color:#fff7e6}
+.social-hero p{margin:0;color:#cfc4ab;max-width:640px}
+.social-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.social-stats div{background:rgba(0,0,0,.28);border:1px solid rgba(230,200,135,.25);border-radius:14px;padding:8px 14px;min-width:84px}
+.social-stats b{display:block;font-size:20px;color:#e6c887;line-height:1.2}
+.social-stats span{font-size:12px;color:#b8ad94}
+.people-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.person-card{border:1px solid rgba(230,200,135,.22);border-radius:18px;padding:16px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));transition:transform .18s,border-color .18s}
+.person-card:hover{transform:translateY(-2px);border-color:rgba(230,200,135,.55)}
+.person-top{display:flex;gap:12px;align-items:center}
+.big-av{width:56px;height:56px;flex:0 0 56px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:900;color:#191307;background:linear-gradient(135deg,#f0d9a0,#c9a45c);box-shadow:0 0 0 3px rgba(230,200,135,.25);cursor:pointer;border:0;font-family:inherit}
+.person-card h3{margin:0;font-size:17px;color:#fff7e6;cursor:pointer}
+.person-bio{color:#cfc4ab;font-size:13.5px;min-height:40px;margin:10px 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.person-meta{display:flex;gap:12px;flex-wrap:wrap;color:#9a917f;font-size:12.5px;margin:6px 0}
+.person-meta b{color:#e6c887}
+.person-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tagchip{display:inline-block;border:1px solid rgba(230,200,135,.35);color:#e6c887;border-radius:999px;padding:1px 9px;font-size:12px;margin:2px 4px 2px 0}
+.rel-friend{color:#8fe3a8}.rel-pending{color:#ffd479}
+.feed-item{border:1px solid rgba(230,200,135,.18);border-radius:16px;padding:14px 16px;margin:0 0 12px;background:rgba(255,255,255,.035)}
+.feed-item h3{margin:6px 0 4px;font-size:16px;color:#fff7e6}
+.who-link{cursor:pointer}.who-link:hover{color:#e6c887;text-decoration:underline}
+.profile-modal{position:fixed;inset:0;z-index:60;background:rgba(5,4,10,.72);backdrop-filter:blur(6px);display:grid;place-items:start center;overflow-y:auto;padding:24px 12px}
+.profile-sheet{width:min(680px,100%);border:1px solid rgba(230,200,135,.4);border-radius:22px;background:#14101f;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.profile-cover{height:110px;background:radial-gradient(500px 180px at 85% 0,rgba(230,200,135,.5),transparent 60%),linear-gradient(135deg,#3a2c5e,#191307);position:relative}
+.profile-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.4);color:#fff;font-size:18px;cursor:pointer}
+.profile-body{padding:0 22px 22px;margin-top:-42px;position:relative}
+.profile-body .big-av{width:84px;height:84px;flex-basis:84px;font-size:36px;box-shadow:0 0 0 5px #14101f}
+.profile-body h2{margin:10px 0 2px;font-size:24px;color:#fff7e6}
+.profile-nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0;text-align:center}
+.profile-nums div{background:rgba(255,255,255,.045);border:1px solid rgba(230,200,135,.18);border-radius:14px;padding:10px 4px}
+.profile-nums b{display:block;font-size:18px;color:#e6c887}
+.profile-nums span{font-size:12px;color:#9a917f}
+@media(max-width:560px){.profile-nums{grid-template-columns:repeat(3,1fr)}.people-grid{grid-template-columns:1fr}}
 </style>
 <link rel="canonical" href="https://baoku.cc.cd/forum">
 <style id="similar-audit-css">
@@ -288,6 +324,23 @@ footer{margin-top:36px!important;padding-top:22px!important;line-height:1.9}
  .card{padding:14px!important}
 }
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a0910"><link rel="apple-touch-icon" href="icon-192.png">
+<style id="frontfix-20261227">
+a{text-decoration:none!important}
+footer .footer-links a,footer .foot-links a{border-bottom:0!important}
+footer{clear:both;margin-top:48px!important;border-top:1px solid rgba(230,200,135,.18);padding:20px 16px calc(80px + env(safe-area-inset-bottom))!important;text-align:center;line-height:1.8}
+footer .foot-links{position:static!important;display:flex!important;flex-wrap:wrap;justify-content:center;gap:4px 18px!important;max-width:620px;margin:0 auto!important;padding:0!important;background:none!important;border:0!important}
+footer .foot-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;white-space:nowrap}
+#ambCard{margin:28px 0 0!important;padding:20px 16px!important}
+#ambCard input{width:100%;box-sizing:border-box}
+.amb-actions{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.amb-actions .btn{width:100%;min-height:50px!important;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.mtabs,.pills{flex-wrap:wrap!important;overflow:visible!important}
+.mtab{flex:1 1 auto;min-height:44px!important}
+.pill{min-height:44px!important}
+nav .nav-in a{display:inline-flex;align-items:center;min-height:44px}
+.btn.sm{min-height:44px}
+@media(max-width:720px){body{padding-bottom:0!important}.wrap{padding-bottom:8px!important}}
+</style>
 </head>
 <body>
 <nav><div class="nav-in"><a class="brand" href="./">宝库<b>接单</b></a><a href="./">首页</a><a href="services">服务</a><a href="forum" aria-current="page">交流论坛</a><a href="order">我的订单</a><a href="chat">客服小墨</a></div></nav>
@@ -307,6 +360,7 @@ footer{margin-top:36px!important;padding-top:22px!important;line-height:1.9}
 <button class="mtab" data-view="resources" aria-selected="false" type="button">资料库</button>
 <button class="mtab" data-view="learn" aria-selected="false" type="button">学习库</button>
 <button class="mtab" data-view="schools" aria-selected="false" type="button">学校</button>
+<button class="mtab" data-view="friends" aria-selected="false" type="button">交友<span class="dot" id="friendDot" hidden>0</span></button>
 <button class="mtab" data-view="groups" aria-selected="false" type="button">群聊</button>
 <button class="mtab" data-view="dm" aria-selected="false" type="button">私聊<span class="dot" id="dmDot" hidden>0</span></button>
 <button class="mtab" data-view="mine" aria-selected="false" type="button">我的<span class="dot" id="noticeDot" hidden>0</span></button>
@@ -403,6 +457,39 @@ footer{margin-top:36px!important;padding-top:22px!important;line-height:1.9}
 <p class="msg" id="tipMsg" role="status"></p></div></details>
 <div id="schoolProfiles"><p class="mut">加载中…</p></div></section>
 </section>
+
+<section class="panel" id="view-friends" hidden>
+<div class="social-hero"><h2>交友 · 找同校同学</h2>
+<p>先看主页，再加好友；好友通过后私聊、看动态。同校优先推荐，等级勋章都是真实发帖攒的。</p>
+<div class="social-stats" id="socialStats"><div><b>…</b><span>我的好友</span></div><div><b>…</b><span>待处理申请</span></div><div><b>…</b><span>关注</span></div><div><b>…</b><span>粉丝</span></div></div></div>
+<div class="pills" id="socialPills" role="tablist">
+<button class="pill" data-social="discover" aria-selected="true" type="button">发现同学</button>
+<button class="pill" data-social="friends" aria-selected="false" type="button">我的好友</button>
+<button class="pill" data-social="pending" aria-selected="false" type="button">好友申请</button>
+<button class="pill" data-social="feed" aria-selected="false" type="button">好友动态</button>
+</div>
+<div id="social-discover">
+<div class="searchbar"><input id="friendQ" maxlength="60" placeholder="搜昵称、学校、兴趣标签" aria-label="搜索同学"><button class="btn ghost sm" id="friendSearch" type="button">搜索</button></div>
+<p class="msg" id="socialMsg" role="status"></p>
+<div class="people-grid" id="discoverList"><p class="mut">加载中…</p></div></div>
+<div id="social-friends" hidden><div id="friendList"><p class="mut">加载中…</p></div>
+<details class="fold" style="margin-top:12px"><summary>我关注的 / 关注我的</summary><div class="fold-body">
+<h3>我关注的</h3><div id="followingList"></div><h3>关注我的</h3><div id="followerList"></div>
+<h3>已拉黑</h3><div id="blockedList"></div></div></details></div>
+<div id="social-pending" hidden>
+<section class="card"><h2>收到的申请<span class="more">通过后成为好友</span></h2><div id="incomingList"><p class="mut">加载中…</p></div></section>
+<section class="card"><h2>我发出的申请</h2><div id="outgoingList"><p class="mut">加载中…</p></div></section></div>
+<div id="social-feed" hidden>
+<section class="card"><h2>发一条动态</h2>
+<textarea id="momentText" maxlength="500" placeholder="今天在学校发生了什么？好友和关注你的人都能看到" style="min-height:64px"></textarea>
+<button class="btn sm" id="momentSend" type="button" style="margin-top:10px">发布动态</button>
+<p class="msg" id="momentMsg" role="status"></p></section>
+<div class="pills" id="feedPills">
+<button class="pill" data-feed="friends" aria-selected="true" type="button">好友动态</button>
+<button class="pill" data-feed="following" aria-selected="false" type="button">关注动态</button>
+<button class="pill" data-feed="all" aria-selected="false" type="button">全部动态</button></div>
+<div id="feedList"><p class="mut">加载中…</p></div></div>
+</section>
 <section class="panel" id="view-groups" hidden>
 <div class="grid"><div>
 <details class="fold"><summary>＋ 建群</summary><div class="fold-body">
@@ -441,6 +528,14 @@ footer{margin-top:36px!important;padding-top:22px!important;line-height:1.9}
 <p class="msg" id="checkinMsg" role="status"></p></section>
 <details class="fold" id="walletCard" open><summary>免费一星期 · 积分 · 勋章 · 折扣</summary><div class="fold-body"><div id="walletBox"><p class="mut">加载中…</p></div><div class="pills" id="redeemPills" style="margin-top:10px"><button class="pill" data-yuan="1" type="button">100分换1元券</button><button class="pill" data-yuan="3" type="button">300分换3元券</button><button class="pill" data-yuan="5" type="button">500分换5元券</button><button class="pill" data-yuan="10" type="button">1000分换10元券</button></div><p class="mut">每单限一张券，最高抵20%（取整到元），应付最低1元；超额不找零不退分。</p><p class="msg" id="walletMsg" role="status"></p></div></details>
 <details class="fold" id="inviteCard"><summary>邀请好友 · 再续7天免费</summary><div class="fold-body"><div id="inviteBox"><p class="mut">认证后免费7天；邀好友再+7天，双方得积分，同校更多。</p></div><div class="row"><div><label for="inviteCode">填同学的邀请码</label><input id="inviteCode" maxlength="20" placeholder="BQ-XXXXXX"></div><div style="display:flex;align-items:flex-end"><button class="btn sm" id="inviteRedeem" type="button">兑换积分</button></div></div><p class="msg" id="inviteMsg" role="status"></p></div></details>
+<details class="fold" id="myProfileFold"><summary>我的个人主页 · 简介与交友设置</summary><div class="fold-body">
+<label for="myBio">一句话简介（120字内）</label><input id="myBio" maxlength="120" placeholder="例如 计算机大二，爱打球，找高数搭子">
+<label for="myTags">兴趣标签（空格分隔，最多6个）</label><input id="myTags" maxlength="80" placeholder="例如 高数 篮球 考研 摄影">
+<label for="myFriendPolicy">谁可以加我好友</label><select id="myFriendPolicy">
+<option value="everyone">所有已认证同学</option><option value="same_school">只限同校</option><option value="none">关闭好友申请</option></select>
+<button class="btn sm" id="myProfileSave" type="button" style="margin-top:12px">保存主页</button>
+<button class="btn ghost sm" id="myProfileView" type="button" style="margin-top:12px">预览我的主页</button>
+<p class="msg" id="myProfileMsg" role="status"></p></div></details>
 <details class="fold"><summary>我的帖子</summary><div class="fold-body"><div id="myPosts"><p class="mut">加载中…</p></div></div></details>
 <details class="fold"><summary>我的收藏</summary><div class="fold-body"><div id="myBookmarks"><p class="mut">加载中…</p></div></div></details>
 <details class="fold"><summary>消息提醒</summary><div class="fold-body"><div id="myNotices"><p class="mut">加载中…</p></div>
@@ -495,15 +590,14 @@ footer{margin-top:36px!important;padding-top:22px!important;line-height:1.9}
 </section>
 </section>
 
-<footer><div class="foot-links"><a href="./">首页</a><a href="services">服务</a><a href="forum">交流论坛</a><a href="help">帮助中心</a><a href="complaint">投诉</a><a href="privacy">隐私说明</a></div>
-</footer>
 <section class="card" id="ambCard"><h3>校园大使专区</h3>
 <p class="mut">已认证学生/教师可申请大使：帮同学、补资料、答疑，攒积分勋章。</p>
 <label for="ambReason">申请理由</label><input id="ambReason" maxlength="500" placeholder="为什么想当大使、能带来什么">
 <label for="ambRes">社团/班级资源</label><input id="ambRes" maxlength="500" placeholder="例如 计算机协会、班委、社团群">
-<button class="btn sm" id="ambApply" type="button">申请校园大使</button>
-<button class="btn sm ghost" id="ambMe" type="button">我的大使/积分面板</button>
+<div class="amb-actions"><button class="btn sm" id="ambApply" type="button">申请校园大使</button><button class="btn sm ghost" id="ambMe" type="button">我的大使/积分面板</button></div>
 <p class="msg" id="ambMsg" role="status"></p><div id="ambPanel"></div></section>
+<footer><div class="foot-links"><a href="./">首页</a><a href="services">服务</a><a href="forum">交流论坛</a><a href="help">帮助中心</a><a href="complaint">投诉</a><a href="privacy">隐私说明</a></div>
+</footer>
 <script>
 document.getElementById('ambApply').onclick=function(){
  api('POST','/api/forum/ambassador/apply',{reason:document.getElementById('ambReason').value,resources:document.getElementById('ambRes').value})
@@ -519,6 +613,10 @@ document.getElementById('ambMe').onclick=function(){
    '<br>'+esc(e.rule||'')+'</p>'+
    (v.d.materials?'<p>邀请文字（可复制）：'+esc(v.d.materials.script)+'</p>':'');});};
 </script>
+
+<div class="profile-modal" id="profileModal" hidden role="dialog" aria-modal="true" aria-label="个人主页">
+<div class="profile-sheet"><div class="profile-cover"><button class="profile-close" id="profileClose" type="button" aria-label="关闭主页">✕</button></div>
+<div class="profile-body" id="profileBody"><p class="mut">加载主页中…</p></div></div></div>
 </main>
 <script src="config.js"></script>
 <script>
@@ -767,10 +865,11 @@ $('vApply').onclick=function(){
 /* ---------- views ---------- */
 function switchView(v){
  document.querySelectorAll('.mtab').forEach(function(x){x.setAttribute('aria-selected',x.dataset.view===v?'true':'false')});
- ['hall','resources','learn','schools','groups','dm','mine','verify'].forEach(function(k){$('view-'+k).hidden=k!==v});
+ ['hall','resources','learn','schools','friends','groups','dm','mine','verify'].forEach(function(k){$('view-'+k).hidden=k!==v});
  if(v==='resources')loadResources();
  if(v==='learn')loadLearn();
  if(v==='schools')loadSchoolProfiles();
+ if(v==='friends')loadSocial();
  if(v==='groups')loadGroups();
  if(v==='dm'){loadDmList();loadUsers()}
  if(v==='mine')loadMine();
@@ -818,7 +917,7 @@ function loadPosts(append){
     '<div class="tr-main"><p class="tr-title">'+(p.pinned?'<span class="tag top">置顶</span>':'')+(p.essence?'<span class="tag top">精华</span>':'')+(p.hot?'<span class="tag hot">热</span>':'')+
      '<span class="tag cat">'+esc(p.category||'交流')+'</span>'+esc(p.title)+'</p>'+
     '<p class="tr-ex">'+esc(excerpt(p))+'</p>'+
-    '<div class="meta"><span class="who">'+esc(p.nickname)+'</span>'+(p.school&&p.school!==p.nickname?badge(p):'')+
+    '<div class="meta"><span class="who who-link" '+(p.author_id?'data-profile="'+esc(p.author_id)+'"':'')+'>'+esc(p.nickname)+'</span>'+(p.school&&p.school!==p.nickname?badge(p):'')+
      '<span>'+when(p.last_reply_at||p.createdAt)+'</span><span>浏览 '+(p.views||0)+'</span><span>赞 '+(p.likes||0)+'</span>'+((p.tags||[]).map(function(t){return '<span class="tag cat">#'+esc(t)+'</span>'}).join(''))+'</div></div></article>'+
     '<div class="thread-box" data-box="'+esc(p.post_id)+'"></div>'}).join('');
   if(append)list.insertAdjacentHTML('beforeend',rowsHtml);else list.innerHTML=rowsHtml;
@@ -841,7 +940,7 @@ function pollHtml(p){if(!p.poll)return '';
 function avatarHtml(p){return p&&p.author_avatar&&String(p.author_avatar).indexOf('data:image/')===0&&!p.anonymous?'<div class="avatar"><img alt="头像" src="'+p.author_avatar+'" style="width:100%;height:100%;object-fit:cover"></div>':'<div class="avatar">'+esc((p.nickname||'?')[0])+'</div>'}
 function floorHtml(p,floorNo,isOp,bestId,postAuthorId){
  return '<div class="floor"><div class="f-author"><div class="avatar">'+esc((p.nickname||'?')[0])+'</div>'+
-  '<div><div class="nm">'+esc(p.nickname)+'</div><div style="margin-top:4px">'+badge(p)+'</div>'+
+  '<div><div class="nm who-link" '+(p.author_id?'data-profile="'+esc(p.author_id)+'"':'')+'>'+esc(p.nickname)+'</div><div style="margin-top:4px">'+badge(p)+'</div>'+
   '<div class="lv">'+(isOp?'楼主':'吧友')+(p.verified?' · 已认证':'')+'</div></div></div>'+
   '<div class="f-body">'+(bestId&&p.review_id===bestId?'<span class="tag top">最佳回复</span>':'')+contentHtml(p)+(isOp?pollHtml(p):'')+
   '<div class="f-foot"><span>'+floorNo+' 楼</span><span>'+when(p.createdAt)+'</span>'+
@@ -849,7 +948,8 @@ function floorHtml(p,floorNo,isOp,bestId,postAuthorId){
   (isOp?'<a href="#" data-bookmark="'+esc(p.post_id)+'">收藏</a>':'')+
   (verified()?'<a href="#" data-report="'+esc(p.post_id)+'">举报</a>':'')+
   (!isOp&&verified()&&identity.verify_id===postAuthorId?'<a href="#" data-best="'+esc(p.review_id)+'">采纳最佳</a>':'')+
-  (p.author_id&&verified()&&identity.verify_id!==p.author_id?'<a href="#" data-dm="'+esc(p.author_id)+'" data-nick="'+esc(p.nickname)+'">私聊他</a>':'')+
+  (p.author_id?'<a href="#" data-profile="'+esc(p.author_id)+'">主页</a>':'')+
+  (p.author_id&&verified()&&identity.verify_id!==p.author_id?'<a href="#" data-addfriend="'+esc(p.author_id)+'" data-nick="'+esc(p.nickname)+'">加好友</a><a href="#" data-dm="'+esc(p.author_id)+'" data-nick="'+esc(p.nickname)+'">私聊他</a>':'')+
   '</div></div></div>';
 }
 function openThread(id,scroll){
@@ -997,7 +1097,7 @@ function loadMine(){loadWallet();
   $('myBookmarks').innerHTML=v.ok&&v.d.posts.length?v.d.posts.map(mineRow).join(''):'<p class="mut">暂无。</p>'});
  api('GET','/api/forum/notices').then(function(v){
   var dot=$('noticeDot');if(dot){dot.hidden=!v.ok||!v.d.unread;dot.textContent=v.ok?v.d.unread:0}
-  var kind={mention:'@了你',reply:'回复了你',best:'采纳了你的回复'};
+  var kind={mention:'@了你',reply:'回复了你',best:'采纳了你的回复',friend_request:'想加你为好友',friend_accept:'通过了你的好友申请',follow:'关注了你'};
   $('myNotices').innerHTML=v.ok&&v.d.notices.length?v.d.notices.map(function(n){
    return '<div class="list-row"><div class="grow"><b>'+esc(n.nickname)+'</b> '+badge(n)+' '+(kind[n.kind]||'提醒你')+
    '<div class="meta"><span>'+when(n.createdAt)+'</span>'+(n.read?'':'<span class="tag hot">未读</span>')+'</div>'+
@@ -1116,6 +1216,8 @@ function loadUsers(){
   list.innerHTML=v.d.users.map(function(u){
    return '<div class="list-row"><div class="mini-av">'+esc((u.nickname||'?')[0])+'</div><div class="grow">'+
     '<h3>'+esc(u.nickname)+'</h3><div class="meta"><span class="badge">✓ '+esc(u.school)+'</span></div></div>'+
+    (u.relation==='friend'?'<span class="rel-friend">好友</span> ':'<button class="btn sm" data-addfriend="'+esc(u.user_id)+'" data-nick="'+esc(u.nickname)+'" type="button">加好友</button> ')+
+    '<button class="btn ghost sm" data-profile="'+esc(u.user_id)+'" type="button">主页</button> '+
     '<button class="btn ghost sm" data-dm-open="'+esc(u.user_id)+'" data-nick="'+esc(u.nickname)+'" type="button">私聊</button></div>'}).join('');
   list.querySelectorAll('[data-dm-open]').forEach(function(b){b.onclick=function(){openDm(b.dataset.dmOpen,b.dataset.nick)}});
  }).catch(function(){list.innerHTML='<p class="mut">网络不通。</p>'});
@@ -1147,12 +1249,206 @@ $('dmSend').onclick=function(){
   else{msg.textContent=v.d.detail||'发送失败';msg.className='msg err'}
  }).catch(function(){$('dmSend').disabled=false;msg.textContent='网络不通，发送失败。';msg.className='msg err'});};
 
+
+/* ---------- 交友 forum-friends-v1 ---------- */
+var socialTab='discover', feedScope='friends', socialCache=null;
+function relBtn(u){
+ if(!verified())return '<button class="btn sm" data-needverify="1" type="button">认证后加好友</button>';
+ if(u.relation==='self')return '<span class="mut">这是我</span>';
+ if(u.relation==='friend')return '<span class="rel-friend">✓ 已是好友</span> <button class="btn sm" data-dm-open="'+esc(u.user_id)+'" data-nick="'+esc(u.nickname)+'" type="button">私聊</button>';
+ if(u.relation==='outgoing')return '<span class="rel-pending">申请已发送</span>';
+ if(u.relation==='incoming')return '<button class="btn sm" data-respond="accept" data-from="'+esc(u.user_id)+'" type="button">通过申请</button> <button class="btn ghost sm" data-respond="reject" data-from="'+esc(u.user_id)+'" type="button">拒绝</button>';
+ if(u.relation==='blocked')return '<button class="btn ghost sm" data-block="'+esc(u.user_id)+'" type="button">解除拉黑</button>';
+ return '<button class="btn sm" data-addfriend="'+esc(u.user_id)+'" data-nick="'+esc(u.nickname)+'" type="button">＋ 加好友</button>';
+}
+function personCard(u){
+ return '<article class="person-card"><div class="person-top">'+
+  '<button class="big-av" data-profile="'+esc(u.user_id)+'" type="button" aria-label="看主页">'+esc((u.nickname||'?')[0])+'</button>'+
+  '<div><h3 data-profile="'+esc(u.user_id)+'">'+esc(u.nickname)+'</h3>'+
+  '<span class="badge">✓ '+esc(u.school)+'</span> <span class="mut">Lv'+(u.level||1)+' '+esc(u.level_title||'')+'</span>'+
+  (u.same_school?'<div><span class="tagchip">同校</span></div>':'')+'</div></div>'+
+  '<p class="person-bio">'+esc(u.bio||'这个同学还没写简介，去主页看看他的帖子。')+'</p>'+
+  ((u.tags||[]).length?'<div>'+u.tags.map(function(t){return '<span class="tagchip">#'+esc(t)+'</span>'}).join('')+'</div>':'')+
+  '<div class="person-meta"><span><b>'+(u.posts||0)+'</b> 帖子</span><span><b>'+(u.friends||0)+'</b> 好友</span>'+
+  '<span><b>'+(u.followers||0)+'</b> 粉丝</span><span><b>'+(u.points||0)+'</b> 积分</span></div>'+
+  '<div class="person-actions">'+relBtn(u)+
+  (verified()&&u.relation!=='self'?' <button class="btn ghost sm" data-follow-user="'+esc(u.user_id)+'" type="button">'+(u.following_them?'已关注':'关注')+'</button>':'')+
+  ' <button class="btn ghost sm" data-profile="'+esc(u.user_id)+'" type="button">主页</button></div></article>';
+}
+function personRow(u,extra){
+ return '<div class="list-row"><button class="mini-av" data-profile="'+esc(u.user_id)+'" type="button" style="border:0;cursor:pointer;font-family:inherit">'+esc((u.nickname||'?')[0])+'</button>'+
+  '<div class="grow"><h3 class="who-link" data-profile="'+esc(u.user_id)+'">'+esc(u.nickname)+'</h3>'+
+  '<div class="meta"><span class="badge">✓ '+esc(u.school||'')+'</span><span>Lv'+(u.level||1)+' '+esc(u.level_title||'')+'</span>'+
+  (u.same_school?'<span class="tagchip">同校</span>':'')+'</div>'+
+  (u.request_message?'<div class="mut">“'+esc(u.request_message)+'”</div>':'')+
+  (u.bio?'<div class="mut">'+esc(u.bio)+'</div>':'')+'</div>'+(extra||'')+'</div>';
+}
+function socialSay(t,err){var m=$('socialMsg');if(m){m.textContent=t||'';m.className='msg'+(err?' err':'')}}
+function setSocialTab(t){socialTab=t;
+ document.querySelectorAll('#socialPills [data-social]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.social===t?'true':'false')});
+ ['discover','friends','pending','feed'].forEach(function(k){$('social-'+k).hidden=k!==t});
+ if(t==='discover')loadDiscover(); if(t==='friends'||t==='pending')loadFriends(); if(t==='feed')loadFeed();}
+document.querySelectorAll('#socialPills [data-social]').forEach(function(b){b.onclick=function(){setSocialTab(b.dataset.social)}});
+function loadSocial(){loadFriendCounts();setSocialTab(socialTab)}
+function loadFriendCounts(){
+ if(!verified()){$('socialStats').innerHTML='<div><b>—</b><span>认证后交友</span></div>';return}
+ api('GET','/api/forum/friends').then(function(v){if(!v.ok)return;socialCache=v.d;var c=v.d.counts;
+  $('socialStats').innerHTML='<div><b>'+c.friends+'</b><span>我的好友</span></div><div><b>'+c.incoming+'</b><span>待处理申请</span></div>'+
+   '<div><b>'+c.following+'</b><span>关注</span></div><div><b>'+c.followers+'</b><span>粉丝</span></div>';
+  var dot=$('friendDot');dot.hidden=!c.incoming;dot.textContent=c.incoming;});}
+function loadDiscover(){
+ var q=$('friendQ').value.trim(),box=$('discoverList');box.innerHTML='<p class="mut">加载中…</p>';
+ api('GET','/api/forum/discover'+(q?'?q='+encodeURIComponent(q):'')).then(function(v){
+  if(!v.ok){box.innerHTML='<p class="mut">加载失败，稍后再试。</p>';return}
+  box.innerHTML=v.d.users.length?v.d.users.map(personCard).join('')
+   :'<p class="mut">还没有其他已认证同学。邀请同校同学来认证，这里就会热闹起来。</p>';
+  socialSay(v.d.total?('共 '+v.d.total+' 位已认证同学'+(v.d.same_school?'，其中同校 '+v.d.same_school+' 位':'')):'');
+ }).catch(function(){box.innerHTML='<p class="mut">网络不通。</p>'});}
+$('friendSearch').onclick=loadDiscover;
+$('friendQ').addEventListener('keydown',function(e){if(e.key==='Enter')loadDiscover()});
+function loadFriends(){
+ if(!verified()){$('friendList').innerHTML='<p class="mut">先完成学校认证才能交友。</p>';
+  $('incomingList').innerHTML='<p class="mut">先完成学校认证。</p>';$('outgoingList').innerHTML='';return}
+ api('GET','/api/forum/friends').then(function(v){if(!v.ok)return;socialCache=v.d;loadFriendCounts();
+  $('friendList').innerHTML=v.d.friends.length?v.d.friends.map(function(u){
+   return personRow(u,'<button class="btn sm" data-dm-open="'+esc(u.user_id)+'" data-nick="'+esc(u.nickname)+'" type="button">私聊</button>'+
+    '<button class="btn ghost sm" data-profile="'+esc(u.user_id)+'" type="button">主页</button>'+
+    '<button class="btn ghost sm" data-remove-friend="'+esc(u.user_id)+'" type="button">删除</button>')}).join('')
+   :'<p class="mut">还没有好友，去「发现同学」加第一个同校好友。</p>';
+  $('incomingList').innerHTML=v.d.incoming.length?v.d.incoming.map(function(u){
+   return personRow(u,'<button class="btn sm" data-respond="accept" data-from="'+esc(u.user_id)+'" type="button">通过</button>'+
+    '<button class="btn ghost sm" data-respond="reject" data-from="'+esc(u.user_id)+'" type="button">拒绝</button>')}).join('')
+   :'<p class="mut">暂无收到的好友申请。</p>';
+  $('outgoingList').innerHTML=v.d.outgoing.length?v.d.outgoing.map(function(u){
+   return personRow(u,'<span class="rel-pending">等待通过</span> <button class="btn ghost sm" data-remove-friend="'+esc(u.user_id)+'" type="button">撤回</button>')}).join('')
+   :'<p class="mut">暂无发出的好友申请。</p>';
+  $('followingList').innerHTML=v.d.following.length?v.d.following.map(function(u){return personRow(u,'')}).join(''):'<p class="mut">暂无。</p>';
+  $('followerList').innerHTML=v.d.followers.length?v.d.followers.map(function(u){return personRow(u,relBtn(u))}).join(''):'<p class="mut">暂无。</p>';
+  $('blockedList').innerHTML=v.d.blocked.length?v.d.blocked.map(function(u){
+   return personRow(u,'<button class="btn ghost sm" data-block="'+esc(u.user_id)+'" type="button">解除拉黑</button>')}).join(''):'<p class="mut">暂无。</p>';
+ });}
+function feedItemHtml(it){
+ var head='<div class="meta"><span class="who who-link" data-profile="'+esc(it.author_id||'')+'">'+esc(it.nickname||'')+'</span>'+
+  (it.school?'<span class="badge">✓ '+esc(it.school)+'</span>':'')+'<span>'+when(it.createdAt)+'</span>'+
+  '<span class="tagchip">'+(it.kind==='moment'?'动态':it.kind==='resource'?'资料':'帖子')+'</span></div>';
+ if(it.kind==='moment')return '<article class="feed-item">'+head+'<p>'+esc(it.text||'')+'</p>'+
+  '<div class="f-foot"><a href="#" data-moment-like="'+esc(it.moment_id)+'">'+(it.liked?'❤️':'🤍')+' '+(it.likes||0)+'</a></div></article>';
+ if(it.kind==='resource')return '<article class="feed-item">'+head+'<h3>'+esc(it.title)+'</h3><p class="mut">'+esc(it.desc||'')+'</p></article>';
+ return '<article class="feed-item">'+head+'<h3>'+esc(it.title)+'</h3><p class="mut">'+esc(it.text||'')+'</p>'+
+  '<div class="meta"><span>'+(it.reply_count||0)+' 回复</span><span>赞 '+(it.likes||0)+'</span></div></article>';
+}
+function loadFeed(){
+ var box=$('feedList');box.innerHTML='<p class="mut">加载中…</p>';
+ api('GET','/api/forum/feed?scope='+feedScope).then(function(v){
+  if(!v.ok){box.innerHTML='<p class="mut">'+esc(v.d.detail||'加载失败')+'</p>';return}
+  box.innerHTML=v.d.items.length?v.d.items.map(feedItemHtml).join('')
+   :'<p class="mut">'+(feedScope==='friends'?'好友还没有动态。加几个好友，或先发一条你的动态。':'暂无动态。')+'</p>';
+ }).catch(function(){box.innerHTML='<p class="mut">网络不通。</p>'});}
+document.querySelectorAll('#feedPills [data-feed]').forEach(function(b){b.onclick=function(){
+ feedScope=b.dataset.feed;document.querySelectorAll('#feedPills [data-feed]').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});loadFeed()}});
+$('momentSend').onclick=function(){
+ if(!verified()){switchView('verify');return}
+ var t=$('momentText').value.trim();if(!t){$('momentMsg').textContent='写点内容再发布。';$('momentMsg').className='msg err';return}
+ this.disabled=true;
+ api('POST','/api/forum/moments',{text:t}).then(function(v){$('momentSend').disabled=false;
+  $('momentMsg').textContent=v.d.detail||(v.ok?'动态已发布':'发布失败');$('momentMsg').className='msg'+(v.ok?'':' err');
+  if(v.ok){$('momentText').value='';loadFeed()}});};
+function openProfile(userId){
+ if(!userId)return;
+ var modal=$('profileModal'),body=$('profileBody');modal.hidden=false;
+ body.innerHTML='<p class="mut" style="margin-top:60px">加载主页中…</p>';
+ api('GET','/api/forum/profile/'+encodeURIComponent(userId)).then(function(v){
+  if(!v.ok){body.innerHTML='<p class="mut" style="margin-top:60px">'+esc(v.d.detail||'主页打不开')+'</p>';return}
+  var u=v.d.profile,lv=u.level_detail||{};
+  body.innerHTML='<button class="big-av" type="button">'+esc((u.nickname||'?')[0])+'</button>'+
+   '<h2>'+esc(u.nickname)+'</h2><div><span class="badge">✓ '+esc(u.school)+'</span> <span class="mut">'+esc(u.identity_label||'')+
+   ' · Lv'+u.level+' '+esc(u.level_title)+' · '+u.points+' 分</span>'+(u.same_school?' <span class="tagchip">同校</span>':'')+'</div>'+
+   '<p>'+esc(u.bio||'这个同学还没写简介。')+'</p>'+
+   ((u.tags||[]).length?'<div>'+u.tags.map(function(t){return '<span class="tagchip">#'+esc(t)+'</span>'}).join('')+'</div>':'')+
+   '<div class="lv-wrap"><div class="lv-bar"><i style="width:'+(lv.progress||0)+'%"></i></div>'+
+   '<p class="mut">'+(lv.next?('距 Lv'+lv.next.level+' '+esc(lv.next.title)+' 还差 '+lv.next.points_to_next+' 分'):'已满级')+'</p></div>'+
+   '<div class="profile-nums"><div><b>'+u.posts+'</b><span>帖子</span></div><div><b>'+u.friends+'</b><span>好友</span></div>'+
+   '<div><b>'+u.following+'</b><span>关注</span></div><div><b>'+u.followers+'</b><span>粉丝</span></div>'+
+   '<div><b>'+u.resources+'</b><span>资料</span></div></div>'+
+   '<div class="person-actions">'+relBtn(u)+
+   (verified()&&u.relation!=='self'?' <button class="btn ghost sm" data-follow-user="'+esc(u.user_id)+'" type="button">'+(u.following_them?'已关注':'关注')+'</button>'+
+    ' <button class="btn ghost sm" data-dm-open="'+esc(u.user_id)+'" data-nick="'+esc(u.nickname)+'" type="button">私聊</button>'+
+    ' <button class="btn ghost sm" data-block="'+esc(u.user_id)+'" type="button">'+(u.relation==='blocked'?'解除拉黑':'拉黑')+'</button>':'')+'</div>'+
+   ((u.badges||[]).length?'<h3>勋章</h3><div>'+u.badges.map(function(b){return '<span class="chip">'+b.icon+' '+esc(b.name)+'</span>'}).join(' ')+'</div>':'')+
+   '<h3>最近动态</h3>'+(v.d.moments.length?v.d.moments.map(function(m){
+     return '<div class="feed-item"><div class="meta"><span>'+when(m.createdAt)+'</span></div><p>'+esc(m.text||'')+'</p>'+
+     '<div class="f-foot"><a href="#" data-moment-like="'+esc(m.moment_id)+'">'+(m.liked?'❤️':'🤍')+' '+(m.likes||0)+'</a></div></div>'}).join('')
+     :'<p class="mut">暂无动态。</p>')+
+   '<h3>最近帖子</h3>'+(v.d.posts.length?v.d.posts.map(function(p){
+     return '<div class="list-row"><div class="grow"><h3>'+esc(p.title)+'</h3><div class="meta"><span>'+when(p.createdAt)+'</span>'+
+     '<span>'+p.reply_count+' 回复</span><span>赞 '+p.likes+'</span></div></div></div>'}).join('')
+     :'<p class="mut">暂无帖子。</p>')+
+   '<h3>分享的资料</h3>'+(v.d.resources.length?v.d.resources.map(function(r){
+     return '<div class="list-row"><div class="grow"><h3>'+esc(r.title)+'</h3><div class="meta"><span>'+esc(r.cat)+'</span><span>下载 '+r.downloads+'</span></div></div></div>'}).join('')
+     :'<p class="mut">暂无资料。</p>');
+ }).catch(function(){body.innerHTML='<p class="mut" style="margin-top:60px">网络不通。</p>'});}
+$('profileClose').onclick=function(){$('profileModal').hidden=true};
+$('profileModal').addEventListener('click',function(e){if(e.target===this)this.hidden=true});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')$('profileModal').hidden=true});
+function refreshSocial(){loadFriendCounts();
+ if(!$('view-friends').hidden)setSocialTab(socialTab);
+ if(!$('profileModal').hidden&&$('profileBody').dataset.uid)openProfile($('profileBody').dataset.uid);}
+document.addEventListener('click',function(e){
+ var t=e.target.closest('[data-profile],[data-addfriend],[data-respond],[data-remove-friend],[data-follow-user],[data-block],[data-moment-like],[data-needverify]');
+ if(!t)return;
+ if(t.dataset.profile){e.preventDefault();e.stopPropagation();$('profileBody').dataset.uid=t.dataset.profile;openProfile(t.dataset.profile);return}
+ if(t.dataset.needverify){switchView('verify');return}
+ e.preventDefault();
+ if(t.dataset.addfriend){
+  if(!verified()){switchView('verify');return}
+  var msg=prompt('给 '+(t.dataset.nick||'对方')+' 的验证消息（可留空）','你好，我是'+(identity.school||'')+'的，想加个好友');
+  if(msg===null)return;
+  t.disabled=true;
+  api('POST','/api/forum/friends/request',{to_id:t.dataset.addfriend,message:msg}).then(function(v){
+   alert(v.d.detail||(v.ok?'好友申请已发送':'发送失败'));refreshSocial();if(!$('view-dm').hidden)loadUsers();});
+ }else if(t.dataset.respond){
+  t.disabled=true;
+  api('POST','/api/forum/friends/respond',{from_id:t.dataset.from,action:t.dataset.respond}).then(function(v){
+   alert(v.d.detail||(v.ok?'已处理':'处理失败'));refreshSocial();});
+ }else if(t.dataset.removeFriend){
+  if(!confirm('确定删除这位好友 / 撤回申请？'))return;
+  api('POST','/api/forum/friends/remove',{user_id:t.dataset.removeFriend}).then(function(v){
+   alert(v.d.detail||(v.ok?'已删除':'删除失败'));refreshSocial();});
+ }else if(t.dataset.followUser){
+  if(!verified()){switchView('verify');return}
+  t.disabled=true;
+  api('POST','/api/forum/follow',{user_id:t.dataset.followUser}).then(function(v){
+   if(!v.ok)alert(v.d.detail||'操作失败');refreshSocial();});
+ }else if(t.dataset.block){
+  if(!confirm('拉黑后对方不能再加你好友或私聊你，确定？'))return;
+  api('POST','/api/forum/friends/block',{user_id:t.dataset.block}).then(function(v){
+   alert(v.d.detail||(v.ok?'已处理':'操作失败'));refreshSocial();});
+ }else if(t.dataset.momentLike){
+  if(!verified()){switchView('verify');return}
+  api('POST','/api/forum/moments/'+encodeURIComponent(t.dataset.momentLike)+'/like',{}).then(function(v){
+   if(v.ok)t.textContent=(v.d.liked?'❤️':'🤍')+' '+v.d.likes;});
+ }
+});
+var _origLoadMine=loadMine;
+loadMine=function(){_origLoadMine();
+ if(verified())api('GET','/api/forum/me').then(function(v){if(!v.ok)return;
+  $('myBio').value=v.d.bio||'';$('myTags').value=(v.d.profile_tags||[]).join(' ');
+  $('myFriendPolicy').value=v.d.friend_policy||'everyone';loadFriendCounts();});};
+$('myProfileSave').onclick=function(){
+ if(!verified()){switchView('verify');return}
+ api('POST','/api/forum/profile',{bio:$('myBio').value.trim(),tags:$('myTags').value.trim(),
+  friend_policy:$('myFriendPolicy').value}).then(function(v){
+  $('myProfileMsg').textContent=v.d.detail||(v.ok?'已保存':'保存失败');
+  $('myProfileMsg').className='msg'+(v.ok?'':' err');});};
+$('myProfileView').onclick=function(){if(verified()&&identity.verify_id)openProfile(identity.verify_id);else switchView('verify')};
+
 /* ---------- init ---------- */
 renderIdentity();
 refreshIdentity().then(function(){
  if(verified())viewSchool=identity.school;
  loadPosts();loadSchools();loadStats();
- if(verified())loadDmList();
+ if(verified()){loadDmList();loadFriendCounts()}
+ var _uid=new URLSearchParams(location.search).get('user');if(_uid)openProfile(_uid);
 });
 
 /* ---------- 资料库/学习库/积分勋章 ---------- */
