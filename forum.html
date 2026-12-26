@@ -318,7 +318,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <aside>
 <details class="fold"><summary>学校榜</summary><div class="fold-body"><div class="chips" id="schoolChips"><span class="mut">加载中…</span></div></div></details>
 <details class="fold"><summary>用户排行榜</summary><div class="fold-body"><div id="userRankList"><span class="mut">加载中…</span></div></div></details>
-<details class="fold"><summary>资料下载榜</summary><div class="fold-body"><div id="resRankList"><span class="mut">加载中…</span></div></div></details>
+<details class="fold"><summary>资料下载榜(真实下载)</summary><div class="fold-body"><div id="resRankList"><span class="mut">加载中…</span></div></div></details>
 <details class="fold"><summary>本周活动</summary><div class="fold-body"><div id="activityList"><span class="mut">加载中…</span></div></div></details>
 <details class="fold"><summary>今日十大</summary><div class="fold-body"><div id="top10List"><span class="mut">加载中…</span></div></div></details>
 <details class="fold"><summary>热帖榜</summary><div class="fold-body"><div id="hotList"><span class="mut">加载中…</span></div></div></details>
@@ -1209,12 +1209,12 @@ function loadLeaderboards(){api('GET','/api/forum/leaderboards').then(function(v
   +(v.d.users.length?v.d.users.map(function(u){
    return '<div class="lb-row"><span class="rank">'+u.rank+'</span><span class="grow"><b>'+esc(u.nickname)+'</b> <span class="mut">✓'+esc(u.school)+'</span></span>'
    +'<span class="n">Lv'+u.level+' · '+u.points+'分 · '+u.posts+'帖</span></div>'}).join('')
-  :'<span class="mut">还没有同学入榜，认证发帖后会出现在这里。</span>');
+  :'<span class="mut">'+esc(v.d.users_empty_hint||('还没有同学入榜。当前真实已认证 '+(v.d.verified_users||0)+' 人,认证发帖后会出现在这里。'))+'</span>');
  if(rb)rb.innerHTML=v.d.downloads.length?v.d.downloads.map(function(r){
    return '<a class="lb-row" href="#" data-lb-res="'+esc(r.resource_id)+'"><span class="rank">'+r.rank+'</span>'
    +'<span class="grow">'+esc(r.title)+' <span class="mut">'+esc(r.cat)+'</span></span>'
-   +'<span class="n">下载 '+r.downloads+'</span></a>'}).join('')
-  :'<span class="mut">暂无资料。</span>';
+   +'<span class="n">真实下载 '+r.downloads+' 人'+(r.seed?' · 官方':'')+'</span></a>'}).join('')
+  :'<span class="mut">'+esc(v.d.downloads_empty_hint||'暂无真实下载记录,有人下载后按去重人数上榜,0下载不排名。')+'</span>';
  if(rb)rb.querySelectorAll('[data-lb-res]').forEach(function(a){a.onclick=function(e){
   e.preventDefault();switchView('resources');}});}).catch(function(){});}
 loadLeaderboards();

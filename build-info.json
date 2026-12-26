@@ -1,6 +1,6 @@
 {
- "files": 177,
- "bytes": 25422195,
+ "files": 195,
+ "bytes": 25436965,
  "list": [
   {
    "path": ".nojekyll",
@@ -94,8 +94,8 @@
   },
   {
    "path": "forum.html",
-   "bytes": 101872,
-   "sha256": "ecdbf9c991f0a233"
+   "bytes": 102116,
+   "sha256": "1bfe4d70baa4c193"
   },
   {
    "path": "help.html",
@@ -163,9 +163,24 @@
    "sha256": "8bfa82718a1ce5fb"
   },
   {
+   "path": "resources/accounting-basics.md",
+   "bytes": 808,
+   "sha256": "40048d8f54883522"
+  },
+  {
    "path": "resources/baoyan-guide.md",
    "bytes": 678,
    "sha256": "576650a38de534a6"
+  },
+  {
+   "path": "resources/business-plan.md",
+   "bytes": 848,
+   "sha256": "d32f575c2c9ef17f"
+  },
+  {
+   "path": "resources/c-language.md",
+   "bytes": 856,
+   "sha256": "0cc729633557b823"
   },
   {
    "path": "resources/cad-annotation.md",
@@ -176,6 +191,26 @@
    "path": "resources/cet-vocab.md",
    "bytes": 692,
    "sha256": "441a844295109e5e"
+  },
+  {
+   "path": "resources/circuit-analysis.md",
+   "bytes": 820,
+   "sha256": "65690dc4dc706d04"
+  },
+  {
+   "path": "resources/civil-service-exam.md",
+   "bytes": 756,
+   "sha256": "1260fe93947ab9ab"
+  },
+  {
+   "path": "resources/college-physics.md",
+   "bytes": 800,
+   "sha256": "de5e52493a58ff5f"
+  },
+  {
+   "path": "resources/computer-network.md",
+   "bytes": 783,
+   "sha256": "ba32f4672f59da20"
   },
   {
    "path": "resources/contest-guide.md",
@@ -193,14 +228,29 @@
    "sha256": "ffc569b06d42aabe"
   },
   {
+   "path": "resources/data-structure.md",
+   "bytes": 847,
+   "sha256": "12c1a591c0396eb0"
+  },
+  {
    "path": "resources/dorm-life.md",
    "bytes": 454,
    "sha256": "9222b3cf857d5297"
   },
   {
+   "path": "resources/english-listening.md",
+   "bytes": 712,
+   "sha256": "14e7e37a44d1f435"
+  },
+  {
    "path": "resources/english-speaking.md",
    "bytes": 500,
    "sha256": "6fc8b2cc99c16877"
+  },
+  {
+   "path": "resources/english-writing.md",
+   "bytes": 774,
+   "sha256": "f39c8cbf5ecc594f"
   },
   {
    "path": "resources/excel-functions.md",
@@ -213,9 +263,19 @@
    "sha256": "99dcd68a3e1f026b"
   },
   {
+   "path": "resources/gaoshu-lower.md",
+   "bytes": 1007,
+   "sha256": "68cb3136cc882f71"
+  },
+  {
    "path": "resources/gaoshu-outline.md",
    "bytes": 600,
    "sha256": "4a99494de3682c02"
+  },
+  {
+   "path": "resources/internship-report.md",
+   "bytes": 817,
+   "sha256": "45a0a294852c271d"
   },
   {
    "path": "resources/interview-qa.md",
@@ -228,14 +288,39 @@
    "sha256": "ba1ca349b75fd2f2"
   },
   {
+   "path": "resources/kaoyan-english.md",
+   "bytes": 804,
+   "sha256": "844bd84d3343cb77"
+  },
+  {
+   "path": "resources/kaoyan-math.md",
+   "bytes": 778,
+   "sha256": "3d9d3864b2cdf1ac"
+  },
+  {
    "path": "resources/kaoyan-politics.md",
    "bytes": 683,
    "sha256": "c19983803b1dc05a"
   },
   {
+   "path": "resources/lab-report.md",
+   "bytes": 767,
+   "sha256": "54046669c2a981e1"
+  },
+  {
    "path": "resources/linear-algebra.md",
    "bytes": 516,
    "sha256": "faf8cf30aa0d0b9c"
+  },
+  {
+   "path": "resources/marketing-plan.md",
+   "bytes": 782,
+   "sha256": "c27f37b63850856d"
+  },
+  {
+   "path": "resources/operating-system.md",
+   "bytes": 786,
+   "sha256": "3d0e0b80776a8b84"
   },
   {
    "path": "resources/paper-format.md",
@@ -276,6 +361,11 @@
    "path": "resources/scholarship.md",
    "bytes": 545,
    "sha256": "828dec98c7364670"
+  },
+  {
+   "path": "resources/teacher-cert.md",
+   "bytes": 782,
+   "sha256": "9fb29a0dc44f1267"
   },
   {
    "path": "resources/word-thesis.md",
@@ -879,8 +969,8 @@
   },
   {
    "path": "sw.js",
-   "bytes": 3451,
-   "sha256": "6b3b1833beb84234"
+   "bytes": 3450,
+   "sha256": "cf378ed64bf322eb"
   },
   {
    "path": "terms.html",
