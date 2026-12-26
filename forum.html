@@ -135,6 +135,7 @@ footer{border-top:1px solid rgba(230,200,135,.16);margin-top:40px;padding-top:20
  .reply-n{flex-basis:46px;height:46px}
 }
 .sticker-img{max-width:160px;max-height:160px;border-radius:12px;display:block;margin:6px 0}.poll{display:grid;gap:8px;margin:10px 0}.poll-opt{position:relative;display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid rgba(212,175,55,.35);border-radius:12px;background:rgba(255,255,255,.04);color:inherit;font:inherit;cursor:pointer;overflow:hidden;text-align:left}.poll-opt i{position:absolute;left:0;top:0;bottom:0;background:rgba(212,175,55,.18);z-index:0}.poll-opt span{position:relative;z-index:1}
+.lv-wrap{margin-top:10px}.lv-bar{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}.lv-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#c9a45c,#f0d9a0);transition:width .5s}:focus-visible{outline:2px solid #e6c887;outline-offset:2px}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}.chip{display:inline-flex;align-items:center;gap:6px}
 </style>
 <link rel="canonical" href="https://baoku.cc.cd/forum">
 </head>
@@ -707,8 +708,12 @@ function loadMine(){loadWallet();
  if(!verified()){$('mineHead').innerHTML='<p class="mut">先完成学校认证。</p>';$('myPosts').innerHTML='';$('myBookmarks').innerHTML='';return}
  api('GET','/api/forum/me').then(function(v){if(!v.ok)return;
   $('mineHead').innerHTML='<b>'+esc(v.d.nickname)+'</b> <span class="badge">✓ '+esc(v.d.school)+'</span> <span class="mut">Lv'+v.d.level.level+' '+esc(v.d.level.title)+' · '+v.d.level.points+' 分 · 已签到 '+(v.d.checkin?v.d.checkin.total:0)+' 天</span>';
+  var lv=v.d.level||{};
+  $('mineHead').innerHTML+='<div class="lv-wrap"><div class="lv-bar" role="progressbar" aria-valuenow="'+(lv.progress||0)+'" aria-valuemin="0" aria-valuemax="100" aria-label="等级进度"><i style="width:'+(lv.progress||0)+'%">'+'</i></div>'
+   +'<p class="mut">'+(lv.next?('距 Lv'+lv.next.level+' '+esc(lv.next.title)+' 还差 '+lv.next.points_to_next+' 分'):'已满级')+' · '+esc(lv.privileges||'')+'</p></div>';
   $('checkinBtn').disabled=Boolean(v.d.checkin&&v.d.checkin.today);
-  $('checkinBtn').textContent=v.d.checkin&&v.d.checkin.today?'今日已签到':'每日签到';});
+  $('checkinBtn').textContent=v.d.checkin&&v.d.checkin.today?'今日已签到':'每日签到';
+  $('myFollows').innerHTML=(v.d.follow_schools||[]).length?v.d.follow_schools.map(function(s){return '<span class="chip">'+esc(s)+'</span>'}).join(' '):'<p class="mut">暂无，在学校榜点「关注」。</p>';});
  api('GET','/api/forum/posts?scope=all&author=me&limit=50').then(function(v){
   $('myPosts').innerHTML=v.ok&&v.d.posts.length?v.d.posts.map(mineRow).join(''):'<p class="mut">暂无。</p>'});
  api('GET','/api/forum/bookmarks').then(function(v){
@@ -720,42 +725,7 @@ function loadMine(){loadWallet();
    return '<div class="list-row"><div class="grow"><b>'+esc(n.nickname)+'</b> '+badge(n)+' '+(kind[n.kind]||'提醒你')+
    '<div class="meta"><span>'+when(n.createdAt)+'</span>'+(n.read?'':'<span class="tag hot">未读</span>')+'</div>'+
    '<p class="tr-ex">'+esc(n.text||'')+'</p></div></div>'}).join(''):'<p class="mut">暂无提醒。发帖回复里 @昵称 就能提醒对方。</p>';});
- api('GET','/api/forum/me').then(function(v){if(v.ok)$('myFollows').innerHTML=(v.d.follow_schools||[]).length?
-  v.d.follow_schools.map(function(s){return '<span class="chip">'+esc(s)+'</span>'}).join(' '):'<p class="mut">暂无，在学校榜点「关注」。</p>'});
- api('GET','/api/forum/stickers').then(function(v){
-  $('myStickers').innerHTML=v.ok&&v.d.stickers.length?v.d.stickers.map(function(x){
-   return '<span class="chip"><img src="'+esc(x.image_data)+'" style="height:36px;border-radius:6px;vertical-align:middle"> '+esc(x.name)+
-   '<button type="button" data-del-sticker="'+esc(x.sticker_id)+'">删</button></span>'}).join(' '):'<p class="mut">暂无，添加一张自己的表情包。</p>';
-  $('myStickers').querySelectorAll('[data-del-sticker]').forEach(function(b){b.onclick=function(){
-   api('POST','/api/forum/stickers/'+encodeURIComponent(b.dataset.delSticker)+'/delete',{}).then(loadMine)};});});
 
-}
-$('checkinBtn').onclick=function(){this.disabled=true;
- api('POST','/api/forum/checkin',{}).then(function(v){
-  $('checkinMsg').textContent=v.ok?(v.d.already?'今日已签到。':'签到成功，连续 '+v.d.streak+' 天，+2 分。'):(v.d.detail||'签到失败');
-  $('checkinMsg').className='msg'+(v.ok?'':' err');loadMine();
- }).catch(function(){$('checkinMsg').textContent='网络不通。';$('checkinMsg').className='msg err'});};
-/* ---------- mine / checkin ---------- */
-function mineRow(p){return '<div class="list-row"><div class="grow"><h3>'+esc(p.title)+'</h3><div class="meta">'+badge(p)+'<span>'+when(p.createdAt)+'</span><span>'+p.reply_count+' 回复</span></div></div></div>'}
-function loadMine(){loadWallet();
- if(!verified()){$('mineHead').innerHTML='<p class="mut">先完成学校认证。</p>';$('myPosts').innerHTML='';$('myBookmarks').innerHTML='';return}
- api('GET','/api/forum/me').then(function(v){if(!v.ok)return;
-  $('mineHead').innerHTML='<b>'+esc(v.d.nickname)+'</b> <span class="badge">✓ '+esc(v.d.school)+'</span> <span class="mut">Lv'+v.d.level.level+' '+esc(v.d.level.title)+' · '+v.d.level.points+' 分 · 已签到 '+(v.d.checkin?v.d.checkin.total:0)+' 天</span>';
-  $('checkinBtn').disabled=Boolean(v.d.checkin&&v.d.checkin.today);
-  $('checkinBtn').textContent=v.d.checkin&&v.d.checkin.today?'今日已签到':'每日签到';});
- api('GET','/api/forum/posts?scope=all&author=me&limit=50').then(function(v){
-  $('myPosts').innerHTML=v.ok&&v.d.posts.length?v.d.posts.map(mineRow).join(''):'<p class="mut">暂无。</p>'});
- api('GET','/api/forum/bookmarks').then(function(v){
-  $('myBookmarks').innerHTML=v.ok&&v.d.posts.length?v.d.posts.map(mineRow).join(''):'<p class="mut">暂无。</p>'});
- api('GET','/api/forum/notices').then(function(v){
-  var dot=$('noticeDot');if(dot){dot.hidden=!v.ok||!v.d.unread;dot.textContent=v.ok?v.d.unread:0}
-  var kind={mention:'@了你',reply:'回复了你',best:'采纳了你的回复'};
-  $('myNotices').innerHTML=v.ok&&v.d.notices.length?v.d.notices.map(function(n){
-   return '<div class="list-row"><div class="grow"><b>'+esc(n.nickname)+'</b> '+badge(n)+' '+(kind[n.kind]||'提醒你')+
-   '<div class="meta"><span>'+when(n.createdAt)+'</span>'+(n.read?'':'<span class="tag hot">未读</span>')+'</div>'+
-   '<p class="tr-ex">'+esc(n.text||'')+'</p></div></div>'}).join(''):'<p class="mut">暂无提醒。发帖回复里 @昵称 就能提醒对方。</p>';});
- api('GET','/api/forum/me').then(function(v){if(v.ok)$('myFollows').innerHTML=(v.d.follow_schools||[]).length?
-  v.d.follow_schools.map(function(s){return '<span class="chip">'+esc(s)+'</span>'}).join(' '):'<p class="mut">暂无，在学校榜点「关注」。</p>'});
  api('GET','/api/forum/stickers').then(function(v){
   $('myStickers').innerHTML=v.ok&&v.d.stickers.length?v.d.stickers.map(function(x){
    return '<span class="chip"><img src="'+esc(x.image_data)+'" style="height:36px;border-radius:6px;vertical-align:middle"> '+esc(x.name)+
@@ -958,7 +928,7 @@ function loadWallet(){
   if(!v.ok)return;
   var w=v.d.wallet;
   $('walletBox').innerHTML='<p><b>'+w.balance+'</b> 可用积分 <span class="mut">累计 '+w.points+' · 已用 '+w.spent+' · '+esc(w.rule)+'</span></p>'+
-  '<div class="chips">'+v.d.badges.map(function(b){return '<span class="chip" style="'+(b.got?'':'opacity:.35')+'" title="'+esc(b.desc)+'">'+b.icon+' '+esc(b.name)+'</span>'}).join('')+'</div>'+
+  '<div class="chips">'+v.d.badges.map(function(b){return '<span class="chip" style="'+(b.got?'':'opacity:.35')+'" title="'+esc(b.desc)+'">'+b.icon+' '+esc(b.name)+(b.got?'':' '+b.current+'/'+b.target)+'</span>'}).join('')+'</div>'+
   (w.coupons.length?'<p class="mut" style="margin-top:10px">我的券:'+w.coupons.map(function(c){return esc(c.code)+' '+c.yuan+'元'+(c.used?'(已用)':'')}).join(' · ')+'</p>':'');
  });}
 document.querySelectorAll('#redeemPills [data-yuan]').forEach(function(b){b.onclick=function(){
