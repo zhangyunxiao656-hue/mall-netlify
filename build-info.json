@@ -1,6 +1,6 @@
 {
  "files": 195,
- "bytes": 25457309,
+ "bytes": 25457301,
  "list": [
   {
    "path": ".nojekyll",
@@ -75,7 +75,7 @@
   {
    "path": "flow.html",
    "bytes": 25230,
-   "sha256": "2ef750622d6a318e"
+   "sha256": "18746443007926fb"
   },
   {
    "path": "fonts/bk-sans-400.woff2",
@@ -115,7 +115,7 @@
   {
    "path": "index.html",
    "bytes": 28691,
-   "sha256": "526ddfaa48bee70e"
+   "sha256": "34be10088bc8553d"
   },
   {
    "path": "llms.txt",
@@ -140,7 +140,7 @@
   {
    "path": "order.html",
    "bytes": 26791,
-   "sha256": "4526bafc9ddd5af7"
+   "sha256": "9b8c06ee20abe464"
   },
   {
    "path": "pay-alipay-merchant.png",
@@ -875,7 +875,7 @@
   {
    "path": "samples.html",
    "bytes": 61395,
-   "sha256": "0835109358452438"
+   "sha256": "4493727ce3f5037c"
   },
   {
    "path": "security.txt",
@@ -885,67 +885,67 @@
   {
    "path": "service-cad.html",
    "bytes": 12728,
-   "sha256": "1c3e1eb6cf68f224"
+   "sha256": "15dbd07fd3bc4547"
   },
   {
    "path": "service-circuit.html",
    "bytes": 12963,
-   "sha256": "06fda3dccafc71b2"
+   "sha256": "bc7ee7873be8326d"
   },
   {
    "path": "service-design.html",
    "bytes": 12724,
-   "sha256": "6f3f4ff7d617dd71"
+   "sha256": "caf892085e83e3fb"
   },
   {
    "path": "service-model3d.html",
    "bytes": 12694,
-   "sha256": "88806326034bee63"
+   "sha256": "655c856c9b5b8322"
   },
   {
    "path": "service-paper.html",
    "bytes": 13035,
-   "sha256": "4dee670d9e73cdfe"
+   "sha256": "aadc291ed45c7a53"
   },
   {
    "path": "service-ppt.html",
    "bytes": 12698,
-   "sha256": "9c2d773ce92dd342"
+   "sha256": "00721ce0c3131071"
   },
   {
    "path": "service-resume.html",
    "bytes": 12934,
-   "sha256": "59952a12b57e8073"
+   "sha256": "3fe076ad46d370a0"
   },
   {
    "path": "service-translation.html",
    "bytes": 12779,
-   "sha256": "27bb0debe6724927"
+   "sha256": "638f77485fc6539b"
   },
   {
    "path": "service-ue.html",
    "bytes": 12764,
-   "sha256": "359789cd6b3035fa"
+   "sha256": "e7219ecd96babcb0"
   },
   {
    "path": "service-unity.html",
    "bytes": 12725,
-   "sha256": "b35e75f7e83a3599"
+   "sha256": "c81462d0989d31db"
   },
   {
    "path": "service-video.html",
    "bytes": 12776,
-   "sha256": "62fd8b2efcc41cf7"
+   "sha256": "845278dbf8964ede"
   },
   {
    "path": "service-website.html",
    "bytes": 12734,
-   "sha256": "1382d4708a282b18"
+   "sha256": "b11bf9d906d21b90"
   },
   {
    "path": "services.html",
    "bytes": 30936,
-   "sha256": "fa766c3e957f2f6a"
+   "sha256": "03e5d247f99940db"
   },
   {
    "path": "shop.css",
@@ -954,8 +954,8 @@
   },
   {
    "path": "shop.js",
-   "bytes": 104991,
-   "sha256": "d4660c7e6256013f"
+   "bytes": 104993,
+   "sha256": "38a65ef380bec997"
   },
   {
    "path": "sitemap.xml",
@@ -969,8 +969,8 @@
   },
   {
    "path": "sw.js",
-   "bytes": 3699,
-   "sha256": "6947a1d5bb2bc4be"
+   "bytes": 3689,
+   "sha256": "66feed11bff1a070"
   },
   {
    "path": "terms.html",

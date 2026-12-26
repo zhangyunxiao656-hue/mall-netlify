@@ -202,7 +202,7 @@ document.getElementById("orderBtn").onclick=function(){
     if(!x.ok||!x.d.order_id){warn("提交失败："+(x.d.detail||"服务暂时不可用")+"。未生成订单号，可改好后重试。");return}
     submitted[key]=x.d.order_id;try{localStorage.setItem("bk_last_order",x.d.order_id)}catch(e){}try{localStorage.removeItem("baoku-draft");localStorage.removeItem("baoku-draft2")}catch(e){}
     box.style.background="#0e2a1e";box.style.color="#b9f2d4";box.style.borderColor="#12b981";
-    box.innerHTML="<b>已提交，订单号 "+esc(x.d.order_id)+"</b><br>自动报价 ¥"+dep.quote.toFixed(2)+"，先付定金 ¥"+dep.deposit.toFixed(2)+"。收款码就在下面，本页付款不用跳转；付款后制作、交付、验收都在本页走完。"+"<div class='bk-pay-here' id='bkPayHere'></div>"+"<div class='pay-row'><button class='btn btn-s' type='button' id='bkPayRefresh'>刷新付款码</button></div>";if(window.__bkStartPay)window.__bkStartPay(x.d.order_id,contact);
+    var _po=x.d.order||{};var _pay=_po.pay_amount?Number(_po.pay_amount).toFixed(2):dep.deposit.toFixed(2);box.innerHTML="<b>已提交，订单号 "+esc(x.d.order_id)+"</b><br>自动报价 ¥"+dep.quote.toFixed(2)+"，先付定金应付 <b>¥"+_pay+"</b>（带尾数认单）。扫下面微信或支付宝商户码付款，备注订单号，本页不用跳转。"+"<div class='bk-pay-here' id='bkPayHere'></div>";if(window.__bkStartPay)window.__bkStartPay(x.d.order_id,contact);
   })
   .catch(function(){warn("网络不通，提交失败，未生成订单号。请检查网络后重试。")})
   .finally(function(){btn.disabled=false;btn.removeAttribute("aria-busy");btn.textContent="提交并付款"});
@@ -798,7 +798,7 @@ function renderOrder(o,files,box){
     "<div class='pay-qrs'><figure><img src='/pay-wechat-merchant.png' alt='微信商户收款码' loading='lazy'><figcaption>微信扫码</figcaption></figure>"+
     "<figure><img src='/pay-alipay-merchant.png' alt='支付宝商户收款码' loading='lazy'><figcaption>支付宝扫码</figcaption></figure></div>"+
     "<p class='hint'>多付少付都认不了，截图不算到账，以到账为准。对不上不要付，先问客服小墨。</p></div>";}
-  else if(o.status==="pending_clarify"){html+="<div class='pay-block'><b>付款流程</b><p>自动报价已提交，收款码生成后就在本页显示，扫码付款备注订单号，到账自动认单。还没出码，不要先付款。</p></div>";}
+  else if(o.status==="pending_clarify"){html+="<div class='pay-block'><b>付款码生成中</b><p>正在自动报价出码，几秒后本页自动显示微信和支付宝商户码，不用刷新、不要先付款。</p></div>";}
   if(o.events&&o.events.length)html+="<p class='hint'>"+o.events.map(function(e){return esc(e.note||e.type)}).join(" → ")+"</p>";
   var st=o.status;
   if(window.__bkSetStep)window.__bkSetStep(st==="preview"?4:(["accepted","balance_paid","unlocked","delivered"].indexOf(st)>-1?4:(["deposit_paid","in_progress","revising"].indexOf(st)>-1?3:2)));
@@ -1200,14 +1200,14 @@ p.onclick=function(){e.prompt();p.remove()};document.body.appendChild(p);setTime
     }
     render();
     if(pollTimer)clearInterval(pollTimer);
-    pollLeft=40;
+    pollLeft=60;
     pollTimer=setInterval(function(){
       var box=document.getElementById("bkPayHere");
       if(!box||--pollLeft<=0){clearInterval(pollTimer);pollTimer=null;return}
       /* 只在还没出收款码时轮询, 出码后停, 不打断付款/上传 */
-      if(box.textContent.indexOf("还没报价")>-1||box.textContent.indexOf("待问清")>-1)render();
+      if(box.textContent.indexOf("还没报价")>-1||box.textContent.indexOf("待问清")>-1||box.textContent.indexOf("生成中")>-1)render();
       else{clearInterval(pollTimer);pollTimer=null;}
-    },15000);
+    },3000);
     document.addEventListener("click",function(ev){
       if(ev.target&&ev.target.id==="bkPayRefresh")render();
     });
