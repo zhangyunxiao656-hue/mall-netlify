@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>if(/\.html$/.test(location.pathname)){location.replace(location.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'')+location.search+location.hash);}</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>个人中心｜宝库</title>
+<meta name="description" content="宝库个人中心：我的订单、论坛、资料库、账号设置。">
+<meta name="theme-color" content="#0a0910"><meta name="color-scheme" content="only dark">
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f5efe4;background:radial-gradient(1000px 560px at 85% -10%,#2a2140 0,transparent 55%),#0a0910;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;line-height:1.7}
+a{color:#e6c887;text-decoration:none}.wrap{max-width:860px;margin:0 auto;padding:0 18px 80px}
+nav{position:sticky;top:0;background:#0a0910;border-bottom:1px solid rgba(230,200,135,.16);z-index:10}
+.nav-in{max-width:860px;margin:0 auto;padding:14px 18px;display:flex;gap:16px;align-items:center}
+.brand{font-size:20px;font-weight:800;color:#f5efe4;margin-right:auto}.brand b{color:#e6c887}
+nav a{color:#cfc4ab;font-size:14px}h1{font-size:clamp(28px,6vw,40px);margin:34px 0 6px}
+.sub{color:#b8ad94;margin:0 0 22px}.card{background:rgba(255,255,255,.045);border:1px solid rgba(230,200,135,.2);border-radius:20px;padding:22px;margin:16px 0}
+.avatar{width:64px;height:64px;flex:0 0 64px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(120deg,#e6c887,#b98d45);color:#191307;font-size:26px;font-weight:800;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.title-badge{display:inline-block;background:linear-gradient(120deg,#e6c887,#b98d45);color:#191307;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:800;margin-left:8px;vertical-align:2px}
+.sig{color:#d8cdb2;margin-top:2px;word-break:break-word}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid rgba(230,200,135,.4);background:transparent;color:#cfc4ab;border-radius:999px;padding:5px 14px;cursor:pointer;font:inherit;font-size:13px}
+.chip.on{background:linear-gradient(120deg,#e6c887,#b98d45);color:#191307;font-weight:800;border-color:transparent}
+.order{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#17131f;border:1px solid rgba(230,200,135,.2);border-radius:14px;padding:14px 16px;margin:10px 0;color:#f5efe4}
+.order b{display:block}.order .st{color:#e6c887;font-size:13px;white-space:nowrap}
+.swatches{display:flex;gap:10px;margin:8px 0}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.sw.on{border-color:#f5efe4}
+.head{display:flex;gap:16px;align-items:center}.head h2{margin:0;font-size:20px;word-break:break-all}
+.badge{display:inline-block;border:1px solid rgba(230,200,135,.55);color:#e6c887;border-radius:999px;padding:1px 10px;font-size:12px;margin-left:8px;vertical-align:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.entry{display:block;background:#17131f;border:1px solid rgba(230,200,135,.22);border-radius:16px;padding:18px;color:#f5efe4}
+.entry b{display:block;font-size:16px;margin-bottom:4px}.entry span{color:#b8ad94;font-size:13px}
+.entry[hidden]{display:none}
+.entry.admin{border-color:rgba(230,200,135,.65);background:linear-gradient(140deg,rgba(230,200,135,.16),#17131f)}
+label{display:block;color:#b8ad94;font-size:14px;margin:14px 0 6px}
+input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(230,200,135,.35);background:#100d18;color:#f5efe4;font:inherit}
+.btn{display:inline-block;margin-top:14px;border:0;cursor:pointer;border-radius:999px;padding:11px 22px;font-weight:800;background:linear-gradient(120deg,#e6c887,#b98d45);color:#191307;font:inherit}
+.btn.ghost{background:transparent;border:1px solid rgba(230,200,135,.5);color:#f5efe4}
+.msg{min-height:22px;color:#f2d9a0;margin-top:10px}.muted{color:#b8ad94}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="brand" href="/">宝<b>库</b></a><a href="/services">服务</a><a href="/forum">论坛</a><a href="/me#orders">我的</a></div></nav>
+<main class="wrap">
+<h1>个人中心</h1><p class="sub" id="sub">正在读取你的账号…</p>
+<section class="card" id="guest" hidden>
+<h2 style="margin-top:0">还没有登录</h2>
+<p class="muted">登录后这里能看我的订单、论坛积分和账号设置；不登录也能游客下单。</p>
+<a class="btn" href="/">回首页登录 / 注册</a>
+</section>
+<div id="panel" hidden>
+<section class="card"><div class="head"><div class="avatar" id="ava">宝</div>
+<div style="min-width:0"><h2><span id="nick">宝库用户</span><span class="title-badge" id="titleBadge" hidden></span><span class="badge" id="roleBadge">普通用户</span></h2>
+<div class="sig" id="sig"></div>
+<div class="muted" id="meta"></div><div class="muted" id="email" style="font-size:13px"></div></div></div>
+<details style="margin-top:14px"><summary style="cursor:pointer;color:#e6c887">编辑资料：头像、昵称、头衔、个性签名</summary>
+<label for="pNick">昵称</label><input id="pNick" maxlength="24" placeholder="你在宝库的名字">
+<label for="pTitle">头衔（最多12字）</label><input id="pTitle" maxlength="12" placeholder="如：考研人 / 资料达人 / 新生">
+<label for="pSig">个性签名（最多60字）</label><input id="pSig" maxlength="60" placeholder="一句话介绍自己">
+<label>头像底色</label><div class="swatches" id="swatches"></div>
+<label for="pAvatar">或上传头像照片（自动压缩）</label><input id="pAvatar" type="file" accept="image/png,image/jpeg,image/webp">
+<button class="btn" id="saveProfile" type="button">保存资料</button>
+<div class="msg" id="pMsg" role="status"></div></details></section>
+<section class="card" id="orders"><h2 style="margin-top:0">我的订单</h2>
+<div class="chips" id="orderChips"></div><div id="orderList"><p class="muted">正在读取订单…</p></div>
+<a class="btn ghost" href="/order">去下单 / 传资料验收</a></section>
+<section class="grid" aria-label="我的入口">
+<a class="entry" href="/forum?view=mine"><b>论坛我的</b><span>等级积分、签到、我的帖子与收藏</span></a>
+<a class="entry" href="/forum?view=resources"><b>资料库</b><span>学习资料、免费期免费下载</span></a>
+<a class="entry" href="/forum?view=learn"><b>学习库</b><span>每日一课，学完加积分</span></a>
+<a class="entry" href="/chat"><b>客服小墨</b><span>下单咨询、订单问题</span></a>
+<a class="entry" href="/complaint"><b>投诉与售后</b><span>投诉由小黑处理</span></a>
+<a class="entry admin" id="adminEntry" href="/admin" hidden><b>管理后台</b><span>订单、报价、论坛审核、投诉处理（管理员）</span></a>
+</section>
+<section class="card"><h2 style="margin-top:0">账号设置</h2>
+<label for="phone">手机号（选填）</label><input id="phone" autocomplete="tel" placeholder="手机号">
+<button class="btn ghost" id="savePhone" type="button">保存手机号</button>
+<label for="oldPass">原密码</label><input id="oldPass" type="password" autocomplete="current-password">
+<label for="newPass">新密码（至少 8 位）</label><input id="newPass" type="password" autocomplete="new-password">
+<button class="btn ghost" id="savePass" type="button">修改密码</button>
+<div class="msg" id="msg" role="status"></div>
+<button class="btn" id="logout" type="button">退出登录</button>
+</section>
+</div>
+</main>
+<script src="config.js"></script>
+<script>
+(function(){
+var api=((window.SHOP_CONFIG||{}).API_BASE||"").replace(/\/$/,"");
+function tok(){try{return localStorage.getItem("bk_token")||""}catch(e){return ""}}
+function user(){try{return JSON.parse(localStorage.getItem("bk_user")||"null")}catch(e){return null}}
+function $(id){return document.getElementById(id)}
+function showGuest(){$("sub").textContent="登录后查看你的订单与积分。";$("guest").hidden=false;$("panel").hidden=true}
+function call(method,path,body){return fetch(api+path,{method:method,headers:{"Content-Type":"application/json",Authorization:"Bearer "+tok()},body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,d:d}})})}
+if(!tok()||!user()){showGuest();return}
+var u=user();
+$("guest").hidden=true;$("panel").hidden=false;
+$("sub").textContent="你的订单、积分和设置都在这里。";
+var COLORS={gold:"#e6c887",teal:"#4fd1c5",violet:"#b794f6",rose:"#f6a5c0",blue:"#7fb3f0",green:"#8fd18a"};
+var avatarVal=u.avatar||"";
+function applyProfile(me){
+ $("email").textContent=me.email||"";
+ var nick=me.nickname||(me.email||"宝库用户").split("@")[0];
+ $("nick").textContent=nick;$("pNick").value=me.nickname||"";
+ $("pTitle").value=me.title||"";$("pSig").value=me.signature||"";
+ $("titleBadge").hidden=!me.title;$("titleBadge").textContent=me.title||"";
+ $("sig").textContent=me.signature||"";
+ avatarVal=me.avatar||"";
+ var ava=$("ava");ava.innerHTML="";
+ if(avatarVal.indexOf("data:image/")===0){var img=document.createElement("img");img.alt="头像";img.src=avatarVal;ava.appendChild(img)}
+ else{ava.textContent=nick.charAt(0).toUpperCase();
+  var c=COLORS[avatarVal.replace("color:","")]||COLORS.gold;
+  ava.style.background="linear-gradient(120deg,"+c+",#8a6d35)"}
+ var sw=$("swatches");sw.innerHTML="";
+ Object.keys(COLORS).forEach(function(k){var b=document.createElement("button");b.type="button";
+  b.className="sw"+(avatarVal==="color:"+k?" on":"");b.style.background=COLORS[k];b.title="头像底色";
+  b.onclick=function(){avatarVal="color:"+k;applyProfile(Object.assign({},me,{avatar:avatarVal}))};sw.appendChild(b)});
+}
+applyProfile(u);
+if(u.phone)$("phone").value=u.phone;
+function applyRole(role){
+ var isAdmin=role==="admin";
+ try{if(sessionStorage.getItem("bk-admin"))isAdmin=true}catch(e){}
+ $("roleBadge").textContent=isAdmin?"管理员":"普通用户";
+ $("adminEntry").hidden=!isAdmin;
+}
+applyRole(u.role);
+if(api)call("GET","/api/auth/me").then(function(x){
+ if(!x.ok){localStorage.removeItem("bk_token");localStorage.removeItem("bk_user");showGuest();return}
+ var me=x.d.user||{};
+ applyProfile(me);renderOrders(x.d.orders||[],x.d.order_summary||{});
+ if(me.phone)$("phone").value=me.phone;
+ applyRole(me.role);
+ try{localStorage.setItem("bk_user",JSON.stringify(me))}catch(e){}
+ var n=(x.d.orders||[]).length;
+ if(!$("meta").dataset.forum)$("meta").textContent="我的订单 "+n+" 单";
+}).catch(function(){$("meta").textContent="账号服务暂时连不上，先看本地入口。"});
+var GROUPS=[["all","全部"],["unpaid","待付款"],["making","制作中"],["review","待验收"],["done","已完成"]];
+var GROUP_ST={unpaid:["pending_clarify","quoted"],making:["deposit_paid","in_progress","revising"],review:["preview"],done:["accepted","balance_paid","unlocked","delivered"]};
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function renderOrders(orders,summary){
+ var chips=$("orderChips");chips.innerHTML="";
+ GROUPS.forEach(function(g,i){var b=document.createElement("button");b.type="button";
+  b.className="chip"+(i===0?" on":"");
+  b.textContent=g[1]+" "+(g[0]==="all"?(summary.total||orders.length):(summary[g[0]]||0));
+  b.onclick=function(){chips.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});
+   b.classList.add("on");draw(g[0])};chips.appendChild(b)});
+ function draw(k){
+  var list=k==="all"?orders:orders.filter(function(o){return GROUP_ST[k].indexOf(o.status)>=0});
+  $("orderList").innerHTML=list.length?list.map(function(o){
+   var amt=o.pay_amount||o.quote_amount;
+   return '<a class="order" href="/order#myorders"><span><b>'+esc(o.subject||o.service_type||"订单")+'</b>'+
+    '<span class="muted" style="font-size:13px">'+esc(o.order_id)+" · "+esc(String(o.createdAt||"").slice(0,10))+
+    (amt?" · ¥"+esc(amt):"")+'</span></span><span class="st">'+esc(o.status_label||o.status)+"</span></a>"}).join("")
+   :'<p class="muted">这一类还没有订单。</p>'}
+ draw("all");
+}
+$("pAvatar").onchange=function(){
+ var f=this.files&&this.files[0];if(!f)return;
+ var img=new Image(),url=URL.createObjectURL(f);
+ img.onload=function(){var c=document.createElement("canvas");c.width=c.height=192;
+  var side=Math.min(img.width,img.height);
+  c.getContext("2d").drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,192,192);
+  avatarVal=c.toDataURL("image/jpeg",0.82);URL.revokeObjectURL(url);
+  $("pMsg").textContent="头像已选好，点保存资料生效。"};
+ img.src=url};
+$("saveProfile").onclick=function(){
+ call("POST","/api/auth/profile",{nickname:$("pNick").value.trim(),title:$("pTitle").value.trim(),
+  signature:$("pSig").value.trim(),avatar:avatarVal}).then(function(x){
+  if(!x.ok){$("pMsg").textContent=(x.d&&x.d.detail)||"保存失败";return}
+  applyProfile(x.d.user);try{localStorage.setItem("bk_user",JSON.stringify(x.d.user))}catch(e){}
+  $("pMsg").textContent="资料已保存。"})};
+/* 论坛身份合并显示：学校认证 + 等级头衔 */
+(function(){var idn=null;try{idn=JSON.parse(localStorage.getItem("bk_forum_identity")||"null")}catch(e){}
+ if(!idn||!idn.token||!api)return;
+ fetch(api+"/api/forum/me",{headers:{"X-Forum-Token":idn.token}}).then(function(r){return r.json()}).then(function(v){
+  if(!v.ok||!v.verified)return;
+  var lv=v.level?(" · Lv"+v.level.level+" "+v.level.title+" · "+v.level.points+"分"):"";
+  $("meta").dataset.forum="1";
+  $("meta").textContent="✓ "+(v.school||"")+" · "+(v.nickname||"")+lv;
+ }).catch(function(){})})();
+var GROUPS=[["all","全部"],["unpaid","待付款"],["making","制作中"],["review","待验收"],["done","已完成"]];
+var GROUP_ST={unpaid:["pending_clarify","quoted"],making:["deposit_paid","in_progress","revising"],review:["preview"],done:["accepted","balance_paid","unlocked","delivered"]};
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function renderOrders(orders,summary){
+ var chips=$("orderChips");chips.innerHTML="";
+ GROUPS.forEach(function(g,i){var b=document.createElement("button");b.type="button";
+  b.className="chip"+(i===0?" on":"");
+  b.textContent=g[1]+" "+(g[0]==="all"?(summary.total||orders.length):(summary[g[0]]||0));
+  b.onclick=function(){chips.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});
+   b.classList.add("on");draw(g[0])};chips.appendChild(b)});
+ function draw(k){
+  var list=k==="all"?orders:orders.filter(function(o){return GROUP_ST[k].indexOf(o.status)>=0});
+  $("orderList").innerHTML=list.length?list.map(function(o){
+   var amt=o.pay_amount||o.quote_amount;
+   return '<a class="order" href="/order#myorders"><span><b>'+esc(o.subject||o.service_type||"订单")+'</b>'+
+    '<span class="muted" style="font-size:13px">'+esc(o.order_id)+" · "+esc(String(o.createdAt||"").slice(0,10))+
+    (amt?" · ¥"+esc(amt):"")+'</span></span><span class="st">'+esc(o.status_label||o.status)+"</span></a>"}).join("")
+   :'<p class="muted">这一类还没有订单。</p>'}
+ draw("all");
+}
+$("pAvatar").onchange=function(){
+ var f=this.files&&this.files[0];if(!f)return;
+ var img=new Image(),url=URL.createObjectURL(f);
+ img.onload=function(){var c=document.createElement("canvas");c.width=c.height=192;
+  var side=Math.min(img.width,img.height);
+  c.getContext("2d").drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,192,192);
+  avatarVal=c.toDataURL("image/jpeg",0.82);URL.revokeObjectURL(url);
+  $("pMsg").textContent="头像已选好，点保存资料生效。"};
+ img.src=url};
+$("saveProfile").onclick=function(){
+ call("POST","/api/auth/profile",{nickname:$("pNick").value.trim(),title:$("pTitle").value.trim(),
+  signature:$("pSig").value.trim(),avatar:avatarVal}).then(function(x){
+  if(!x.ok){$("pMsg").textContent=(x.d&&x.d.detail)||"保存失败";return}
+  applyProfile(x.d.user);try{localStorage.setItem("bk_user",JSON.stringify(x.d.user))}catch(e){}
+  $("pMsg").textContent="资料已保存。"})};
+/* 论坛身份合并显示：学校认证 + 等级头衔 */
+(function(){var idn=null;try{idn=JSON.parse(localStorage.getItem("bk_forum_identity")||"null")}catch(e){}
+ if(!idn||!idn.token||!api)return;
+ fetch(api+"/api/forum/me",{headers:{"X-Forum-Token":idn.token}}).then(function(r){return r.json()}).then(function(v){
+  if(!v.ok||!v.verified)return;
+  var lv=v.level?(" · Lv"+v.level.level+" "+v.level.title+" · "+v.level.points+"分"):"";
+  $("meta").dataset.forum="1";
+  $("meta").textContent="✓ "+(v.school||"")+" · "+(v.nickname||"")+lv;
+ }).catch(function(){})})();
+$("savePhone").onclick=function(){call("POST","/api/auth/profile",{phone:$("phone").value.trim()}).then(function(x){$("msg").textContent=x.ok?"手机号已保存。":((x.d&&x.d.detail)||"保存失败")})};
+$("savePass").onclick=function(){
+ if($("newPass").value.length<8){$("msg").textContent="新密码至少 8 位。";return}
+ call("POST","/api/auth/change-password",{old_password:$("oldPass").value,new_password:$("newPass").value}).then(function(x){$("msg").textContent=x.ok?"密码已修改。":((x.d&&x.d.detail)||"修改失败")})};
+$("logout").onclick=function(){
+ if(api)call("POST","/api/auth/logout").catch(function(){});
+ localStorage.removeItem("bk_token");localStorage.removeItem("bk_user");location.href="/"};
+})();
+</script>
+</body>
+</html>

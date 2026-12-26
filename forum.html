@@ -401,8 +401,8 @@ details.fold>summary{padding:9px 0;font-size:13.5px}
 <section class="card"><h2>学校强认证</h2>
 <div class="steps">
 <div class="step"><b>先填学校</b><p class="mut" id="vProbe">自己填学校全称，用校园邮箱验码即可；系统也会顺便识别校园网，识别到可一键确认。</p><button class="btn sm" id="vQuick" type="button" hidden>一键确认认证</button></div>
-<div class="step"><b>校园邮箱</b><p class="mut">.edu.cn 等教育邮箱收验证码，验码通过。</p></div>
-<div class="step"><b>学生证</b><p class="mut">填学校全称和学号，人工审核。</p></div>
+<div class="step"><b>校园邮箱</b><p class="mut">.edu.cn 等教育邮箱收验证码；学校按邮箱域名、校园网、自填三路交叉核对，对不上强制纠正或拒绝。</p></div>
+<div class="step"><b>学生证</b><p class="mut">填学校和学号人工审核；录取通知书、在读证明写在补充说明也可。</p></div>
 </div>
 <p class="msg" id="vStatus" role="status"></p>
 <div class="pills" id="vMethodPills">
@@ -411,7 +411,7 @@ details.fold>summary{padding:9px 0;font-size:13.5px}
 </div>
 <div id="vEdu">
 <div class="row"><div><label for="vNick1">昵称</label><input id="vNick1" maxlength="24" placeholder="论坛里显示的名字"></div>
-<div><label for="vSchool1">学校全称</label><input id="vSchool1" maxlength="60" placeholder="例如 XX大学 / XX中学"></div></div>
+<div><label for="vSchool1">学校全称</label><input id="vSchool1" maxlength="60" list="vSchoolList" placeholder="打简称也行，如清华/北大"><datalist id="vSchoolList"></datalist></div></div>
 <label for="vEmail">校园邮箱</label><input id="vEmail" type="email" maxlength="200" placeholder="例如 xiaoming@xx.edu.cn">
 <div class="row"><div><label for="vCode">验证码</label><input id="vCode" inputmode="numeric" maxlength="8" placeholder="邮箱里的 6 位码"></div>
 <div style="display:flex;align-items:flex-end;gap:8px"><button class="btn ghost sm" id="vSendCode" type="button">发送验证码</button>
@@ -419,7 +419,7 @@ details.fold>summary{padding:9px 0;font-size:13.5px}
 </div>
 <div id="vCard" hidden>
 <div class="row"><div><label for="vNick2">昵称</label><input id="vNick2" maxlength="24" placeholder="论坛里显示的名字"></div>
-<div><label for="vSchool2">学校全称</label><input id="vSchool2" maxlength="60" placeholder="例如 XX大学 / XX中学"></div></div>
+<div><label for="vSchool2">学校全称</label><input id="vSchool2" maxlength="60" list="vSchoolList" placeholder="打简称也行，如清华/北大"></div></div>
 <label for="vCardNo">学生证 / 学号</label><input id="vCardNo" maxlength="40" placeholder="只存哈希和尾4位，不存明文">
 <label for="vNote">补充说明（可选）</label><input id="vNote" maxlength="300" placeholder="例如 2024级计算机学院">
 <button class="btn sm" id="vApply" type="button" style="margin-top:14px">提交人工审核</button>
@@ -592,7 +592,7 @@ $('vEmail').addEventListener('input',function(){var m=this.value.trim().toLowerC
 $('vQuick').onclick=function(){var nick=$('vNick1').value.trim()||$('vNick2').value.trim();
  if(!nick){vSay('先填昵称，再一键确认。',1);$('vNick1').focus();return}
  this.disabled=true;vSay('认证中…');
- api('POST','/api/forum/verify/quick',{nickname:nick}).then(function(v){$('vQuick').disabled=false;
+ api('POST','/api/forum/verify/quick',{nickname:nick,school:($('vSchool1').value.trim()||$('vSchool2').value.trim())}).then(function(v){$('vQuick').disabled=false;
   if(v.ok){saveIdentity({token:v.d.verify_token,verify_id:v.d.verify_id,nickname:v.d.nickname,school:v.d.school,status:'approved'});vSay(v.d.detail);loadPosts();loadSchools()}
   else vSay(v.d.detail||'一键认证没通过，填校园邮箱验码。',1);
  }).catch(function(){$('vQuick').disabled=false;vSay('网络不通，认证失败。',1)});};
@@ -602,7 +602,9 @@ $('vSendCode').onclick=function(){
  if(!nick||!email){vSay('填昵称和校园邮箱就行，学校名自动识别。',1);return}
  this.disabled=true;vSay('发送中…');
  api('POST','/api/forum/verify/start',{nickname:nick,school:school,edu_email:email}).then(function(v){
-  $('vSendCode').disabled=false;vSay(v.d.detail||(v.ok?'验证码已发送，通常1分钟内到，没到看垃圾箱':'发送失败'),!v.ok);
+  $('vSendCode').disabled=false;
+  if(v.d.school){$('vSchool1').value=v.d.school;$('vSchool2').value=v.d.school}
+  vSay(v.d.detail||(v.ok?'验证码已发送，通常1分钟内到，没到看垃圾箱':'发送失败'),!v.ok);
  }).catch(function(){$('vSendCode').disabled=false;vSay('网络不通，发送失败。',1)});};
 $('vConfirm').onclick=function(){
  var nick=$('vNick1').value.trim(),school=$('vSchool1').value.trim(),email=$('vEmail').value.trim(),code=$('vCode').value.trim();
@@ -611,6 +613,7 @@ $('vConfirm').onclick=function(){
  api('POST','/api/forum/verify/confirm',{nickname:nick,school:school,edu_email:email,code:code}).then(function(v){
   $('vConfirm').disabled=false;
   if(v.ok){saveIdentity({token:v.d.verify_token,verify_id:v.d.verify_id,nickname:v.d.nickname,school:v.d.school,status:'approved'});
+   if(v.d.school){$('vSchool1').value=v.d.school;$('vSchool2').value=v.d.school}
    vSay(v.d.detail);loadPosts();loadSchools();}
   else vSay(v.d.detail||'认证失败',1);
  }).catch(function(){$('vConfirm').disabled=false;vSay('网络不通，认证失败。',1)});};
@@ -624,6 +627,27 @@ $('vApply').onclick=function(){
    vSay(v.d.detail+' 审核通过后刷新本页即可发帖。');}
   else vSay(v.d.detail||'提交失败',1);
  }).catch(function(){$('vApply').disabled=false;vSay('网络不通，提交失败。',1)});};
+
+
+/* verify-v3-js: 补全/同步/倒计时/填满自动验 */
+(function(){
+ var pairs=[['vNick1','vNick2'],['vSchool1','vSchool2']];
+ pairs.forEach(function(p){p.forEach(function(id,i){var el=$(id);if(!el)return;
+  el.addEventListener('input',function(){var o=$(p[1-i]);if(o&&o.value!==el.value)o.value=el.value});});});
+ var timer=null;
+ ['vSchool1','vSchool2'].forEach(function(id){var el=$(id);if(!el)return;
+  el.addEventListener('input',function(){clearTimeout(timer);var q=el.value.trim();if(q.length<1)return;
+   timer=setTimeout(function(){api('GET','/api/forum/verify/schools?q='+encodeURIComponent(q)).then(function(v){
+    if(!v.ok)return;var dl=$('vSchoolList');dl.innerHTML='';
+    (v.d.schools||[]).forEach(function(n){var o=document.createElement('option');o.value=n;dl.appendChild(o)});}).catch(function(){})},250)});});
+ var code=$('vCode');
+ if(code)code.addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,6);
+  if(this.value.length===6&&$('vEmail').value.trim()&&$('vNick1').value.trim())$('vConfirm').click();});
+ var send=$('vSendCode');
+ if(send)send.addEventListener('click',function(){var n=30;send.disabled=true;
+  var iv=setInterval(function(){n--;if(n<=0){clearInterval(iv);send.disabled=false;send.textContent='发送验证码'}
+   else send.textContent=n+'秒后重发'},1000);send.textContent='30秒后重发';});
+})();
 
 /* ---------- views ---------- */
 function switchView(v){

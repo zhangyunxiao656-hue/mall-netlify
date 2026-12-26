@@ -783,9 +783,9 @@ body{letter-spacing:.01em}
 @media(prefers-reduced-motion:reduce){.card,.sc-card{transition:none}}
 
 
-@font-face{font-family:"BK Serif";src:url("fonts/bk-serif-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"BK Sans";src:url("fonts/bk-sans-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"BK Sans";src:url("fonts/bk-sans-700.woff2") format("woff2");font-weight:600 800;font-style:normal;font-display:swap}
+@font-face{font-family:"BK Serif";src:url("fonts/bk-serif-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:optional}
+@font-face{font-family:"BK Sans";src:url("fonts/bk-sans-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:optional}
+@font-face{font-family:"BK Sans";src:url("fonts/bk-sans-700.woff2") format("woff2");font-weight:600 800;font-style:normal;font-display:optional}
 :root{--bk-serif:"BK Serif","Songti SC","STSong","Noto Serif SC",serif;--bk-sans:"BK Sans","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
 html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 body{font-family:var(--bk-sans)!important;font-size:16px;line-height:1.75;letter-spacing:.012em;font-feature-settings:"kern" 1,"liga" 1}
@@ -1313,3 +1313,10 @@ html.hicontrast{--mut:#d8cdb2!important;--muted:#d8cdb2!important}
 }
 
 .auth-code-row{display:flex;gap:10px}.auth-code-row input{flex:1;min-width:0}.auth-code-row button{flex:none;padding:0 16px;border-radius:14px;border:1px solid rgba(230,200,135,.55);background:rgba(230,200,135,.14);color:#e6c887;font-size:15px;cursor:pointer;white-space:nowrap}.auth-code-row button:disabled{opacity:.55;cursor:default}
+
+/* netopt-20261226 弱网降级 */
+.bk-slow-net *{animation:none!important;transition:none!important;backdrop-filter:none!important}
+
+/* campus-speed-20261226 弱网降级: 关动画/毛玻璃/光晕, 先出字 */
+html.bk-lite *,html.bk-lite *::before,html.bk-lite *::after{animation:none!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.bk-lite .aurora,html.bk-lite .cursor-glow,html.bk-lite .glow{display:none!important}

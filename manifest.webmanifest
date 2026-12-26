@@ -1,7 +1,7 @@
 {
- "name": "宝库接单",
- "short_name": "宝库接单",
- "description": "12项服务明码起价，先报价后付款",
+ "name": "宝库",
+ "short_name": "宝库",
+ "description": "接单服务、交流论坛、资料库、学习库、积分抵扣",
  "start_url": ".",
  "display": "standalone",
  "background_color": "#0a0910",
@@ -34,6 +34,26 @@
   {
    "name": "交付样例",
    "url": "./samples"
+  },
+  {
+   "name": "交流论坛",
+   "url": "./forum"
+  },
+  {
+   "name": "资料库",
+   "url": "./forum?view=resources"
+  },
+  {
+   "name": "学习库",
+   "url": "./forum?view=learn"
+  },
+  {
+   "name": "积分邀请",
+   "url": "./forum?view=mine"
+  },
+  {
+   "name": "更新日志",
+   "url": "./changelog"
   }
  ]
 }

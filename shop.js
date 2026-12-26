@@ -689,9 +689,9 @@ window.__xiaomo={open:function(){toggle(true)},ask:send};
 (function(){var mode="login",mask=document.getElementById("authMask"),btn=document.getElementById("authBtn"),msg=document.getElementById("authMsg");
 function api(){return (window.SHOP_CONFIG&&SHOP_CONFIG.API_BASE)||""}
 function user(){try{return JSON.parse(localStorage.getItem("bk_user")||"null")}catch(e){return null}}
-function render(){var u=user();btn.textContent=u?("你好呀，"+(u.email.split("@")[0])+" · 退出"):"登录 / 注册";
+function render(){var u=user();btn.textContent=u?("你好呀，"+(u.email.split("@")[0])+" · 个人中心"):"登录 / 注册";
  if(u){var c=document.getElementById("contact");if(c&&!c.value)c.value=u.email}}
-btn.onclick=function(){if(user()){localStorage.removeItem("bk_user");localStorage.removeItem("bk_token");render();return}mask.classList.add("open");if(api())fetch(api()+"/health").catch(function(){})};
+btn.onclick=function(){if(user()){location.href="/me";return}mask.classList.add("open");if(api())fetch(api()+"/health").catch(function(){})};
 document.getElementById("authClose").onclick=function(){mask.classList.remove("open")};
 mask.onclick=function(e){if(e.target===mask)mask.classList.remove("open")};
 function setMode(m){mode=m;document.getElementById("tabLogin").className=m==="login"?"on":"";document.getElementById("tabReg").className=m==="reg"?"on":"";
