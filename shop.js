@@ -1004,7 +1004,7 @@ if('serviceWorker' in navigator){var _swReloaded=false;navigator.serviceWorker.a
 ;
 
 (function(){
- var imgs=["samples/01-resume","samples/04-ppt","samples/06-cad"];
+ var imgs=["/samples/01-resume","/samples/04-ppt","/samples/06-cad"];
  document.querySelectorAll(".sc-card").forEach(function(c,i){
    if(c.querySelector("img"))return;
    var im=document.createElement("img");im.src=imgs[i%3]+"-640.webp";im.srcset=imgs[i%3]+"-640.webp 640w, "+imgs[i%3]+"-960.webp 960w";im.sizes="(max-width:720px) 92vw, 420px";im.width=960;im.height=720;im.alt="交付样例预览";im.loading="lazy";im.decoding="async";
