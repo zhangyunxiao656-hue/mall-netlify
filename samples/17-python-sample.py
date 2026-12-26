@@ -1,5 +1,5 @@
-# 宝库样例
 #!/usr/bin/env python3
+# 宝库样例
 """虚拟样例: 订单汇总一键生成月报. 运行: python3 17-python-sample.py"""
 import csv, collections, io
 DATA = "月份,金额\n1月,342\n2月,430\n3月,512\n3月,76\n"

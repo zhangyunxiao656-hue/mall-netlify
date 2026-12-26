@@ -1,6 +1,10 @@
-# 宝库样例
-﻿位号,器件,封装,数量,备注
-U1,STM32F103C8T6,LQFP48,1,主控
-R1-R8,10k电阻,0805,8,上拉
-C1-C6,100nF电容,0805,6,去耦
-J1,Type-C母座,SMD,1,供电/下载
+Designator,Comment,Footprint,Quantity,Note
+U1,NE555 timer,SOIC-8,1,astable oscillator
+R1,10k resistor,0805,1,timing RA
+R2,47k resistor,0805,1,timing RB
+R3,330 ohm resistor,0805,1,LED current limit
+C1,10uF capacitor,0805,1,"timing, >=10V"
+C2,100nF capacitor,0805,1,supply decoupling
+C3,10nF capacitor,0805,1,CTRL pin bypass
+D1,LED green,0805,1,anode pin1 marked + on silk
+J1,Pin header 1x2,2.54mm TH,1,pin1 +5V pin2 GND

@@ -1,0 +1,12 @@
+G04 Baoku sample NE555 blinker 2-layer 60x40mm*
+%TF.GenerationSoftware,Baoku,script-gerber,1.0*%
+%TF.FileFunction,Soldermask,Bot*%
+%FSLAX46Y46*%
+%MOMM*%
+%LPD*%
+%ADD10C,1.900000*%
+D10*
+X9000000Y22540000D03*
+D10*
+X9000000Y20000000D03*
+M02*

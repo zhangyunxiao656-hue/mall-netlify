@@ -1,6 +1,19 @@
-* 宝库样例
-* STM32最小系统样例(虚拟)
-V1 VCC 0 3.3
-R1 VCC NRST 10k
-C1 NRST 0 100n
+* Baoku sample - NE555 astable LED blinker (matches PCB BOM)
+* U1 NE555 SOIC-8: 1=GND 2=TRIG 3=OUT 4=RESET 5=CTRL 6=THR 7=DIS 8=VCC
+* Timing: f = 1.44/((R1+2*R2)*C1) = 1.44/((10k+94k)*10u) = 1.38 Hz
+* LED current approx (5-2.0)/330 = 9.1 mA
+* Runnable in ngspice: U1 output abstracted as pulse source VOUT at the
+* calculated frequency so the LED branch can be simulated without a 555 model.
+VCC VCC 0 DC 5
+VOUT OUT 0 PULSE(0 5 0 1u 1u 0.38 0.72)
+R3 OUT LEDA 330
+D1 LEDA 0 DLED
+C2 VCC 0 100n
+.model DLED D(IS=1e-14 RS=8 N=1.8 BV=5 IBV=10u)
+.op
+.tran 1m 2.2
+.control
+run
+print i(VCC)
+.endc
 .end
