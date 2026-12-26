@@ -1,10 +1,6 @@
-* LED driver sample - ngspice
-V1 in 0 DC 5
-R1 in sw 0.1
-L1 sw out 10u
-D1 0 sw DFAST
-C1 out 0 47u
-Rload out 0 12
-.model DFAST D(IS=1e-14 RS=0.05)
-.tran 1u 5m
+* 宝库样例 · baoku.cc.cd
+* STM32最小系统样例(虚拟)
+V1 VCC 0 3.3
+R1 VCC NRST 10k
+C1 NRST 0 100n
 .end

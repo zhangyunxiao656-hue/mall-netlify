@@ -1,20 +1,14 @@
+# 宝库样例 · baoku.cc.cd
 #!/usr/bin/env python3
-"""批量汇总样例：读取 orders/*.xlsx，去重后按月汇总金额，输出汇总.xlsx。
-用法：pip install pandas openpyxl 后 python3 17-python-sample.py
-"""
-from pathlib import Path
-import pandas as pd
-
-def main(folder="orders", out="汇总.xlsx"):
-    files = sorted(Path(folder).glob("*.xlsx"))
-    if not files:
-        print("未找到 xlsx 文件，请把订单表放进 orders/"); return
-    df = pd.concat([pd.read_excel(f) for f in files], ignore_index=True)
-    before = len(df)
-    df = df.drop_duplicates("单号")
-    summary = df.groupby("月份")["金额"].sum().reset_index()
-    summary.to_excel(out, index=False)
-    print(f"读取 {len(files)} 个文件，{before} 行，去重后 {len(df)} 行，汇总 ¥{df['金额'].sum():,.2f} -> {out}")
-
+"""虚拟样例: 订单汇总一键生成月报. 运行: python3 17-python-sample.py"""
+import csv, collections, io
+DATA = "月份,金额\n1月,342\n2月,430\n3月,512\n3月,76\n"
+def main():
+    total = collections.Counter()
+    for row in csv.DictReader(io.StringIO(DATA)):
+        total[row["月份"]] += int(row["金额"])
+    for k, v in total.items():
+        print(f"{k}: {v}万")
+    print("合计:", sum(total.values()), "万")
 if __name__ == "__main__":
     main()

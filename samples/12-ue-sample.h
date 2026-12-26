@@ -1,15 +1,12 @@
+// 宝库样例 · baoku.cc.cd
 #pragma once
 #include "CoreMinimal.h"
-#include "GameFramework/Pawn.h"
-#include "WalkPawn.generated.h"
+#include "GameFramework/Character.h"
+#include "DashCharacter.generated.h"
 UCLASS()
-class AWalkPawn : public APawn
-{
-    GENERATED_BODY()
+class ADashCharacter : public ACharacter {
+ GENERATED_BODY()
 public:
-    AWalkPawn();
-    virtual void Tick(float DeltaTime) override;
-    UPROPERTY(EditAnywhere, Category="Move") float Speed = 600.f;
-private:
-    void TraceInteract();
+ UFUNCTION(BlueprintCallable) void Dash();
+ float DashSpeed = 1200.f;
 };

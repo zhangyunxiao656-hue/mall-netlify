@@ -1,6 +1,6 @@
 {
- "files": 161,
- "bytes": 29562736,
+ "files": 164,
+ "bytes": 38164609,
  "list": [
   {
    "path": ".nojekyll",
@@ -289,423 +289,438 @@
   },
   {
    "path": "samples/01-resume-640.webp",
-   "bytes": 20166,
-   "sha256": "c032fff41f161353"
+   "bytes": 42410,
+   "sha256": "79c865add440f993"
   },
   {
    "path": "samples/01-resume-960.webp",
-   "bytes": 36530,
-   "sha256": "c31de98cf02898c0"
+   "bytes": 76324,
+   "sha256": "8dbc74bd9412230c"
   },
   {
    "path": "samples/01-resume-sample.docx",
-   "bytes": 38205,
-   "sha256": "58ba8a649d7906b4"
+   "bytes": 38588,
+   "sha256": "57fee884f93f7763"
   },
   {
    "path": "samples/01-resume-sample.pdf",
-   "bytes": 125902,
-   "sha256": "0bbb263ac5d074fb"
+   "bytes": 145272,
+   "sha256": "c566747937f13dbb"
   },
   {
    "path": "samples/01-resume.png",
-   "bytes": 165920,
-   "sha256": "9d0ea1276fb5af79"
+   "bytes": 1240479,
+   "sha256": "3d00e9b625ffba14"
   },
   {
    "path": "samples/02-translation-640.webp",
-   "bytes": 17668,
-   "sha256": "e8aad146555a697f"
+   "bytes": 44972,
+   "sha256": "dad50874faf268d1"
   },
   {
    "path": "samples/02-translation-960.webp",
-   "bytes": 33646,
-   "sha256": "e69afbe05abed9d0"
+   "bytes": 86652,
+   "sha256": "d1ffdec127be71d6"
+  },
+  {
+   "path": "samples/02-translation-sample.docx",
+   "bytes": 38593,
+   "sha256": "3bd7336ad620fa59"
   },
   {
    "path": "samples/02-translation-sample.md",
-   "bytes": 797,
-   "sha256": "24ac45f74bd79116"
+   "bytes": 516,
+   "sha256": "fb692d5430e75a99"
   },
   {
    "path": "samples/02-translation.png",
-   "bytes": 153672,
-   "sha256": "25834b0d32a0931e"
+   "bytes": 1449495,
+   "sha256": "591e10b1aebb2d24"
   },
   {
    "path": "samples/03-paper-640.webp",
-   "bytes": 18182,
-   "sha256": "c7947566d5728c1b"
+   "bytes": 45020,
+   "sha256": "36e9f05a6717e3f2"
   },
   {
    "path": "samples/03-paper-960.webp",
-   "bytes": 33724,
-   "sha256": "93da9ddf81dc422f"
+   "bytes": 84050,
+   "sha256": "99faf3f0a3134877"
   },
   {
    "path": "samples/03-paper-sample.docx",
-   "bytes": 37890,
-   "sha256": "a8c956165de54d88"
+   "bytes": 38962,
+   "sha256": "e43ff3c619ae9d3a"
   },
   {
    "path": "samples/03-paper-sample.pdf",
-   "bytes": 293546,
-   "sha256": "81496f6474b262e2"
+   "bytes": 294630,
+   "sha256": "0685e73aaea60691"
   },
   {
    "path": "samples/03-paper.png",
-   "bytes": 160446,
-   "sha256": "cd44dce9dd17dd82"
+   "bytes": 1535618,
+   "sha256": "80b8a22b83be9e8b"
   },
   {
    "path": "samples/04-ppt-640.webp",
-   "bytes": 14762,
-   "sha256": "b02712b17af2acca"
+   "bytes": 43792,
+   "sha256": "dfebff5ed2fdaa86"
   },
   {
    "path": "samples/04-ppt-960.webp",
-   "bytes": 26932,
-   "sha256": "3eb5bdd8d4378dbc"
+   "bytes": 77778,
+   "sha256": "c8ccf464a803b3ca"
   },
   {
    "path": "samples/04-ppt-sample.pptx",
-   "bytes": 52568,
-   "sha256": "068a019751494988"
+   "bytes": 54480,
+   "sha256": "0f2540f7ca6b2f52"
   },
   {
    "path": "samples/04-ppt.png",
-   "bytes": 124311,
-   "sha256": "de7ac4ec5de6157e"
+   "bytes": 1232221,
+   "sha256": "8f7b766b51b5b336"
   },
   {
    "path": "samples/05-poster-640.webp",
-   "bytes": 14858,
-   "sha256": "1ca6ba4b7367ffa3"
+   "bytes": 46872,
+   "sha256": "56cd04517fad6d70"
   },
   {
    "path": "samples/05-poster-960.webp",
-   "bytes": 27388,
-   "sha256": "9246679335e3a52e"
+   "bytes": 85836,
+   "sha256": "ad8c4ae6de2ef501"
   },
   {
    "path": "samples/05-poster-sample.pdf",
-   "bytes": 310591,
-   "sha256": "4fd8e8ea11d3232c"
+   "bytes": 71255,
+   "sha256": "d3f909fe6e2a586e"
+  },
+  {
+   "path": "samples/05-poster-sample.png",
+   "bytes": 252874,
+   "sha256": "c49cc7cf79d2a612"
   },
   {
    "path": "samples/05-poster.png",
-   "bytes": 108326,
-   "sha256": "8f0a19beab34b7f8"
+   "bytes": 1325462,
+   "sha256": "a1111f375678b9e1"
   },
   {
    "path": "samples/06-cad-640.webp",
-   "bytes": 19162,
-   "sha256": "5840987d3b0968d0"
+   "bytes": 50788,
+   "sha256": "b3b8e04620fa9903"
   },
   {
    "path": "samples/06-cad-960.webp",
-   "bytes": 35818,
-   "sha256": "65dd02a6349933ca"
+   "bytes": 96848,
+   "sha256": "5ae42dcd1426b35d"
   },
   {
    "path": "samples/06-cad-sample.dxf",
-   "bytes": 24251,
-   "sha256": "fcdaab3e27f77ea3"
+   "bytes": 17205,
+   "sha256": "cef4efe0c3130c6d"
   },
   {
    "path": "samples/06-cad.png",
-   "bytes": 109460,
-   "sha256": "325dc0408dbf4862"
+   "bytes": 1257999,
+   "sha256": "6686e722e9b6a222"
   },
   {
    "path": "samples/07-video-640.webp",
-   "bytes": 14220,
-   "sha256": "c61fc26aaaecfae1"
+   "bytes": 63752,
+   "sha256": "08215f6eaf86ad51"
   },
   {
    "path": "samples/07-video-960.webp",
-   "bytes": 25672,
-   "sha256": "63aa0e4a35d8e744"
+   "bytes": 125882,
+   "sha256": "f6b06c4852575f38"
   },
   {
    "path": "samples/07-video-sample.mp4",
-   "bytes": 23305222,
-   "sha256": "36f2bb4c08b6f534"
+   "bytes": 4264440,
+   "sha256": "359028fec8a69a16"
   },
   {
    "path": "samples/07-video.png",
-   "bytes": 100266,
-   "sha256": "6966c8e788ea1229"
+   "bytes": 1814129,
+   "sha256": "389e745ff3613224"
   },
   {
    "path": "samples/08-bom-sample.csv",
-   "bytes": 142,
-   "sha256": "87aa6b0fc576953b"
+   "bytes": 199,
+   "sha256": "0576e5fc39d45ce0"
   },
   {
    "path": "samples/08-circuit-sample.cir",
-   "bytes": 162,
-   "sha256": "d865190fc1b2270e"
+   "bytes": 113,
+   "sha256": "5c193d0a2d39c556"
   },
   {
    "path": "samples/08-pcb-640.webp",
-   "bytes": 18012,
-   "sha256": "e3455ae6f35515e3"
+   "bytes": 58054,
+   "sha256": "522b9a7306962583"
   },
   {
    "path": "samples/08-pcb-960.webp",
-   "bytes": 33252,
-   "sha256": "0548641a2f7dae2e"
+   "bytes": 114156,
+   "sha256": "8aa969ddd5820f58"
   },
   {
    "path": "samples/08-pcb-outline.gbr",
-   "bytes": 212,
-   "sha256": "f738625294d01440"
+   "bytes": 246,
+   "sha256": "76bab9d2db7c99dd"
   },
   {
    "path": "samples/08-pcb-sample.gbr",
-   "bytes": 310,
-   "sha256": "5f1028012d62273b"
+   "bytes": 239,
+   "sha256": "2eebf824e26a4606"
   },
   {
    "path": "samples/08-pcb.png",
-   "bytes": 108366,
-   "sha256": "aa13948f50083316"
+   "bytes": 1747408,
+   "sha256": "dd7aaefd99c1aed3"
   },
   {
    "path": "samples/09-website-640.webp",
-   "bytes": 15932,
-   "sha256": "50f65c4bee4cc4d4"
+   "bytes": 52586,
+   "sha256": "7d8fd2847882e1d2"
   },
   {
    "path": "samples/09-website-960.webp",
-   "bytes": 29640,
-   "sha256": "551f278ef3d6cfb9"
+   "bytes": 98274,
+   "sha256": "0da0d0b1bb649b09"
   },
   {
    "path": "samples/09-website-sample.html",
-   "bytes": 1179,
-   "sha256": "2a9452a1ac4d2e1f"
+   "bytes": 1080,
+   "sha256": "92af555817df71e4"
   },
   {
    "path": "samples/09-website.png",
-   "bytes": 119981,
-   "sha256": "6fe3fccd0e3fc24f"
+   "bytes": 1409613,
+   "sha256": "e2795c4ffb54d0d4"
   },
   {
    "path": "samples/10-3d-640.webp",
-   "bytes": 14512,
-   "sha256": "017a56eb2351c67e"
+   "bytes": 52732,
+   "sha256": "2e740657add61042"
   },
   {
    "path": "samples/10-3d-960.webp",
-   "bytes": 26234,
-   "sha256": "fb500a44d852fc84"
+   "bytes": 101458,
+   "sha256": "7b902b70d7493e37"
   },
   {
    "path": "samples/10-3d.png",
-   "bytes": 101659,
-   "sha256": "6c0383e4cc0bc8c7"
+   "bytes": 1626603,
+   "sha256": "131869b4d5f5127b"
   },
   {
    "path": "samples/10-model-sample.obj",
-   "bytes": 25157,
-   "sha256": "7148fd1f151381fa"
+   "bytes": 917,
+   "sha256": "a7a7bba07dd58663"
   },
   {
    "path": "samples/10-model-sample.stl",
-   "bytes": 40284,
-   "sha256": "6a251f348c4c28a9"
+   "bytes": 5111,
+   "sha256": "3da65dcd5eb67c1b"
   },
   {
    "path": "samples/11-unity-640.webp",
-   "bytes": 13658,
-   "sha256": "34dd258d25fa9aaf"
+   "bytes": 63916,
+   "sha256": "206925a02e05c797"
   },
   {
    "path": "samples/11-unity-960.webp",
-   "bytes": 24514,
-   "sha256": "48f540e89e4f4219"
+   "bytes": 125558,
+   "sha256": "bdf45e452349acee"
   },
   {
    "path": "samples/11-unity-README.md",
-   "bytes": 240,
-   "sha256": "1316ce5f903e670a"
+   "bytes": 156,
+   "sha256": "4145feb0cf8691a6"
   },
   {
    "path": "samples/11-unity-sample.cs",
-   "bytes": 681,
-   "sha256": "6ed10744b93cdf5d"
+   "bytes": 661,
+   "sha256": "45ae5303403a3edb"
   },
   {
    "path": "samples/11-unity.png",
-   "bytes": 100710,
-   "sha256": "03e35daf4d4838d7"
+   "bytes": 2054824,
+   "sha256": "06d2f13c241affeb"
   },
   {
    "path": "samples/12-ue-640.webp",
-   "bytes": 13274,
-   "sha256": "d328dd6ea019bddf"
+   "bytes": 53776,
+   "sha256": "48ce4ad1cecc6fdb"
   },
   {
    "path": "samples/12-ue-960.webp",
-   "bytes": 24570,
-   "sha256": "1711f9230396bcc4"
+   "bytes": 105732,
+   "sha256": "2d876eb690229a56"
   },
   {
    "path": "samples/12-ue-README.md",
-   "bytes": 151,
-   "sha256": "1f800384662d4f90"
+   "bytes": 139,
+   "sha256": "487e6273c561caed"
   },
   {
    "path": "samples/12-ue-sample.cpp",
-   "bytes": 637,
-   "sha256": "7b99604db05a2005"
+   "bytes": 259,
+   "sha256": "ace8de308613490e"
   },
   {
    "path": "samples/12-ue-sample.h",
-   "bytes": 343,
-   "sha256": "686309de2b1addd5"
+   "bytes": 294,
+   "sha256": "097d65c425ac5e40"
   },
   {
    "path": "samples/12-ue.png",
-   "bytes": 85083,
-   "sha256": "b54bf048a745f5cf"
+   "bytes": 1963940,
+   "sha256": "188e9fb3eddc8811"
   },
   {
    "path": "samples/13-excel-640.webp",
-   "bytes": 16232,
-   "sha256": "689fcb16fcb99428"
+   "bytes": 51492,
+   "sha256": "e6163feda31d234e"
   },
   {
    "path": "samples/13-excel-960.webp",
-   "bytes": 29246,
-   "sha256": "76417738028bd14d"
+   "bytes": 98340,
+   "sha256": "7a6e8c5478d77d24"
   },
   {
    "path": "samples/13-excel-sample.xlsx",
-   "bytes": 5804,
-   "sha256": "b39744ab3fdad39a"
+   "bytes": 7672,
+   "sha256": "2a7e187d6e2814ef"
   },
   {
    "path": "samples/13-excel.png",
-   "bytes": 135018,
-   "sha256": "b33d15cb9c0e6353"
+   "bytes": 1491260,
+   "sha256": "3c16cd78ce6c19fd"
   },
   {
    "path": "samples/14-word-640.webp",
-   "bytes": 11448,
-   "sha256": "863886da9d818f27"
+   "bytes": 44208,
+   "sha256": "72a3583b84faf0a9"
   },
   {
    "path": "samples/14-word-960.webp",
-   "bytes": 20362,
-   "sha256": "d1a1841fc331953c"
+   "bytes": 81342,
+   "sha256": "7bbfde0d29f492f5"
   },
   {
    "path": "samples/14-word-sample.docx",
-   "bytes": 37300,
-   "sha256": "3fe62b8f9a26ceda"
+   "bytes": 38344,
+   "sha256": "6ee53e8b04a7d2e5"
   },
   {
    "path": "samples/14-word.png",
-   "bytes": 90066,
-   "sha256": "9bd3ea7a078825d5"
+   "bytes": 1418354,
+   "sha256": "94c98d6b11a6a137"
   },
   {
    "path": "samples/15-infographic-640.webp",
-   "bytes": 13586,
-   "sha256": "c6398908c0115049"
+   "bytes": 51428,
+   "sha256": "64dfe7e8d2fa0039"
   },
   {
    "path": "samples/15-infographic-960.webp",
-   "bytes": 24434,
-   "sha256": "254c8cb0f29c37c3"
+   "bytes": 98712,
+   "sha256": "38e089e41bb039ac"
   },
   {
    "path": "samples/15-infographic-sample.pdf",
-   "bytes": 217978,
-   "sha256": "b64c9edc3f28a14b"
+   "bytes": 89060,
+   "sha256": "52182c7a3311b1b1"
   },
   {
    "path": "samples/15-infographic-sample.png",
-   "bytes": 188194,
-   "sha256": "bdca90509e5fba05"
+   "bytes": 331300,
+   "sha256": "ad349220f156a29b"
   },
   {
    "path": "samples/15-infographic.png",
-   "bytes": 105146,
-   "sha256": "a62a1580aeb15692"
+   "bytes": 1519022,
+   "sha256": "1261f6cce0a559b2"
   },
   {
    "path": "samples/16-cover-640.webp",
-   "bytes": 14156,
-   "sha256": "f05853c7294a0a57"
+   "bytes": 64680,
+   "sha256": "12a3501ef81c95ad"
   },
   {
    "path": "samples/16-cover-960.webp",
-   "bytes": 25460,
-   "sha256": "2bb02edda9eacaf5"
+   "bytes": 123726,
+   "sha256": "43f34851f80e7dab"
+  },
+  {
+   "path": "samples/16-cover-sample.pdf",
+   "bytes": 59432,
+   "sha256": "2db9e5a3979f8365"
   },
   {
    "path": "samples/16-cover-sample.png",
-   "bytes": 141143,
-   "sha256": "1ba392bf363aecc7"
+   "bytes": 185681,
+   "sha256": "a563757382aa04d3"
   },
   {
    "path": "samples/16-cover.png",
-   "bytes": 109206,
-   "sha256": "74a9bf7b74ab8542"
+   "bytes": 1746202,
+   "sha256": "5295ca88977fbda7"
   },
   {
    "path": "samples/17-python-640.webp",
-   "bytes": 17930,
-   "sha256": "99cbe4449d1dd623"
+   "bytes": 48822,
+   "sha256": "911fe61b8c3f0c46"
   },
   {
    "path": "samples/17-python-960.webp",
-   "bytes": 32718,
-   "sha256": "34d5933c74a84c09"
+   "bytes": 90468,
+   "sha256": "e0ed55fbb901bdf2"
   },
   {
    "path": "samples/17-python-sample.py",
-   "bytes": 837,
-   "sha256": "b238fce6d5c56458"
+   "bytes": 528,
+   "sha256": "4db27ef872f45162"
   },
   {
    "path": "samples/17-python.png",
-   "bytes": 130157,
-   "sha256": "22af7ec427032f9a"
+   "bytes": 1387995,
+   "sha256": "6f375fb75067087a"
   },
   {
    "path": "samples/18-subtitle-640.webp",
-   "bytes": 14566,
-   "sha256": "e3514aef292e5a68"
+   "bytes": 52314,
+   "sha256": "9d676f6a6536fd26"
   },
   {
    "path": "samples/18-subtitle-960.webp",
-   "bytes": 25610,
-   "sha256": "d5feb8187c0bcca4"
+   "bytes": 97700,
+   "sha256": "641da0de54222269"
   },
   {
    "path": "samples/18-subtitle-sample.srt",
-   "bytes": 312,
-   "sha256": "6375345b5cef5071"
+   "bytes": 415,
+   "sha256": "7bed97ce676e6bd0"
   },
   {
    "path": "samples/18-subtitle-sample.txt",
-   "bytes": 276,
-   "sha256": "f63d3d4f9a5f1bc9"
+   "bytes": 151,
+   "sha256": "cf64fbbe5c72e7f4"
   },
   {
    "path": "samples/18-subtitle.png",
-   "bytes": 97668,
-   "sha256": "06b38d21c91c6ffc"
+   "bytes": 1469291,
+   "sha256": "55a9ba44a151de72"
   },
   {
    "path": "samples.html",
-   "bytes": 33703,
-   "sha256": "00dc8b6406bef7d8"
+   "bytes": 60393,
+   "sha256": "fe974d25fd1dfde8"
   },
   {
    "path": "security.txt",
@@ -774,8 +789,8 @@
   },
   {
    "path": "services.html",
-   "bytes": 30907,
-   "sha256": "514684bedbb69967"
+   "bytes": 30762,
+   "sha256": "9b9791d4ca017972"
   },
   {
    "path": "shop.css",

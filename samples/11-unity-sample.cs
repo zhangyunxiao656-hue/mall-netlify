@@ -1,16 +1,14 @@
+// 宝库样例 · baoku.cc.cd
 using UnityEngine;
-/// <summary>玩家控制器样例：移动、动画、对象池子弹。参数 Inspector 可调。</summary>
-public class PlayerController : MonoBehaviour
-{
-    [SerializeField] float moveSpeed = 6f;
-    [SerializeField] BulletPool bulletPool;
-    Rigidbody2D rb; Animator anim;
-    void Awake() { rb = GetComponent<Rigidbody2D>(); anim = GetComponent<Animator>(); }
-    void FixedUpdate()
-    {
-        float x = Input.GetAxisRaw("Horizontal");
-        rb.velocity = new Vector2(x * moveSpeed, rb.velocity.y);
-        anim.SetFloat("Speed", Mathf.Abs(x));
-        if (Input.GetButtonDown("Fire1")) bulletPool.Fire(transform.position, transform.right);
+// 虚拟样例: 机甲角色控制器, 挂到角色上即可移动/跳跃
+public class PlayerController : MonoBehaviour {
+    public float speed = 6f, jumpForce = 7f;
+    Rigidbody rb; bool grounded;
+    void Start(){ rb = GetComponent<Rigidbody>(); }
+    void Update(){
+        float x = Input.GetAxis("Horizontal"), z = Input.GetAxis("Vertical");
+        rb.velocity = new Vector3(x*speed, rb.velocity.y, z*speed);
+        if (Input.GetButtonDown("Jump") && grounded){ rb.AddForce(Vector3.up*jumpForce, ForceMode.Impulse); grounded=false; }
     }
+    void OnCollisionEnter(Collision c){ grounded = true; }
 }
