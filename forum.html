@@ -527,7 +527,7 @@ function makeComposer(mount,textarea){
  function renderAttach(){
   var parts=[];
   if(state.sticker)parts.push('<span class="chip">表情包 '+STICKERS[state.sticker][0]+' '+STICKERS[state.sticker][1]+'<button type="button" data-clear="sticker" aria-label="去掉表情包">✕</button></span>');
-  if(state.sticker_img)parts.push('<span class="chip">我的表情包 <img decoding="async" loading="lazy" src="'+state.sticker_img+'" style="height:28px;vertical-align:middle;border-radius:6px"><button type="button" data-clear="sticker_img" aria-label="去掉表情包">✕</button></span>');
+  if(state.sticker_img)parts.push('<span class="chip">我的表情包 <img decoding="async" loading="lazy" src="'+esc(state.sticker_img)+'" alt="" style="height:28px;vertical-align:middle;border-radius:6px"><button type="button" data-clear="sticker_img" aria-label="去掉表情包">✕</button></span>');
   if(state.voice_data)parts.push('<span class="chip">语音 '+state.voice_dur+' 秒<button type="button" data-clear="voice" aria-label="去掉语音">✕</button></span>');
   attach.innerHTML=parts.join('');attach.className='attach'+(parts.length?' show':'');
   attach.querySelectorAll('[data-clear]').forEach(function(b){b.onclick=function(){

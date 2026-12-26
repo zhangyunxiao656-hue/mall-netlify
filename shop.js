@@ -55,9 +55,9 @@ var SERVICES=[
  {name:"翻译",cat:"文档",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3.5 4.5A2 2 0 0 1 5.5 2.5h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8l-4.5 3.5v-11.5Z'/><path d='M7 6h6M10 4.7v1.3c0 1.5-.7 2.8-2 3.7M8.5 7.8c.6 1 1.5 1.8 2.6 2.4'/><path d='M18.5 11h2a1.5 1.5 0 0 1 1.5 1.5V18a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 12 18v-5.5A1.5 1.5 0 0 1 13.5 11h5Z'/><path d='m14.8 17.5 1.7-3.7 1.7 3.7M15.4 16.2h2.2'/></svg>",bg:"#e9f9f1",price:20,unit:"元起",desc:"中英互译，保留原排版与术语一致。",tags:["保留排版"]},
  {name:"论文成稿",cat:"文档",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5z'/><path d='M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5'/><path d='M9 7h7M9 11h5'/></svg>",bg:"#f3eaff",price:25,unit:"元 / 3000字",desc:"选题、提纲、成稿修改与排版，成品交付，格式对齐学校要求。",tags:["提纲+修改","格式对齐"]},
  {name:"PPT 制作",cat:"设计",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 4h18v12H3z'/><path d='M12 16v3M8.5 21h7'/><path d='M7 13V9.5M11 13V7M15 13v-4.5M19 13V8'/></svg>",bg:"#ffeef2",price:30,unit:"元起",desc:"模板套用加排版美化，汇报和答辩都能直接讲。",tags:["模板+精修"],hot:true},
- {name:"平面设计",cat:"设计",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><circle cx='8' cy='10' r='1.1' fill='currentColor' stroke='none'/><circle cx='12' cy='7.5' r='1.1' fill='currentColor' stroke='none'/><circle cx='16' cy='10' r='1.1' fill='currentColor' stroke='none'/><path d='M12 21c-1.5 0-2.5-1-2.5-2.2 0-1.5 1.4-2.3 3.3-2.3H17a4 4 0 0 0 4-4'/></svg>",bg:"#fff6e0",price:30,unit:"元起",desc:"海报、封面、配图，审美第一关过稿。",tags:["海报","封面"]},
+ {name:"平面设计",cat:"设计",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><circle cx='8' cy='10' r='1.1' fill='currentColor' stroke='none'/><circle cx='12' cy='7.5' r='1.1' fill='currentColor' stroke='none'/><circle cx='16' cy='10' r='1.1' fill='currentColor' stroke='none'/><path d='M12 21c-1.5 0-2.5-1-2.5-2.2 0-1.5 1.4-2.3 3.3-2.3H17a4 4 0 0 0 4-4'/></svg>",bg:"#fff6e0",price:30,unit:"元起",desc:"海报、封面、配图，精细打磨后交付。",tags:["海报","封面"]},
  {name:"CAD 制图",cat:"工程",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 17L17 3l4 4L7 21H3z'/><path d='M13.5 6.5l4 4M10 10l2 2M7 13l2 2'/></svg>",bg:"#e8f6ff",price:60,unit:"元起",desc:"二维绘图与出图，标注规范。",tags:["出图"]},
- {name:"视频制作",cat:"设计",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/><path d='M3.5 9L5 4h15l-1.5 5M8 4.5L6.5 9M13 4.5L11.5 9M18 4.5L16.5 9'/><path d='M10.5 12.5l4.5 2.5-4.5 2.5z'/></svg>",bg:"#f3eaff",price:60,unit:"元起",desc:"剪辑、字幕、简单动画，抽帧核验后交付。",tags:["字幕","动画"]},
+ {name:"视频制作",cat:"设计",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/><path d='M3.5 9L5 4h15l-1.5 5M8 4.5L6.5 9M13 4.5L11.5 9M18 4.5L16.5 9'/><path d='M10.5 12.5l4.5 2.5-4.5 2.5z'/></svg>",bg:"#f3eaff",price:60,unit:"元起",desc:"剪辑、字幕、简单动画，逐帧检查后交付。",tags:["字幕","动画"]},
  {name:"电路 / PCB 制作",cat:"工程",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='6' y='6' width='12' height='12' rx='2'/><rect x='10' y='10' width='4' height='4' rx='1'/><path d='M9 6V3M15 6V3M9 21v-3M15 21v-3M6 9H3M6 15H3M21 9h-3M21 15h-3'/></svg>",bg:"#e9f9f1",price:80,unit:"元起",desc:"仿真搭建与 PCB 绘制，结果可复现。",tags:["仿真","PCB"]},
  {name:"网站制作",cat:"开发",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='4' width='18' height='13' rx='2'/><path d='M3 8h18M6.5 6h.1M9.5 6h.1M8 21h8M12 17v4'/><path d='M9.5 11l-2 1.7 2 1.7M14.5 11l2 1.7-2 1.7'/></svg>",bg:"#e8f6ff",price:100,unit:"元起",desc:"页面搭建与部署，上线实测给你链接。",tags:["部署上线"]},
  {name:"3D 建模",cat:"设计",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 2.8l8.5 4.7v9L12 21.2l-8.5-4.7v-9z'/><path d='M3.5 7.5L12 12l8.5-4.5M12 12v9.2'/></svg>",bg:"#ffeef2",price:100,unit:"元起",desc:"建模与渲染出图，多角度预览。",tags:["渲染出图"]},
@@ -697,7 +697,7 @@ function xmNext(o){var m={pending_clarify:"下一步：我们先问清要求再�
  disputed:"这单争议处理中，我盯着处理，有结果马上告诉你哦～"};
  return m[o.status]||"下一步看「我的订单」里的最新动态哦～"}
 function xmFmtOrder(d,files){var o=d.order||d;var L=[];
- L.push("查到啦，我刚真查了后台哦 (｡･ω･｡)ﾉ♡");
+ L.push("查到啦，已为你查询哦 (｡･ω･｡)ﾉ♡");
  L.push("订单号："+o.order_id);
  L.push("当前状态："+(o.status_label||o.status));
  if(o.subject)L.push("内容："+o.subject+(o.service_type?"（"+o.service_type+(o.tier?" · "+o.tier:"")+"）":""));
@@ -719,8 +719,8 @@ function xmQueryOrder(id){var tk="";try{tk=localStorage.getItem("bk_token")||""}
  return fetch(url,{headers:tk?{Authorization:"Bearer "+tk}:{}}).then(function(r){
   return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,d:d}})})
  .then(function(x){if(x.ok&&x.d&&x.d.ok)return xmFmtOrder(x.d,x.d.files);
-  if(x.d&&x.d.detail)return "唔，我真查了后台，这个订单号查不到哦 (´･ω･`)："+x.d.detail+"。你核对一下订单号有没有抄错，订单号是BK开头那串哦～";
-  return "唔，我真查了后台没查到这单哦 (´･ω･`)，核对一下订单号有没有抄错呀～"})
+  if(x.d&&x.d.detail)return "唔，已为你查询，这个订单号查不到哦 (´･ω･`)："+x.d.detail+"。你核对一下订单号有没有抄错，订单号是BK开头那串哦～";
+  return "唔，已为你查询，没查到这单哦 (´･ω･`)，核对一下订单号有没有抄错呀～"})
  .catch(function(){return "唔，我刚真查后台时网络没通，没查到就不乱说哦 (´･ω･`)。你稍后再发一次订单号，我马上再查呀～"})}
 function send(q){q=(q||input.value).trim();if(!q)return;add(q,true);input.value="";var oid=xmOrderId(q);if(oid){add("收到订单号啦，我现在就去后台真查，稍等我一下下哦～",false);xmQueryOrder(oid).then(function(t){add(t,false)});return}if(xmWantOrder(q)){add("把 BK 开头的订单号发我呀，我马上真查状态、报价和付款进度哦～",false);return}setTimeout(function(){add(answer(q),false)},350)}
 CHIPS.forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=function(){send(c)};chips.appendChild(b)});
@@ -870,7 +870,7 @@ document.getElementById("passSave").onclick=function(){
 if(api())call("GET","/api/reviews").then(function(x){
   if(x.ok&&x.d.reviews&&x.d.reviews.length){
     document.getElementById("reviewList").innerHTML=x.d.reviews.map(function(r){
-      return "<article class='sample'><h3>"+esc(r.service_type||"服务")+" · "+"★".repeat(r.rating)+"</h3><p>"+esc(r.text)+"</p></article>"}).join("");}
+      return "<article class='sample'><h3>"+esc(r.service_type||"服务")+" · "+"★".repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))+"</h3><p>"+esc(r.text)+"</p></article>"}).join("");}
 }).catch(function(){});
 /* 付款单验签：带 sig 时服务端验过才显示收款码 */
 (function(){
@@ -946,7 +946,7 @@ document.getElementById("adminReviews").onclick=function(){
     if(!x.ok){box.textContent="令牌不对。";return}
     x.d.reviews.forEach(function(r){
       var div=document.createElement("article");div.className="sample";
-      div.innerHTML="<h3>"+esc(r.order_id)+" · "+r.rating+"分"+(r.approved?"（已展示）":"")+"</h3><p>"+esc(r.text)+"</p>";
+      div.innerHTML="<h3>"+esc(r.order_id)+" · "+(Number(r.rating)||0)+"分"+(r.approved?"（已展示）":"")+"</h3><p>"+esc(r.text)+"</p>";
       if(!r.approved){var b=document.createElement("button");b.className="btn btn-s";b.textContent="审核展示";
         b.onclick=function(){call("POST","/api/admin/reviews/"+r.review_id+"/approve",{},adminHeaders())
           .then(function(y){b.textContent=y.ok?"已展示":"失败"});};div.appendChild(b);}
