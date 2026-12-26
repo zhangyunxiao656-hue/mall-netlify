@@ -383,7 +383,17 @@ nav a{font-size:13.5px!important;min-height:42px!important;white-space:nowrap}
 </style>
 <style id="forum-single-v6">.backbar{display:flex;align-items:center;gap:12px;margin:4px 0 14px}.backbar h2{margin:0;font-size:18px}.backbtn{background:none;border:1px solid rgba(230,200,135,.35);color:#e6c887;border-radius:999px;padding:7px 16px;font-size:14px;cursor:pointer;min-height:38px}#view-compose #postFold>summary{display:none}#view-thread .thread-box{margin:0}</style>
 <style id="forum-plus-v7">#view-thread .card{position:sticky;bottom:0;background:#14101d!important;z-index:5}body.single .fab{display:none!important}#threadTitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}.draft-note{color:#9a917f;font-size:12px;margin-top:6px}</style>
-</head>
+<style id="reply-bar-v8">
+#view-thread .reply-card{position:sticky;bottom:0;z-index:20;margin:12px -4px 0;padding:10px;background:rgba(16,13,24,.96);backdrop-filter:blur(14px);border:1px solid rgba(230,200,135,.22);border-radius:20px}
+#view-thread .reply-card h2{display:none}
+#view-thread .reply-row{display:flex;align-items:flex-end;gap:8px}
+#view-thread .reply-row textarea{flex:1;min-height:42px!important;max-height:110px;border-radius:21px;padding:11px 15px;resize:none}
+#view-thread .reply-send{flex:none;height:42px;padding:0 18px;border:0;border-radius:21px;background:linear-gradient(135deg,#e6c887,#c9a45c);color:#191307;font-weight:800}
+#view-thread .reply-comp{margin-top:6px}
+#view-thread .reply-comp .toolbar{gap:6px}
+#view-thread .reply-comp .tool{padding:5px 10px;font-size:12px;border-radius:999px;min-height:30px}
+.fab{z-index:60!important;bottom:calc(92px + env(safe-area-inset-bottom))!important}
+</style></head>
 <body>
 <nav><div class="nav-in"><a class="brand" href="./">宝库<b>接单</b></a><a href="./">首页</a><a href="services">服务</a><a href="forum" aria-current="page">论坛</a><a href="order">订单</a><a href="chat">客服</a></div></nav>
 <main class="wrap">
@@ -1009,11 +1019,7 @@ function openThread(id,scroll){
   box.dataset.open='1';$('threadTitle').textContent=v.d.post.title||'帖子';history.replaceState(null,'','forum?post='+encodeURIComponent(id));
   var floors=[floorHtml(v.d.post,1,true,v.d.post.best_reply_id,v.d.post.author_id)].concat(v.d.replies.map(function(r,i){return floorHtml(r,i+2,false,v.d.post.best_reply_id,v.d.post.author_id)}));
   box.innerHTML='<div class="toolbar"><button class="tool" data-act="onlyop" type="button">只看楼主</button></div><div class="floors">'+floors.join('')+'</div>'+
-   '<div class="card" style="margin-top:12px"><h2>回复盖楼</h2>'+
-   '<textarea maxlength="2000" placeholder="回复" style="min-height:64px"></textarea>'+
-   '<div class="reply-comp"></div>'+
-   '<button class="btn sm" data-act="reply" type="button" style="margin-top:12px">发送回复</button>'+
-   '<p class="msg" role="status"></p></div>';
+   '<div class="card reply-card"><div class="reply-row"><textarea maxlength="2000" placeholder="说点什么…" rows="1"></textarea><button class="reply-send" data-act="reply" type="button">发送</button></div><div class="reply-comp"></div><p class="msg" role="status"></p></div>';
   var ta=box.querySelector('textarea'),comp=makeComposer(box.querySelector('.reply-comp'),ta);
   box.querySelector('[data-act="onlyop"]').onclick=function(){
    var on=this.dataset.on==='1';this.dataset.on=on?'':'1';this.textContent=on?'只看楼主':'看全部楼层';
@@ -1618,7 +1624,7 @@ window.baokuPostStatus=function(pid,st){var t='';try{t=(JSON.parse(localStorage.
 })();
 </script>
 <button class="fab" id="fabPost" type="button" aria-label="发新帖">＋</button>
-<script>document.getElementById("fabPost").onclick=function(){openSingle("compose");setTimeout(function(){document.getElementById("pTitle").focus()},150)};</script>
+<script>document.getElementById("fabPost").addEventListener("click",function(){try{openSingle("compose")}catch(e){document.querySelectorAll("section[id^=view-]").forEach(function(x){x.hidden=x.id!=="view-compose"});document.body.classList.add("single");window.scrollTo(0,0)}var f=document.getElementById("postFold");if(f)f.open=true;setTimeout(function(){var t=document.getElementById("pTitle");if(t)t.focus()},200)});</script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})})}</script>
 <script>
 (function(){var t=document.getElementById("pTitle"),x=document.getElementById("pText");
