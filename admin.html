@@ -28,7 +28,7 @@ button.pri{background:#e6c887;color:#191307;border-color:#e6c887}button:disabled
 .hint{color:#9a917f;font-size:13px}.err{color:#ff9d8a}
 @media(max-width:720px){.row>*{flex:1 1 auto}.row button{flex:1 1 40%}}
 </style></head><body><div class="wrap">
-<h1>宝库管理台</h1><p class="sub">订单 · 报价 · 核到账发密钥 · 改状态 · 传文件 · 导出 · 评价审核</p>
+<h1>宝库管理台</h1><p class="sub">订单 · 报价 · 核到账发密钥 · 改状态 · 传文件 · 导出 · 评价审核 · 投诉</p>
 
 <section class="card" id="loginBox"><h2>令牌登录</h2>
 <div class="row"><input id="token" type="password" placeholder="后台令牌" autocomplete="off" style="flex:2">
@@ -45,6 +45,7 @@ button.pri{background:#e6c887;color:#191307;border-color:#e6c887}button:disabled
 <button id="logout" type="button">退出</button></div>
 <p class="hint" id="listMsg"></p><div id="list"></div></section>
 
+<section class="card"><h2>客户投诉</h2><div class="row"><button id="cmpLoad" type="button">加载投诉</button></div><div id="cmps"><p class="hint">点加载投诉查看。</p></div></section>
 <section class="card"><h2>评价审核</h2>
 <div class="row"><button id="revLoad" type="button">加载评价</button></div>
 <div id="revs"><p class="hint">点加载评价查看待审与已审。</p></div></section>
@@ -169,5 +170,11 @@ $("revLoad").onclick=function(){
         .then(function(y){if(y.ok)$("revLoad").click();else{b.disabled=false;alert(y.d.detail||"审核失败")}})};
       $("revs").appendChild(d);});
   })};
+$("cmpLoad").onclick=function(){call("GET","/api/admin/complaints").then(function(x){
+ if(!x.ok){$("cmps").innerHTML="<p class='err'>投诉加载失败。</p>";return}
+ var rows=x.d.complaints||[];$("cmps").innerHTML=rows.length?"":"<p class='hint'>暂无投诉。</p>";
+ rows.forEach(function(r){var d=document.createElement("div");d.className="ord";
+ d.textContent=(r.complaint_id||r.review_id)+" · "+(r.category||"")+" · 订单 "+(r.complaint_order_id||"无")+" · "+(r.contact||"")+" · 诉求 "+(r.want||"")+"\n"+(r.text||"")+"\n"+(r.createdAt||"");
+ d.style.whiteSpace="pre-wrap";$("cmps").appendChild(d)});})};
 if(token){$("token").value=token;load()}
 </script></body></html>
