@@ -3,163 +3,694 @@
 <head>
 <meta charset="utf-8">
 <script>/* clean-url-20261226 */if(/\.html$/.test(location.pathname)){location.replace(location.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'')+location.search+location.hash);}</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>交流论坛｜宝库接单</title>
-<meta name="description" content="宝库交流论坛：大论坛全站交流，学校版块同校交流，同网局域版块同校园网交流；每位用户挂学校名。">
+<title>交流论坛吧｜宝库接单</title>
+<meta name="description" content="宝库交流论坛：大论坛全站交流，学校版块同校交流，同网局域同校园网交流；学校强认证，挂校名发帖，可发表情包、语音，建群、私聊。">
 <meta name="theme-color" content="#0a0910">
 <meta name="color-scheme" content="only dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2224%22%20fill%3D%22%230a0910%22%2F%3E%3Cpath%20d%3D%22M18%2082V42a32%2032%200%200%201%2064%200v40H68V42a18%2018%200%200%200-36%200v40Z%22%20fill%3D%22%23e6c887%22%2F%3E%3Cpath%20d%3D%22M50%2038l11%2014-11%2014-11-14Z%22%20fill%3D%22%23fff7e6%22%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2224%22%20fill%3D%22%230a0910%22%2F%3E%3Cpath%20d%3D%22M18%2082V42a32%2032%200%200%201%2064%200v40H68V42a18%2018%200%200%200-36%200v40Z%22%20fill%3D%22%23e6c887%22%2F%3E%3C/svg%3E">
 <style>
-*{box-sizing:border-box}body{margin:0;color:#f5efe4;background:radial-gradient(1100px 600px at 85% -10%,#2a2140 0,transparent 55%),radial-gradient(900px 500px at 0 20%,#1d1830 0,transparent 50%),#0a0910;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;line-height:1.75}
-a{color:#e6c887;text-decoration:none}.wrap{max-width:920px;margin:0 auto;padding:0 20px 72px}
-nav{position:sticky;top:0;z-index:10;background:#0a0910;border-bottom:1px solid rgba(230,200,135,.16)}
-.nav-in{max-width:920px;margin:0 auto;padding:10px 20px;display:flex;gap:16px;align-items:center;overflow-x:auto;scrollbar-width:none}
-.brand{font-size:20px;font-weight:700;color:#f5efe4;margin-right:auto;white-space:nowrap}.brand b{color:#e6c887}
-nav a{color:#cfc4ab;font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}nav a[aria-current]{color:#e6c887;font-weight:700}
-.hero{padding:44px 0 6px}.kicker{color:#c9a45c;letter-spacing:.32em;font-size:12px}
-h1{font-size:clamp(30px,6vw,44px);margin:10px 0}.lede{color:#b8ad94;margin:0}
-.card{background:rgba(255,255,255,.045);border:1px solid rgba(230,200,135,.18);border-radius:20px;padding:22px 24px;margin:16px 0}
-h2{font-size:21px;margin:0 0 10px;color:#fff7e6}label{display:block;font-size:14px;color:#cfc4ab;margin:14px 0 6px}
-input,textarea,select{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(230,200,135,.28);border-radius:12px;color:#f5efe4;padding:12px 14px;font:inherit}
-textarea{min-height:96px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.btn{display:inline-block;margin-top:16px;background:linear-gradient(135deg,#e6c887,#c9a45c);color:#191307;font-weight:700;border:0;border-radius:999px;padding:12px 26px;font:inherit;cursor:pointer;min-height:44px}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 4px}
-.tab{background:transparent;color:#cfc4ab;border:1px solid rgba(230,200,135,.4);border-radius:999px;padding:10px 20px;font:inherit;cursor:pointer;min-height:44px}
-.tab[aria-selected="true"]{background:linear-gradient(135deg,#e6c887,#c9a45c);color:#191307;font-weight:700}
-.tab small{display:block;font-size:12px;opacity:.8}
-.post{background:rgba(255,255,255,.045);border:1px solid rgba(230,200,135,.18);border-radius:18px;padding:18px 20px;margin:14px 0}
-.post h3{margin:6px 0;color:#fff7e6;font-size:18px}.post p{color:#d8cfb8;margin:6px 0;white-space:pre-wrap;word-break:break-word}
-.meta{font-size:13px;color:#9a917f;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.badge{display:inline-block;background:rgba(230,200,135,.14);border:1px solid rgba(230,200,135,.45);color:#e6c887;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:700}
-.cat{color:#c9a45c}.who{color:#fff7e6;font-weight:700}
-.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:transparent;border:1px solid rgba(230,200,135,.4);color:#e6c887;border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-size:13.5px;min-height:40px}
-.reply{border-top:1px solid rgba(230,200,135,.14);padding:12px 0 2px;margin-top:12px}
-.msg{min-height:1.6em;color:#7fd8b4;font-size:14px}.mut{color:#9a917f;font-size:14px}
-footer{border-top:1px solid rgba(230,200,135,.16);margin-top:44px;padding-top:22px;color:#9a917f;font-size:14px}
-.foot-links{display:flex;gap:18px;flex-wrap:wrap}
-@media(max-width:640px){.row{grid-template-columns:1fr}.card{padding:18px}}
+*{box-sizing:border-box}body{margin:0;color:#f5efe4;background:radial-gradient(1100px 600px at 85% -10%,#2a2140 0,transparent 55%),radial-gradient(900px 500px at 0 20%,#1d1830 0,transparent 50%),#0a0910;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;line-height:1.65}
+a{color:#e6c887;text-decoration:none}
+nav{position:sticky;top:0;z-index:20;background:rgba(10,9,16,.96);border-bottom:1px solid rgba(230,200,135,.16)}
+.nav-in{max-width:1060px;margin:0 auto;padding:8px 16px;display:flex;gap:14px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.brand{font-size:19px;font-weight:800;color:#f5efe4;margin-right:auto;white-space:nowrap}.brand b{color:#e6c887}
+nav a{color:#cfc4ab;font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;min-height:40px}
+nav a[aria-current]{color:#e6c887;font-weight:700}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 80px}
+/* 吧头 tieba-style board header */
+.ba-head{display:flex;gap:16px;align-items:center;padding:26px 0 18px;border-bottom:1px solid rgba(230,200,135,.16)}
+.ba-logo{width:72px;height:72px;flex:0 0 72px;border-radius:18px;display:grid;place-items:center;font-size:34px;font-weight:900;color:#191307;background:linear-gradient(135deg,#f0d9a0,#c9a45c);box-shadow:0 8px 24px rgba(201,164,92,.25)}
+.ba-head h1{font-size:clamp(24px,5vw,34px);margin:0;line-height:1.25}
+.ba-head h1 small{font-size:14px;color:#c9a45c;font-weight:700;margin-left:8px}
+.ba-stats{color:#b8ad94;font-size:13.5px;margin-top:4px}.ba-stats b{color:#e6c887}
+.ba-desc{color:#9a917f;font-size:13.5px;margin:2px 0 0}
+/* main tabs */
+.mtabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.mtab{background:rgba(255,255,255,.04);color:#cfc4ab;border:1px solid rgba(230,200,135,.35);border-radius:12px 12px 0 0;border-bottom:0;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;min-height:44px;position:relative}
+.mtab[aria-selected="true"]{background:linear-gradient(135deg,#e6c887,#c9a45c);color:#191307}
+.dot{display:inline-block;min-width:18px;height:18px;line-height:18px;text-align:center;border-radius:999px;background:#e0564b;color:#fff;font-size:11px;padding:0 5px;margin-left:6px;vertical-align:2px}
+.panel{border:1px solid rgba(230,200,135,.2);border-radius:0 16px 16px 16px;background:rgba(255,255,255,.028);padding:16px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+.card{background:rgba(255,255,255,.045);border:1px solid rgba(230,200,135,.18);border-radius:16px;padding:16px 18px;margin:0 0 14px}
+.card h2{font-size:17px;margin:0 0 10px;color:#fff7e6}
+.card h2 .more{float:right;font-size:12.5px;color:#9a917f;font-weight:400}
+label{display:block;font-size:13.5px;color:#cfc4ab;margin:12px 0 5px}
+input,textarea,select{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(230,200,135,.28);border-radius:10px;color:#f5efe4;padding:11px 13px;font:inherit}
+textarea{min-height:84px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,#e6c887,#c9a45c);color:#191307;font-weight:800;border:0;border-radius:999px;padding:10px 24px;font:inherit;cursor:pointer;min-height:44px}
+.btn:disabled{opacity:.55}.btn.ghost{background:transparent;color:#e6c887;border:1px solid rgba(230,200,135,.5)}
+.btn.sm{padding:6px 16px;min-height:38px;font-size:14px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 10px}
+.pill{background:transparent;color:#cfc4ab;border:1px solid rgba(230,200,135,.4);border-radius:999px;padding:7px 16px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+.pill[aria-selected="true"]{background:linear-gradient(135deg,#e6c887,#c9a45c);color:#191307;font-weight:800}
+.searchbar{display:flex;gap:8px;margin:0 0 12px}.searchbar input{flex:1}
+.mut{color:#9a917f;font-size:13.5px}.msg{min-height:1.5em;color:#7fd8b4;font-size:14px;margin:8px 0 0}
+.msg.err{color:#ff9d8a}
+/* thread list rows */
+.thread-row{display:flex;gap:12px;padding:14px 6px;border-bottom:1px solid rgba(230,200,135,.12);cursor:pointer}
+.thread-row:hover{background:rgba(230,200,135,.045)}
+.reply-n{flex:0 0 52px;height:52px;border-radius:12px;background:rgba(230,200,135,.1);border:1px solid rgba(230,200,135,.3);display:grid;place-items:center;text-align:center}
+.reply-n b{font-size:17px;color:#e6c887;line-height:1.1}.reply-n span{font-size:10.5px;color:#9a917f}
+.tr-main{min-width:0;flex:1}
+.tr-title{font-size:16.5px;font-weight:700;color:#fff7e6;margin:0;word-break:break-word}
+.tr-ex{color:#b8ad94;font-size:13.5px;margin:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{font-size:12.5px;color:#9a917f;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:3px;background:rgba(230,200,135,.13);border:1px solid rgba(230,200,135,.45);color:#e6c887;border-radius:999px;padding:0 9px;font-size:12px;font-weight:700;line-height:1.9}
+.badge.unv{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.2);color:#9a917f}
+.tag{display:inline-block;border-radius:6px;padding:0 7px;font-size:11.5px;font-weight:800;line-height:1.8;vertical-align:2px;margin-right:6px}
+.tag.hot{background:#e0564b;color:#fff}.tag.top{background:#c9a45c;color:#191307}.tag.cat{background:rgba(127,216,180,.15);color:#7fd8b4;border:1px solid rgba(127,216,180,.4)}
+.who{color:#fff7e6;font-weight:700}
+/* floors */
+.floors{margin:6px 0 4px;border:1px solid rgba(230,200,135,.18);border-radius:14px;overflow:hidden}
+.floor{display:grid;grid-template-columns:132px minmax(0,1fr);border-top:1px solid rgba(230,200,135,.12);background:rgba(255,255,255,.02)}
+.floor:first-child{border-top:0}
+.f-author{padding:14px 10px;text-align:center;border-right:1px solid rgba(230,200,135,.12);background:rgba(230,200,135,.04)}
+.avatar{width:52px;height:52px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;font-size:21px;font-weight:900;color:#191307;background:linear-gradient(135deg,#f0d9a0,#c9a45c)}
+.f-author .nm{font-weight:800;color:#fff7e6;font-size:14px;word-break:break-all}
+.f-author .lv{font-size:11.5px;color:#c9a45c;margin-top:3px}
+.f-body{padding:14px 16px;min-width:0}
+.f-body p{margin:0 0 8px;color:#e8dfca;white-space:pre-wrap;word-break:break-word}
+.f-foot{font-size:12px;color:#9a917f;display:flex;gap:10px;flex-wrap:wrap}
+.sticker-big{font-size:58px;line-height:1.25;display:block}
+audio.voice{width:min(280px,100%);height:38px;display:block;margin:4px 0}
+/* composer toolbar */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.tool{background:rgba(255,255,255,.05);border:1px solid rgba(230,200,135,.4);color:#e6c887;border-radius:999px;padding:7px 15px;font:inherit;font-size:13.5px;cursor:pointer;min-height:40px}
+.tool.rec{background:#e0564b;color:#fff;border-color:#e0564b}
+.picker{display:none;margin-top:10px;background:rgba(0,0,0,.25);border:1px solid rgba(230,200,135,.22);border-radius:14px;padding:12px}
+.picker.open{display:block}
+.emoji-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:4px}
+.emoji-grid button{background:none;border:0;font-size:23px;cursor:pointer;border-radius:10px;min-height:44px}
+.emoji-grid button:hover{background:rgba(230,200,135,.14)}
+.sticker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.sticker-grid button{background:rgba(255,255,255,.04);border:1px solid rgba(230,200,135,.25);border-radius:14px;cursor:pointer;padding:10px 4px 6px;color:#cfc4ab;font:inherit;font-size:12px;min-height:76px}
+.sticker-grid button span{display:block;font-size:36px;line-height:1.2}
+.sticker-grid button.sel{border-color:#e6c887;background:rgba(230,200,135,.16);color:#e6c887;font-weight:800}
+.attach{display:none;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.attach.show{display:flex}
+.attach .chip{display:inline-flex;gap:8px;align-items:center;background:rgba(230,200,135,.12);border:1px solid rgba(230,200,135,.45);border-radius:999px;padding:5px 8px 5px 14px;font-size:13.5px}
+.attach .chip button{background:none;border:0;color:#ff9d8a;font:inherit;cursor:pointer;min-height:32px;min-width:32px}
+/* sidebar */
+.chips{display:flex;flex-direction:column;gap:2px}
+.school-row{display:flex;justify-content:space-between;gap:8px;padding:8px 8px;border-radius:10px;cursor:pointer;background:none;border:0;color:#e8dfca;font:inherit;text-align:left;width:100%;min-height:44px;align-items:center}
+.school-row:hover{background:rgba(230,200,135,.08)}
+.school-row .n{color:#9a917f;font-size:12.5px;white-space:nowrap}
+.rank{color:#c9a45c;font-weight:900;margin-right:8px}
+.hot-row{display:block;padding:8px;border-radius:10px;color:#e8dfca;font-size:14px}
+.hot-row:hover{background:rgba(230,200,135,.08)}
+/* groups & dm */
+.list-row{display:flex;gap:12px;align-items:center;padding:13px 6px;border-bottom:1px solid rgba(230,200,135,.12)}
+.list-row .grow{flex:1;min-width:0}
+.list-row h3{margin:0;font-size:16px;color:#fff7e6}
+.chat-box{border:1px solid rgba(230,200,135,.2);border-radius:16px;padding:14px;background:rgba(0,0,0,.18);max-height:480px;overflow-y:auto}
+.bubble-row{display:flex;gap:10px;margin:12px 0}
+.bubble-row.mine{flex-direction:row-reverse}
+.bubble{max-width:78%;background:rgba(255,255,255,.06);border:1px solid rgba(230,200,135,.2);border-radius:16px;padding:9px 13px}
+.bubble-row.mine .bubble{background:rgba(230,200,135,.16);border-color:rgba(230,200,135,.5)}
+.bubble p{margin:0;white-space:pre-wrap;word-break:break-word}
+.bubble .meta{margin-bottom:3px}
+.mini-av{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#191307;background:linear-gradient(135deg,#f0d9a0,#c9a45c)}
+/* verify */
+.id-banner{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1px solid rgba(230,200,135,.4);background:rgba(230,200,135,.08);border-radius:16px;padding:14px 16px;margin:14px 0 0}
+.id-banner .grow{flex:1;min-width:200px}
+.id-banner b{color:#fff7e6}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.step{background:rgba(255,255,255,.04);border:1px solid rgba(230,200,135,.18);border-radius:14px;padding:14px}
+.step b{color:#e6c887}
+footer{border-top:1px solid rgba(230,200,135,.16);margin-top:40px;padding-top:20px;color:#9a917f;font-size:13.5px}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+ .row{grid-template-columns:1fr}.panel{padding:12px}.card{padding:14px}
+ .ba-logo{width:56px;height:56px;flex-basis:56px;font-size:27px}
+ .floor{grid-template-columns:minmax(0,1fr)}
+ .f-author{display:flex;gap:10px;align-items:center;text-align:left;border-right:0;border-bottom:1px solid rgba(230,200,135,.12);padding:10px 14px}
+ .avatar{width:40px;height:40px;margin:0;font-size:17px;flex:0 0 40px}
+ .mtab{padding:9px 13px;font-size:14.5px}
+ .reply-n{flex-basis:46px;height:46px}
+}
 </style>
 <link rel="canonical" href="https://baoku.cc.cd/forum">
 </head>
 <body>
 <nav><div class="nav-in"><a class="brand" href="./">宝库<b>接单</b></a><a href="./">首页</a><a href="services">服务</a><a href="forum" aria-current="page">交流论坛</a><a href="order">我的订单</a><a href="chat">客服小墨</a></div></nav>
 <main class="wrap">
-<header class="hero"><div class="kicker">FORUM</div><h1>交流论坛</h1>
-<p class="lede">大论坛全站交流；学校版块只看同校；同网局域版块按校园网自动分组，同网才能看。每位用户都挂学校名。</p></header>
+<header class="ba-head">
+<div class="ba-logo" aria-hidden="true">论</div>
+<div><h1>交流论坛吧<small>学校认证制</small></h1>
+<p class="ba-stats" id="baStats">帖子 <b>…</b> · 学校 <b>…</b> · 群 <b>…</b></p>
+<p class="ba-desc">大论坛全站交流，学校版块同校交流，同网局域同校园网交流。挂校名先过学校认证，贴吧式盖楼，天涯式版块。</p></div>
+</header>
 
-<section class="card"><h2>我的身份</h2>
-<div class="row"><div><label for="fNick">昵称</label><input id="fNick" maxlength="24" placeholder="例如 小明"></div>
-<div><label for="fSchool">学校名（挂在帖子旁）</label><input id="fSchool" maxlength="60" placeholder="例如 XX大学 / XX中学"></div></div>
-<p class="mut" id="lanInfo">正在识别你的校园网分组…</p></section>
+<div class="id-banner" id="idBanner"><div class="grow" id="idText">正在确认你的学校认证状态…</div>
+<button class="btn sm" id="idGo" type="button">学校认证</button></div>
 
-<div class="tabs" role="tablist">
-<button class="tab" data-scope="all" aria-selected="true">大论坛<small>所有学校一起交流</small></button>
-<button class="tab" data-scope="school" aria-selected="false">学校版块<small>只看同校帖子</small></button>
-<button class="tab" data-scope="lan" aria-selected="false">同网局域<small>同校园网才能看</small></button>
+<div class="mtabs" role="tablist">
+<button class="mtab" data-view="hall" aria-selected="true" type="button">帖子大厅</button>
+<button class="mtab" data-view="groups" aria-selected="false" type="button">群聊</button>
+<button class="mtab" data-view="dm" aria-selected="false" type="button">私聊<span class="dot" id="dmDot" hidden>0</span></button>
+<button class="mtab" data-view="verify" aria-selected="false" type="button">学校认证</button>
 </div>
-<p class="mut" id="scopeHint"></p>
-<div class="row"><input id="fQ" placeholder="搜帖子、学校、昵称"><button class="btn" id="fSearch" type="button" style="margin-top:0">搜索</button></div>
 
-<section class="card"><h2>学校榜</h2><div class="chips" id="schoolChips"><span class="mut">加载中…</span></div></section>
-
+<section class="panel" id="view-hall">
+<div class="grid"><div>
+<div class="pills" role="tablist" id="boardPills">
+<button class="pill" data-scope="all" aria-selected="true" type="button">大论坛</button>
+<button class="pill" data-scope="school" aria-selected="false" type="button">学校版块</button>
+<button class="pill" data-scope="lan" aria-selected="false" type="button">同网局域</button>
+</div>
+<p class="mut" id="scopeHint" style="margin:0 0 10px"></p>
+<div class="searchbar"><input id="fQ" placeholder="搜帖子、学校、昵称" aria-label="搜索"><button class="btn ghost sm" id="fSearch" type="button">搜索</button></div>
 <div id="postList"><p class="mut">加载帖子中…</p></div>
 
-<section class="card"><h2>发帖</h2>
+<section class="card" style="margin-top:18px"><h2>发新帖</h2>
 <div class="row"><div><label for="pScope">发到哪个版块</label><select id="pScope">
 <option value="all">大论坛（所有人可见）</option><option value="school">学校版块（同校可见）</option><option value="lan">同网局域（同校园网可见）</option></select></div>
 <div><label for="pCat">分类</label><select id="pCat"><option>交流</option><option>学习</option><option>校园</option><option>求助</option><option>活动</option><option>闲聊</option></select></div></div>
-<label for="pTitle">标题</label><input id="pTitle" maxlength="80" placeholder="一句话说清主题">
-<label for="pText">内容</label><textarea id="pText" maxlength="3000" placeholder="想和大家聊什么"></textarea>
+<label for="pTitle">标题</label><input id="pTitle" maxlength="80" placeholder="一句话说清主题，贴吧式标题党也别太过">
+<label for="pText">内容</label><textarea id="pText" maxlength="3000" placeholder="想和大家聊什么，可配表情、表情包、语音"></textarea>
+<div id="postComposer"></div>
 <input id="pHp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-<button class="btn" id="pBtn" type="button">发布</button>
+<button class="btn" id="pBtn" type="button" style="margin-top:14px">发布帖子</button>
 <p class="msg" id="pMsg" role="status"></p></section>
+</div>
+<aside>
+<section class="card"><h2>学校榜<span class="more">点学校进版块</span></h2><div class="chips" id="schoolChips"><span class="mut">加载中…</span></div></section>
+<section class="card"><h2>热帖榜</h2><div id="hotList"><span class="mut">加载中…</span></div></section>
+<section class="card"><h2>版规</h2><p class="mut" style="margin:0">学校名必须认证后才挂，冒充学校发不了帖。友善交流，不发广告、代考、刷单等违规内容，违规帖管理员直接隐藏。</p></section>
+</aside></div>
+</section>
 
-<footer><div class="foot-links"><a href="./">首页</a><a href="services">服务</a><a href="forum">交流论坛</a><a href="help">帮助中心</a><a href="complaint">投诉</a><a href="privacy">隐私说明</a></div><p>宝库接单 · 论坛发言请友善交流，不发广告与违规内容。</p></footer>
+<section class="panel" id="view-groups" hidden>
+<div class="grid"><div>
+<section class="card"><h2>建群</h2>
+<div class="row"><div><label for="gName">群名</label><input id="gName" maxlength="40" placeholder="例如 高数互助群 / 宿舍夜话"></div>
+<div><label for="gIntro">群介绍</label><input id="gIntro" maxlength="200" placeholder="这个群聊什么"></div></div>
+<button class="btn sm" id="gCreate" type="button" style="margin-top:14px">创建群聊</button>
+<p class="msg" id="gMsg" role="status"></p></section>
+<section class="card"><h2>全部群聊</h2><div id="groupList"><p class="mut">加载中…</p></div></section>
+</div>
+<aside><section class="card"><h2>群聊说明</h2><p class="mut" style="margin:0">建群、加群都要先过学校认证，群里每人挂认证校名。群消息支持文字、表情包、语音，只有群成员能看。</p></section></aside>
+</div>
+<section class="card" id="groupChat" hidden><h2 id="groupChatTitle">群聊</h2>
+<div class="chat-box" id="groupMsgs"></div>
+<label for="gmText">发消息</label><textarea id="gmText" maxlength="2000" placeholder="在群里说一句" style="min-height:64px"></textarea>
+<div id="groupComposer"></div>
+<button class="btn sm" id="gmSend" type="button" style="margin-top:12px">发送</button>
+<p class="msg" id="gmMsg" role="status"></p></section>
+</section>
+
+<section class="panel" id="view-dm" hidden>
+<div class="grid"><div>
+<section class="card"><h2>我的私聊</h2><div id="dmList"><p class="mut">加载中…</p></div></section>
+<section class="card" id="dmChat" hidden><h2 id="dmChatTitle">私聊</h2>
+<div class="chat-box" id="dmMsgs"></div>
+<label for="dmText">发私聊</label><textarea id="dmText" maxlength="2000" placeholder="悄悄说一句" style="min-height:64px"></textarea>
+<div id="dmComposer"></div>
+<button class="btn sm" id="dmSend" type="button" style="margin-top:12px">发送私聊</button>
+<p class="msg" id="dmMsg" role="status"></p></section>
+</div>
+<aside><section class="card"><h2>找人私聊<span class="more">已认证用户</span></h2><div id="userList"><p class="mut">加载中…</p></div></section></aside>
+</div>
+</section>
+
+<section class="panel" id="view-verify" hidden>
+<section class="card"><h2>学校强认证</h2>
+<p class="mut" style="margin-top:0">随便写个学校名用不了。认证通过后校名锁定在你账号上，发帖、回帖、建群、私聊都自动挂这个校名，改不了、冒充不了。未认证只能看帖，不能发帖。</p>
+<div class="steps">
+<div class="step"><b>路径一 · 校园邮箱（自动通过）</b><p class="mut">用 .edu.cn / .edu / .ac.cn 结尾的校园邮箱收验证码，证明邮箱是你本人的，验码即通过。</p></div>
+<div class="step"><b>路径二 · 学生证（人工审核）</b><p class="mut">填学校全称和学号，只存哈希和尾 4 位，管理员核对后通过或驳回，审核中不能发帖。</p></div>
+<div class="step"><b>认证后</b><p class="mut">帖子旁显示校名加认证标记，能进学校版块发帖、建群加群、私聊其他已认证用户。</p></div>
+</div>
+<p class="msg" id="vStatus" role="status"></p>
+<div class="pills" id="vMethodPills">
+<button class="pill" data-method="edu" aria-selected="true" type="button">校园邮箱验证码</button>
+<button class="pill" data-method="card" aria-selected="false" type="button">学生证人工审核</button>
+</div>
+<div id="vEdu">
+<div class="row"><div><label for="vNick1">昵称</label><input id="vNick1" maxlength="24" placeholder="论坛里显示的名字"></div>
+<div><label for="vSchool1">学校全称</label><input id="vSchool1" maxlength="60" placeholder="例如 XX大学 / XX中学"></div></div>
+<label for="vEmail">校园邮箱</label><input id="vEmail" type="email" maxlength="200" placeholder="例如 xiaoming@xx.edu.cn">
+<div class="row"><div><label for="vCode">验证码</label><input id="vCode" inputmode="numeric" maxlength="8" placeholder="邮箱里的 6 位码"></div>
+<div style="display:flex;align-items:flex-end;gap:8px"><button class="btn ghost sm" id="vSendCode" type="button">发送验证码</button>
+<button class="btn sm" id="vConfirm" type="button">验码认证</button></div></div>
+</div>
+<div id="vCard" hidden>
+<div class="row"><div><label for="vNick2">昵称</label><input id="vNick2" maxlength="24" placeholder="论坛里显示的名字"></div>
+<div><label for="vSchool2">学校全称</label><input id="vSchool2" maxlength="60" placeholder="例如 XX大学 / XX中学"></div></div>
+<label for="vCardNo">学生证 / 学号</label><input id="vCardNo" maxlength="40" placeholder="只存哈希和尾4位，不存明文">
+<label for="vNote">补充说明（可选）</label><input id="vNote" maxlength="300" placeholder="例如 2024级计算机学院">
+<button class="btn sm" id="vApply" type="button" style="margin-top:14px">提交人工审核</button>
+</div>
+<p class="msg" id="vMsg" role="status"></p>
+</section>
+</section>
+
+<footer><div class="foot-links"><a href="./">首页</a><a href="services">服务</a><a href="forum">交流论坛</a><a href="help">帮助中心</a><a href="complaint">投诉</a><a href="privacy">隐私说明</a></div>
+<p>宝库接单 · 论坛发言请友善交流，不发广告与违规内容。</p></footer>
 </main>
 <script src="config.js"></script>
 <script>
 (function(){
+'use strict';
 var API=((window.SHOP_CONFIG||{}).API_BASE||'').replace(/\/$/,'');
-var scope='all', nickEl=document.getElementById('fNick'), schoolEl=document.getElementById('fSchool');
-try{var prof=JSON.parse(localStorage.getItem('bk_forum_profile')||'{}');nickEl.value=prof.nickname||'';schoolEl.value=prof.school||'';}catch(e){}
-function saveProf(){try{localStorage.setItem('bk_forum_profile',JSON.stringify({nickname:nickEl.value.trim(),school:schoolEl.value.trim()}))}catch(e){}}
-nickEl.onchange=saveProf;schoolEl.onchange=function(){saveProf();if(scope==='school')load();};
+var STICKERS={laugh:['😂','笑死'],cry:['😭','哭了'],love:['😍','心动'],cool:['😎','酷'],think:['🤔','思考'],ok:['👌','OK'],good:['👍','赞'],clap:['👏','鼓掌'],fire:['🔥','火了'],heart:['❤️','爱心'],doge:['🐶','狗头'],cat:['🐱','猫猫'],party:['🎉','庆祝'],study:['📚','学习'],coffee:['☕','咖啡'],sleep:['😴','困了'],wow:['😮','哇'],angry:['😡','生气'],shy:['🥺','委屈'],salute:['🫡','致敬']};
+var EMOJIS='😀 😁 😂 🤣 😊 😍 😘 😎 🤔 😴 😭 😡 🥺 😮 🙄 😏 👍 👎 👏 🙏 💪 🔥 ❤️ 💔 🎉 🎂 ☕ 🍺 🐶 🐱 🌹 ⭐ 🌙 ☀️ 📚 ✏️ 💯 ✅ ❌ ❓ ❗ 💤 🚀'.split(' ');
+var scope='all', viewSchool='', curGroup=null, curPeer=null, allPosts=[];
+var identity=null;
+try{identity=JSON.parse(localStorage.getItem('bk_forum_identity')||'null')}catch(e){}
+function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function when(t){try{return new Date(t).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
-function meta(p){return '<div class="meta"><span class="who">'+esc(p.nickname)+'</span><span class="badge">'+esc(p.school)+'</span><span class="cat">'+esc(p.category||'交流')+'</span><span>'+when(p.createdAt)+'</span></div>'}
-var hints={all:'大论坛：所有学校的用户都在这里，帖子旁挂着各自学校名。',school:'学校版块：只显示和你同校的帖子，先在上面填好学校名。',lan:'同网局域：按校园网出口自动分组，只有和你在同一校园网的人能看到这里的帖子。'};
-function load(){
- document.getElementById('scopeHint').textContent=hints[scope];
- var list=document.getElementById('postList');list.innerHTML='<p class="mut">加载帖子中…</p>';
- var q=document.getElementById('fQ').value.trim();
- var url=API+'/api/forum/posts?scope='+scope+'&school='+encodeURIComponent(schoolEl.value.trim())+'&q='+encodeURIComponent(q);
- fetch(url).then(function(r){return r.json()}).then(function(d){
-  if(!d.ok||!d.posts.length){list.innerHTML='<p class="mut">'+(scope==='school'&&!schoolEl.value.trim()?'先填学校名，才能看同校版块。':'这里还没有帖子，来发第一帖。')+'</p>';return}
-  list.innerHTML=d.posts.map(function(p){
-   return '<article class="post" data-id="'+esc(p.post_id)+'">'+meta(p)+'<h3>'+esc(p.title)+'</h3><p>'+esc(p.text)+'</p>'+
-   '<button class="chip" data-act="open">回复（'+p.reply_count+'）</button><div class="thread"></div></article>'}).join('');
+function headers(){var h={'Content-Type':'application/json'};if(identity&&identity.token)h['X-Forum-Token']=identity.token;return h}
+function api(method,path,body){
+ return fetch(API+path,{method:method,headers:headers(),body:body?JSON.stringify(body):undefined})
+  .then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,status:r.status,d:d}})});
+}
+function saveIdentity(v){identity=v;try{localStorage.setItem('bk_forum_identity',JSON.stringify(v))}catch(e){}renderIdentity()}
+function verified(){return identity&&identity.status==='approved'}
+function badge(p){
+ if(p.verified)return '<span class="badge">✓ '+esc(p.school)+'</span>';
+ return '<span class="badge unv">'+esc(p.school||'未认证')+'</span>';
+}
+function contentHtml(p){
+ var h='';
+ if(p.text)h+='<p>'+esc(p.text)+'</p>';
+ if(p.sticker&&STICKERS[p.sticker])h+='<span class="sticker-big" title="'+esc(STICKERS[p.sticker][1])+'">'+STICKERS[p.sticker][0]+'</span>';
+ if(p.voice_data)h+='<audio class="voice" controls preload="none" src="'+esc(p.voice_data)+'"></audio><span class="mut">语音 '+(p.voice_dur||'')+' 秒</span>';
+ return h||'<p class="mut">（无内容）</p>';
+}
+/* ---------- composer: emoji + sticker pack + voice ---------- */
+function makeComposer(mount,textarea){
+ var state={sticker:null,voice_data:null,voice_dur:null};
+ mount.innerHTML='<div class="toolbar">'+
+  '<button class="tool" data-t="emoji" type="button">😀 表情</button>'+
+  '<button class="tool" data-t="sticker" type="button">🎭 表情包</button>'+
+  '<button class="tool" data-t="voice" type="button">🎙 语音</button>'+
+  '<span class="mut" data-role="hint"></span></div>'+
+  '<div class="picker" data-p="emoji"><div class="emoji-grid">'+
+   EMOJIS.map(function(e){return '<button type="button" data-emoji="'+e+'">'+e+'</button>'}).join('')+'</div></div>'+
+  '<div class="picker" data-p="sticker"><div class="sticker-grid">'+
+   Object.keys(STICKERS).map(function(k){return '<button type="button" data-sticker="'+k+'"><span>'+STICKERS[k][0]+'</span>'+STICKERS[k][1]+'</button>'}).join('')+'</div></div>'+
+  '<div class="attach" data-role="attach"></div>';
+ var hint=mount.querySelector('[data-role="hint"]'),attach=mount.querySelector('[data-role="attach"]');
+ function renderAttach(){
+  var parts=[];
+  if(state.sticker)parts.push('<span class="chip">表情包 '+STICKERS[state.sticker][0]+' '+STICKERS[state.sticker][1]+'<button type="button" data-clear="sticker" aria-label="去掉表情包">✕</button></span>');
+  if(state.voice_data)parts.push('<span class="chip">语音 '+state.voice_dur+' 秒<button type="button" data-clear="voice" aria-label="去掉语音">✕</button></span>');
+  attach.innerHTML=parts.join('');attach.className='attach'+(parts.length?' show':'');
+  attach.querySelectorAll('[data-clear]').forEach(function(b){b.onclick=function(){
+   if(b.dataset.clear==='sticker'){state.sticker=null;mount.querySelectorAll('[data-sticker]').forEach(function(x){x.classList.remove('sel')})}
+   else{state.voice_data=null;state.voice_dur=null}
+   renderAttach();}});
+ }
+ mount.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){
+  var t=b.dataset.t;
+  if(t==='voice'){toggleRecord(b);return}
+  mount.querySelectorAll('.picker').forEach(function(p){p.classList.toggle('open',p.dataset.p===t&&!p.classList.contains('open'))});
+ }});
+ mount.querySelectorAll('[data-emoji]').forEach(function(b){b.onclick=function(){
+  textarea.value+=b.dataset.emoji;textarea.focus();}});
+ mount.querySelectorAll('[data-sticker]').forEach(function(b){b.onclick=function(){
+  var k=b.dataset.sticker;
+  state.sticker=state.sticker===k?null:k;
+  mount.querySelectorAll('[data-sticker]').forEach(function(x){x.classList.toggle('sel',x.dataset.sticker===state.sticker)});
+  renderAttach();}});
+ var rec=null,chunks=[],recStart=0,recTimer=null;
+ function toggleRecord(btn){
+  if(rec&&rec.state==='recording'){rec.stop();return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){hint.textContent='这个浏览器不支持录音，换 Chrome 或 Safari 新版试试。';return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+   var mime=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].filter(function(m){
+    try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}})[0]||'';
+   rec=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);chunks=[];recStart=Date.now();
+   rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
+   rec.onstop=function(){
+    clearInterval(recTimer);btn.classList.remove('rec');btn.textContent='🎙 语音';
+    stream.getTracks().forEach(function(t){t.stop()});
+    var dur=Math.max(1,Math.round((Date.now()-recStart)/1000));
+    var blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'});
+    if(blob.size>650000){hint.textContent='语音太长了，控制在 60 秒内。';return}
+    var rd=new FileReader();
+    rd.onload=function(){state.voice_data=String(rd.result);state.voice_dur=Math.min(60,dur);hint.textContent='';renderAttach()};
+    rd.readAsDataURL(blob);};
+   rec.start();btn.classList.add('rec');
+   var tick=function(){var s=Math.round((Date.now()-recStart)/1000);btn.textContent='⏹ 停止 '+s+'s';
+    if(s>=60&&rec.state==='recording')rec.stop()};
+   tick();recTimer=setInterval(tick,500);
+  }).catch(function(){hint.textContent='没拿到麦克风权限，允许后再录。'});
+ }
+ return {state:state,reset:function(){state.sticker=null;state.voice_data=null;state.voice_dur=null;
+  mount.querySelectorAll('[data-sticker]').forEach(function(x){x.classList.remove('sel')});renderAttach()}};
+}
+var postComp=makeComposer($('postComposer'),$('pText'));
+var groupComp=makeComposer($('groupComposer'),$('gmText'));
+var dmComp=makeComposer($('dmComposer'),$('dmText'));
+function msgBody(text,comp){var b={text:text.trim()};
+ if(comp.state.sticker)b.sticker=comp.state.sticker;
+ if(comp.state.voice_data){b.voice_data=comp.state.voice_data;b.voice_dur=comp.state.voice_dur}
+ return b}
+function needVerify(msgEl){
+ if(verified())return false;
+ msgEl.textContent=identity&&identity.status==='pending'?'学校认证审核中，通过后才能发。':'先完成学校认证才能发，点上面「学校认证」。';
+ msgEl.className='msg err';switchView('verify');return true;
+}
+/* ---------- identity / verification ---------- */
+function renderIdentity(){
+ var t=$('idText');
+ if(verified())t.innerHTML='<b>'+esc(identity.nickname)+'</b> <span class="badge">✓ '+esc(identity.school)+'</span> <span class="mut">已认证，发帖自动挂校名</span>';
+ else if(identity&&identity.status==='pending')t.innerHTML='<b>'+esc(identity.nickname)+'</b> <span class="mut">学校认证审核中（'+esc(identity.school)+'），通过后才能发帖</span>';
+ else if(identity&&identity.status==='rejected')t.innerHTML='<span class="mut">学校认证未通过，请重新提交。</span>';
+ else t.innerHTML='<b>还没认证学校</b> <span class="mut">随便写学校名用不了，先认证才能发帖、建群、私聊</span>';
+ $('vStatus').textContent=verified()?('当前身份：'+identity.nickname+' · '+identity.school+'（已认证）')
+  :identity&&identity.status==='pending'?'当前状态：审核中，通过后这里自动更新。':'';
+ $('vStatus').className='msg';
+}
+function refreshIdentity(){
+ if(!identity||!identity.token){renderIdentity();return Promise.resolve()}
+ return api('GET','/api/forum/verify/status').then(function(v){
+  if(v.ok){identity.status=v.d.status;identity.nickname=v.d.nickname;identity.school=v.d.school;
+   identity.verify_id=v.d.verify_id;saveIdentity(identity)}
+  renderIdentity();
+ }).catch(renderIdentity);
+}
+$('idGo').onclick=function(){switchView('verify')};
+$('vMethodPills').querySelectorAll('[data-method]').forEach(function(b){b.onclick=function(){
+ $('vMethodPills').querySelectorAll('[data-method]').forEach(function(x){x.setAttribute('aria-selected','false')});
+ b.setAttribute('aria-selected','true');
+ $('vEdu').hidden=b.dataset.method!=='edu';$('vCard').hidden=b.dataset.method!=='card';}});
+function vSay(t,err){$('vMsg').textContent=t;$('vMsg').className='msg'+(err?' err':'')}
+$('vSendCode').onclick=function(){
+ var nick=$('vNick1').value.trim(),school=$('vSchool1').value.trim(),email=$('vEmail').value.trim();
+ if(!nick||!school||!email){vSay('昵称、学校全称、校园邮箱都要填。',1);return}
+ this.disabled=true;vSay('发送中…');
+ api('POST','/api/forum/verify/start',{nickname:nick,school:school,edu_email:email}).then(function(v){
+  $('vSendCode').disabled=false;vSay(v.d.detail||(v.ok?'验证码已发送':'发送失败'),!v.ok);
+ }).catch(function(){$('vSendCode').disabled=false;vSay('网络不通，发送失败。',1)});};
+$('vConfirm').onclick=function(){
+ var nick=$('vNick1').value.trim(),school=$('vSchool1').value.trim(),email=$('vEmail').value.trim(),code=$('vCode').value.trim();
+ if(!nick||!school||!email||!code){vSay('把昵称、学校、邮箱、验证码都填上。',1);return}
+ this.disabled=true;vSay('认证中…');
+ api('POST','/api/forum/verify/confirm',{nickname:nick,school:school,edu_email:email,code:code}).then(function(v){
+  $('vConfirm').disabled=false;
+  if(v.ok){saveIdentity({token:v.d.verify_token,verify_id:v.d.verify_id,nickname:v.d.nickname,school:v.d.school,status:'approved'});
+   vSay(v.d.detail);loadPosts();loadSchools();}
+  else vSay(v.d.detail||'认证失败',1);
+ }).catch(function(){$('vConfirm').disabled=false;vSay('网络不通，认证失败。',1)});};
+$('vApply').onclick=function(){
+ var nick=$('vNick2').value.trim(),school=$('vSchool2').value.trim(),card=$('vCardNo').value.trim();
+ if(!nick||!school||!card){vSay('昵称、学校全称、学号都要填。',1);return}
+ this.disabled=true;vSay('提交中…');
+ api('POST','/api/forum/verify/apply',{nickname:nick,school:school,card_no:card,note:$('vNote').value.trim()}).then(function(v){
+  $('vApply').disabled=false;
+  if(v.ok){saveIdentity({token:v.d.verify_token,verify_id:v.d.verify_id,nickname:v.d.nickname,school:v.d.school,status:'pending'});
+   vSay(v.d.detail+' 审核通过后刷新本页即可发帖。');}
+  else vSay(v.d.detail||'提交失败',1);
+ }).catch(function(){$('vApply').disabled=false;vSay('网络不通，提交失败。',1)});};
+
+/* ---------- views ---------- */
+function switchView(v){
+ document.querySelectorAll('.mtab').forEach(function(x){x.setAttribute('aria-selected',x.dataset.view===v?'true':'false')});
+ ['hall','groups','dm','verify'].forEach(function(k){$('view-'+k).hidden=k!==v});
+ if(v==='groups')loadGroups();
+ if(v==='dm'){loadDmList();loadUsers()}
+ if(v==='verify')refreshIdentity();
+}
+document.querySelectorAll('.mtab').forEach(function(b){b.onclick=function(){switchView(b.dataset.view)}});
+
+/* ---------- hall: boards, thread list, floors ---------- */
+var hints={all:'大论坛：所有学校都在这里盖楼，帖子旁挂各自认证校名。',
+ school:'学校版块：只看同校帖子。发帖自动发到你认证的学校，冒充不了。',
+ lan:'同网局域：按校园网出口自动分组，只有同校园网能看。'};
+function setScope(s){
+ scope=s;
+ $('boardPills').querySelectorAll('[data-scope]').forEach(function(x){x.setAttribute('aria-selected',x.dataset.scope===s?'true':'false')});
+ $('pScope').value=s;loadPosts();
+}
+$('boardPills').querySelectorAll('[data-scope]').forEach(function(b){b.onclick=function(){
+ if(b.dataset.scope==='school')viewSchool=verified()?identity.school:viewSchool;
+ setScope(b.dataset.scope);}});
+$('fSearch').onclick=loadPosts;
+$('fQ').addEventListener('keydown',function(e){if(e.key==='Enter')loadPosts()});
+function excerpt(p){
+ if(p.text)return p.text;
+ if(p.sticker&&STICKERS[p.sticker])return '[表情包 '+STICKERS[p.sticker][1]+']';
+ if(p.voice_data)return '[语音 '+(p.voice_dur||'')+' 秒]';
+ return '';
+}
+function loadPosts(){
+ $('scopeHint').textContent=hints[scope]+(scope==='school'&&viewSchool?' 当前看：'+viewSchool+'。':'');
+ var list=$('postList');list.innerHTML='<p class="mut">加载帖子中…</p>';
+ var school=scope==='school'?(viewSchool||(verified()?identity.school:'')):'';
+ var url='/api/forum/posts?scope='+scope+'&school='+encodeURIComponent(school)+'&q='+encodeURIComponent($('fQ').value.trim());
+ api('GET',url).then(function(v){
+  if(!v.ok||!v.d.posts.length){
+   list.innerHTML='<p class="mut">'+(scope==='school'&&!school?'先完成学校认证，或点右侧学校榜进某个学校版块看。':'这里还没有帖子，来发第一帖盖楼。')+'</p>';
+   renderHot([]);return}
+  allPosts=v.d.posts;renderHot(allPosts);
+  list.innerHTML=allPosts.map(function(p){
+   return '<article class="thread-row" data-id="'+esc(p.post_id)+'">'+
+    '<div class="reply-n"><div><b>'+p.reply_count+'</b><br><span>回复</span></div></div>'+
+    '<div class="tr-main"><p class="tr-title">'+(p.hot?'<span class="tag hot">热</span>':'')+
+     '<span class="tag cat">'+esc(p.category||'交流')+'</span>'+esc(p.title)+'</p>'+
+    '<p class="tr-ex">'+esc(excerpt(p))+'</p>'+
+    '<div class="meta"><span class="who">'+esc(p.nickname)+'</span>'+badge(p)+
+     '<span>'+when(p.createdAt)+'</span><span>👁 '+(p.views||0)+'</span></div></div></article>'+
+    '<div class="thread-box" data-box="'+esc(p.post_id)+'"></div>'}).join('');
  }).catch(function(){list.innerHTML='<p class="mut">网络不通，稍后再刷新。</p>'});
 }
-document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){
- document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected','false')});
- t.setAttribute('aria-selected','true');scope=t.dataset.scope;
- document.getElementById('pScope').value=scope;load();}});
-document.getElementById('fSearch').onclick=load;
-document.getElementById('postList').addEventListener('click',function(e){
- var btn=e.target.closest('[data-act="open"]');if(!btn)return;
- var art=btn.closest('.post'),box=art.querySelector('.thread'),id=art.dataset.id;
- if(box.dataset.open){box.innerHTML='';box.dataset.open='';return}
- box.innerHTML='<p class="mut">加载回复中…</p>';
- fetch(API+'/api/forum/posts/'+encodeURIComponent(id)).then(function(r){return r.json()}).then(function(d){
-  if(!d.ok){box.innerHTML='<p class="mut">'+esc(d.detail||'打不开')+'</p>';return}
+function renderHot(posts){
+ var hot=posts.slice().sort(function(a,b){return b.reply_count-a.reply_count}).slice(0,6);
+ $('hotList').innerHTML=hot.length?hot.map(function(p,i){
+  return '<a class="hot-row" href="#" data-hot="'+esc(p.post_id)+'"><span class="rank">'+(i+1)+'</span>'+esc(p.title)+
+   ' <span class="mut">('+p.reply_count+' 回复)</span></a>'}).join('')
+  :'<span class="mut">暂无热帖。</span>';
+ $('hotList').querySelectorAll('[data-hot]').forEach(function(a){a.onclick=function(e){
+  e.preventDefault();openThread(a.dataset.hot,true)}});
+}
+function floorHtml(p,floorNo,isOp){
+ return '<div class="floor"><div class="f-author"><div class="avatar">'+esc((p.nickname||'?')[0])+'</div>'+
+  '<div><div class="nm">'+esc(p.nickname)+'</div><div style="margin-top:4px">'+badge(p)+'</div>'+
+  '<div class="lv">'+(isOp?'楼主':'吧友')+(p.verified?' · 已认证':'')+'</div></div></div>'+
+  '<div class="f-body">'+contentHtml(p)+
+  '<div class="f-foot"><span>'+floorNo+' 楼</span><span>'+when(p.createdAt)+'</span>'+
+  (p.author_id&&verified()&&identity.verify_id!==p.author_id?'<a href="#" data-dm="'+esc(p.author_id)+'" data-nick="'+esc(p.nickname)+'">私聊他</a>':'')+
+  '</div></div></div>';
+}
+function openThread(id,scroll){
+ var box=document.querySelector('[data-box="'+CSS.escape(id)+'"]');
+ if(!box){if(scroll)window.scrollTo({top:0,behavior:'smooth'});return}
+ if(box.dataset.open&&!scroll){box.innerHTML='';box.dataset.open='';return}
+ if(box.dataset.open&&scroll){box.scrollIntoView({behavior:'smooth',block:'start'});return}
+ box.innerHTML='<p class="mut">加载楼层中…</p>';
+ api('GET','/api/forum/posts/'+encodeURIComponent(id)).then(function(v){
+  if(!v.ok){box.innerHTML='<p class="mut">'+esc(v.d.detail||'打不开')+'</p>';return}
   box.dataset.open='1';
-  box.innerHTML=d.replies.map(function(r){return '<div class="reply">'+meta(r)+'<p>'+esc(r.text)+'</p></div>'}).join('')+
-   '<label>回复</label><textarea maxlength="2000" placeholder="写回复"></textarea>'+
-   '<button class="btn" data-act="reply">发送回复</button><p class="msg"></p>';
+  var floors=[floorHtml(v.d.post,1,true)].concat(v.d.replies.map(function(r,i){return floorHtml(r,i+2,false)}));
+  box.innerHTML='<div class="floors">'+floors.join('')+'</div>'+
+   '<div class="card" style="margin-top:12px"><h2>回复盖楼</h2>'+
+   '<textarea maxlength="2000" placeholder="写回复，可配表情、表情包、语音" style="min-height:64px"></textarea>'+
+   '<div class="reply-comp"></div>'+
+   '<button class="btn sm" data-act="reply" type="button" style="margin-top:12px">发送回复</button>'+
+   '<p class="msg" role="status"></p></div>';
+  var ta=box.querySelector('textarea'),comp=makeComposer(box.querySelector('.reply-comp'),ta);
+  box.querySelectorAll('[data-dm]').forEach(function(a){a.onclick=function(e){
+   e.preventDefault();openDm(a.dataset.dm,a.dataset.nick)}});
   box.querySelector('[data-act="reply"]').onclick=function(){
-   var ta=box.querySelector('textarea'),msg=box.querySelector('.msg');
-   if(!nickEl.value.trim()||!schoolEl.value.trim()){msg.textContent='先在上面填昵称和学校名。';return}
-   fetch(API+'/api/forum/posts/'+encodeURIComponent(id)+'/replies',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({nickname:nickEl.value.trim(),school:schoolEl.value.trim(),text:ta.value.trim()})})
-   .then(function(r){return r.json().then(function(x){return{ok:r.ok,x:x}})})
-   .then(function(v){if(v.ok){box.dataset.open='';btn.click()}else msg.textContent=v.x.detail||'回复没成功'})
-   .catch(function(){msg.textContent='网络不通，回复没成功'});};
+   var msg=box.querySelector('.msg');
+   if(needVerify(msg))return;
+   var body=msgBody(ta.value,comp);
+   if(!body.text&&!body.sticker&&!body.voice_data){msg.textContent='写点内容，或发表情包/语音。';msg.className='msg err';return}
+   this.disabled=true;msg.textContent='发送中…';msg.className='msg';
+   api('POST','/api/forum/posts/'+encodeURIComponent(id)+'/replies',body).then(function(r){
+    if(r.ok){box.dataset.open='';openThread(id);loadPostsKeep(id)}
+    else{box.querySelector('[data-act="reply"]').disabled=false;msg.textContent=r.d.detail||'回复没成功';msg.className='msg err'}
+   }).catch(function(){box.querySelector('[data-act="reply"]').disabled=false;msg.textContent='网络不通，回复没成功。';msg.className='msg err'});};
+  if(scroll)box.scrollIntoView({behavior:'smooth',block:'start'});
  }).catch(function(){box.innerHTML='<p class="mut">网络不通。</p>'});
+}
+function loadPostsKeep(){/* reply counts refresh on next board load; keep thread open */}
+$('postList').addEventListener('click',function(e){
+ var row=e.target.closest('.thread-row');if(!row)return;
+ openThread(row.dataset.id,false);
 });
-document.getElementById('pBtn').onclick=function(){
- var msg=document.getElementById('pMsg'),btn=this;
- if(document.getElementById('pHp').value)return;
- if(!nickEl.value.trim()||!schoolEl.value.trim()){msg.textContent='先填昵称和学校名。';return}
- saveProf();btn.disabled=true;msg.textContent='发布中…';
- fetch(API+'/api/forum/posts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-  nickname:nickEl.value.trim(),school:schoolEl.value.trim(),scope:document.getElementById('pScope').value,
-  category:document.getElementById('pCat').value,title:document.getElementById('pTitle').value.trim(),
-  text:document.getElementById('pText').value.trim()})})
- .then(function(r){return r.json().then(function(x){return{ok:r.ok,x:x}})})
- .then(function(v){btn.disabled=false;
-  if(v.ok){msg.textContent='已发布。';document.getElementById('pTitle').value='';document.getElementById('pText').value='';
-   scope=document.getElementById('pScope').value;
-   document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x.dataset.scope===scope?'true':'false')});
-   load();loadSchools();}
-  else msg.textContent=v.x.detail||'发布没成功'})
- .catch(function(){btn.disabled=false;msg.textContent='网络不通，发布没成功'});
-};
+$('pBtn').onclick=function(){
+ var msg=$('pMsg');
+ if($('pHp').value)return;
+ if(needVerify(msg))return;
+ var title=$('pTitle').value.trim();
+ if(title.length<2){msg.textContent='标题至少 2 个字。';msg.className='msg err';return}
+ var body=msgBody($('pText').value,postComp);
+ if(!body.text&&!body.sticker&&!body.voice_data){msg.textContent='写点内容，或发表情包/语音。';msg.className='msg err';return}
+ body.title=title;body.scope=$('pScope').value;body.category=$('pCat').value;
+ this.disabled=true;msg.textContent='发布中…';msg.className='msg';
+ api('POST','/api/forum/posts',body).then(function(v){
+  $('pBtn').disabled=false;
+  if(v.ok){msg.textContent='已发布，挂着 '+identity.school+'。';
+   $('pTitle').value='';$('pText').value='';postComp.reset();
+   if(body.scope==='school')viewSchool=identity.school;
+   setScope(body.scope);loadSchools();loadStats();}
+  else{msg.textContent=v.d.detail||'发布没成功';msg.className='msg err';
+   if(v.d.need_verify)switchView('verify')}
+ }).catch(function(){$('pBtn').disabled=false;msg.textContent='网络不通，发布没成功。';msg.className='msg err'});};
 function loadSchools(){
- fetch(API+'/api/forum/schools').then(function(r){return r.json()}).then(function(d){
-  var box=document.getElementById('schoolChips');
-  if(!d.ok||!d.schools.length){box.innerHTML='<span class="mut">还没有学校入驻，发帖后你的学校会出现在这里。</span>';return}
-  box.innerHTML=d.schools.map(function(s){return '<button class="chip" data-school="'+esc(s.school)+'">'+esc(s.school)+' · '+s.posts+'帖 · '+s.users+'人</button>'}).join('');
+ api('GET','/api/forum/schools').then(function(v){
+  var box=$('schoolChips');
+  if(!v.ok||!v.d.schools.length){box.innerHTML='<span class="mut">还没有学校入驻，认证发帖后你的学校会出现在这里。</span>';return}
+  box.innerHTML=v.d.schools.map(function(s,i){
+   return '<button class="school-row" data-school="'+esc(s.school)+'" type="button"><span><span class="rank">'+(i+1)+'</span>'+esc(s.school)+'</span><span class="n">'+s.posts+' 帖 · '+s.users+' 人</span></button>'}).join('');
   box.querySelectorAll('[data-school]').forEach(function(c){c.onclick=function(){
-   schoolEl.value=c.dataset.school;saveProf();scope='school';
-   document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x.dataset.scope==='school'?'true':'false')});
-   document.getElementById('pScope').value='school';load();}});
+   viewSchool=c.dataset.school;setScope('school');window.scrollTo({top:0,behavior:'smooth'})}});
  }).catch(function(){});
 }
-fetch(API+'/api/forum/me').then(function(r){return r.json()}).then(function(d){
- if(d.ok)document.getElementById('lanInfo').textContent='你的同网局域分组：'+d.lan_id+'（同校园网自动同组，不显示你的IP）· 本组已有 '+d.lan_posts+' 帖';
-}).catch(function(){document.getElementById('lanInfo').textContent='同网局域分组识别中，刷新可重试。'});
-load();loadSchools();
+function loadStats(){
+ Promise.all([api('GET','/api/forum/posts?scope=all&limit=100'),api('GET','/api/forum/schools'),api('GET','/api/forum/groups')])
+ .then(function(rs){
+  var posts=rs[0].ok?rs[0].d.posts.length:0,schools=rs[1].ok?rs[1].d.schools.length:0,groups=rs[2].ok?rs[2].d.groups.length:0;
+  $('baStats').innerHTML='大论坛帖子 <b>'+posts+'</b> · 入驻学校 <b>'+schools+'</b> · 群聊 <b>'+groups+'</b>';
+ }).catch(function(){});
+}
+/* ---------- groups ---------- */
+function bubbleHtml(m,mine){
+ return '<div class="bubble-row'+(mine?' mine':'')+'"><div class="mini-av">'+esc((m.nickname||'?')[0])+'</div>'+
+  '<div class="bubble"><div class="meta"><span class="who">'+esc(m.nickname)+'</span>'+badge(m)+
+  '<span>'+when(m.createdAt)+'</span></div>'+contentHtml(m)+'</div></div>';
+}
+function loadGroups(){
+ var list=$('groupList');list.innerHTML='<p class="mut">加载中…</p>';
+ api('GET','/api/forum/groups').then(function(v){
+  if(!v.ok||!v.d.groups.length){list.innerHTML='<p class="mut">还没有群，来建第一个。</p>';return}
+  list.innerHTML=v.d.groups.map(function(g){
+   return '<div class="list-row"><div class="mini-av">'+esc((g.name||'群')[0])+'</div><div class="grow">'+
+    '<h3>'+esc(g.name)+'</h3><div class="meta"><span class="who">'+esc(g.owner)+'</span>'+
+    '<span class="badge">✓ '+esc(g.school)+'</span><span>'+g.member_count+' 人 · '+g.msg_count+' 条消息</span></div>'+
+    (g.intro?'<div class="mut">'+esc(g.intro)+'</div>':'')+'</div>'+
+    (g.joined?'<button class="btn sm" data-open-group="'+esc(g.group_id)+'" data-name="'+esc(g.name)+'" type="button">进群聊</button>'
+             :'<button class="btn ghost sm" data-join-group="'+esc(g.group_id)+'" data-name="'+esc(g.name)+'" type="button">加入</button>')+
+    '</div>'}).join('');
+  list.querySelectorAll('[data-join-group]').forEach(function(b){b.onclick=function(){
+   if(needVerify($('gMsg')))return;
+   b.disabled=true;
+   api('POST','/api/forum/groups/'+encodeURIComponent(b.dataset.joinGroup)+'/join',{}).then(function(r){
+    if(r.ok){loadGroups();openGroup(b.dataset.joinGroup,b.dataset.name)}
+    else{b.disabled=false;$('gMsg').textContent=r.d.detail||'加入失败';$('gMsg').className='msg err'}
+   }).catch(function(){b.disabled=false});}});
+  list.querySelectorAll('[data-open-group]').forEach(function(b){b.onclick=function(){
+   openGroup(b.dataset.openGroup,b.dataset.name)}});
+ }).catch(function(){list.innerHTML='<p class="mut">网络不通。</p>'});
+}
+$('gCreate').onclick=function(){
+ var msg=$('gMsg');
+ if(needVerify(msg))return;
+ var name=$('gName').value.trim();
+ if(name.length<2){msg.textContent='群名至少 2 个字。';msg.className='msg err';return}
+ this.disabled=true;msg.textContent='创建中…';msg.className='msg';
+ api('POST','/api/forum/groups',{name:name,intro:$('gIntro').value.trim()}).then(function(v){
+  $('gCreate').disabled=false;
+  if(v.ok){msg.textContent='群已建好。';$('gName').value='';$('gIntro').value='';
+   loadGroups();loadStats();openGroup(v.d.group.group_id,v.d.group.name)}
+  else{msg.textContent=v.d.detail||'建群失败';msg.className='msg err'}
+ }).catch(function(){$('gCreate').disabled=false;msg.textContent='网络不通，建群失败。';msg.className='msg err'});};
+function openGroup(gid,name){
+ curGroup=gid;$('groupChat').hidden=false;$('groupChatTitle').textContent='群聊 · '+name;
+ $('groupMsgs').innerHTML='<p class="mut">加载消息中…</p>';
+ api('GET','/api/forum/groups/'+encodeURIComponent(gid)+'/messages').then(function(v){
+  if(!v.ok){$('groupMsgs').innerHTML='<p class="mut">'+esc(v.d.detail||'打不开')+'</p>';return}
+  $('groupChatTitle').textContent='群聊 · '+v.d.group.name+'（'+v.d.group.member_count+' 人）';
+  $('groupMsgs').innerHTML=v.d.messages.length?v.d.messages.map(function(m){
+   return bubbleHtml(m,identity&&m.author_id===identity.verify_id)}).join('')
+   :'<p class="mut">群里还没人说话，来发第一条。</p>';
+  $('groupMsgs').scrollTop=$('groupMsgs').scrollHeight;
+  $('groupChat').scrollIntoView({behavior:'smooth',block:'start'});
+ }).catch(function(){$('groupMsgs').innerHTML='<p class="mut">网络不通。</p>'});
+}
+$('gmSend').onclick=function(){
+ var msg=$('gmMsg');
+ if(!curGroup){msg.textContent='先选一个群。';msg.className='msg err';return}
+ if(needVerify(msg))return;
+ var body=msgBody($('gmText').value,groupComp);
+ if(!body.text&&!body.sticker&&!body.voice_data){msg.textContent='写点内容，或发表情包/语音。';msg.className='msg err';return}
+ this.disabled=true;msg.textContent='发送中…';msg.className='msg';
+ api('POST','/api/forum/groups/'+encodeURIComponent(curGroup)+'/messages',body).then(function(v){
+  $('gmSend').disabled=false;
+  if(v.ok){msg.textContent='';$('gmText').value='';groupComp.reset();openGroup(curGroup,'')}
+  else{msg.textContent=v.d.detail||'发送失败';msg.className='msg err'}
+ }).catch(function(){$('gmSend').disabled=false;msg.textContent='网络不通，发送失败。';msg.className='msg err'});};
+
+/* ---------- dm ---------- */
+function loadDmList(){
+ var list=$('dmList');
+ if(!verified()){list.innerHTML='<p class="mut">先完成学校认证才能私聊。</p>';return}
+ list.innerHTML='<p class="mut">加载中…</p>';
+ api('GET','/api/forum/dm').then(function(v){
+  var unread=0;
+  if(!v.ok||!v.d.conversations.length){list.innerHTML='<p class="mut">还没有私聊，从右侧找人聊，或在帖子里点「私聊他」。</p>'}
+  else list.innerHTML=v.d.conversations.map(function(c){
+   unread+=c.unread||0;
+   return '<div class="list-row"><div class="mini-av">'+esc((c.nickname||'?')[0])+'</div><div class="grow">'+
+    '<h3>'+esc(c.nickname)+(c.unread?' <span class="dot">'+c.unread+'</span>':'')+'</h3>'+
+    '<div class="meta"><span class="badge">✓ '+esc(c.school)+'</span><span>'+when(c.last_at)+'</span></div>'+
+    '<div class="mut">'+esc(c.last_text||'')+'</div></div>'+
+    '<button class="btn sm" data-dm-open="'+esc(c.peer_id)+'" data-nick="'+esc(c.nickname)+'" type="button">打开</button></div>'}).join('');
+  var dot=$('dmDot');dot.hidden=!unread;dot.textContent=unread;
+  list.querySelectorAll('[data-dm-open]').forEach(function(b){b.onclick=function(){openDm(b.dataset.dmOpen,b.dataset.nick)}});
+ }).catch(function(){list.innerHTML='<p class="mut">网络不通。</p>'});
+}
+function loadUsers(){
+ var list=$('userList');
+ api('GET','/api/forum/users').then(function(v){
+  if(!v.ok||!v.d.users.length){list.innerHTML='<p class="mut">还没有其他已认证用户。</p>';return}
+  list.innerHTML=v.d.users.map(function(u){
+   return '<div class="list-row"><div class="mini-av">'+esc((u.nickname||'?')[0])+'</div><div class="grow">'+
+    '<h3>'+esc(u.nickname)+'</h3><div class="meta"><span class="badge">✓ '+esc(u.school)+'</span></div></div>'+
+    '<button class="btn ghost sm" data-dm-open="'+esc(u.user_id)+'" data-nick="'+esc(u.nickname)+'" type="button">私聊</button></div>'}).join('');
+  list.querySelectorAll('[data-dm-open]').forEach(function(b){b.onclick=function(){openDm(b.dataset.dmOpen,b.dataset.nick)}});
+ }).catch(function(){list.innerHTML='<p class="mut">网络不通。</p>'});
+}
+function openDm(peerId,nick){
+ if(!verified()){switchView('verify');return}
+ switchView('dm');curPeer=peerId;
+ $('dmChat').hidden=false;$('dmChatTitle').textContent='私聊 · '+(nick||'');
+ $('dmMsgs').innerHTML='<p class="mut">加载中…</p>';
+ api('GET','/api/forum/dm/'+encodeURIComponent(peerId)).then(function(v){
+  if(!v.ok){$('dmMsgs').innerHTML='<p class="mut">'+esc(v.d.detail||'打不开')+'</p>';return}
+  $('dmChatTitle').innerHTML='私聊 · '+esc(v.d.peer.nickname)+' <span class="badge">✓ '+esc(v.d.peer.school)+'</span>';
+  $('dmMsgs').innerHTML=v.d.messages.length?v.d.messages.map(function(m){return bubbleHtml(m,m.mine)}).join('')
+   :'<p class="mut">还没聊过，来打个招呼。</p>';
+  $('dmMsgs').scrollTop=$('dmMsgs').scrollHeight;
+  loadDmList();
+ }).catch(function(){$('dmMsgs').innerHTML='<p class="mut">网络不通。</p>'});
+}
+$('dmSend').onclick=function(){
+ var msg=$('dmMsg');
+ if(!curPeer){msg.textContent='先选一个人。';msg.className='msg err';return}
+ if(needVerify(msg))return;
+ var body=msgBody($('dmText').value,dmComp);body.to_id=curPeer;
+ if(!body.text&&!body.sticker&&!body.voice_data){msg.textContent='写点内容，或发表情包/语音。';msg.className='msg err';return}
+ this.disabled=true;msg.textContent='发送中…';msg.className='msg';
+ api('POST','/api/forum/dm',body).then(function(v){
+  $('dmSend').disabled=false;
+  if(v.ok){msg.textContent='';$('dmText').value='';dmComp.reset();openDm(curPeer,'')}
+  else{msg.textContent=v.d.detail||'发送失败';msg.className='msg err'}
+ }).catch(function(){$('dmSend').disabled=false;msg.textContent='网络不通，发送失败。';msg.className='msg err'});};
+
+/* ---------- init ---------- */
+renderIdentity();
+refreshIdentity().then(function(){
+ if(verified())viewSchool=identity.school;
+ loadPosts();loadSchools();loadStats();
+ if(verified())loadDmList();
+ api('GET','/api/forum/me').then(function(v){
+  if(v.ok&&v.d.lan_posts!=null){
+   var el=document.createElement('p');el.className='mut';
+   el.textContent='你的同网局域分组 '+v.d.lan_id+'，本组 '+v.d.lan_posts+' 帖（不显示你的 IP）。';
+   $('scopeHint').after(el);}
+ }).catch(function(){});
+});
 })();
 </script></body></html>
