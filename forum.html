@@ -198,6 +198,7 @@ footer{border-top:1px solid rgba(230,200,135,.16);margin-top:40px;padding-top:20
 <option value="all">大论坛</option><option value="campus">校内</option></select></div>
 <div><label for="pCat">分类</label><select id="pCat"><option>交流</option><option>学习</option><option>校园</option><option>求助</option><option>活动</option><option>闲聊</option><option>考研保研</option><option>就业实习</option><option>二手</option><option>失物招领</option><option>拼车拼单</option><option>社团</option><option>树洞</option><option>课程</option></select></div></div>
 <label for="pTitle">标题</label><input id="pTitle" maxlength="80" placeholder="标题">
+<label for="pPrice">二手价格（元，可选）</label><input id="pPrice" type="number" min="0" max="100000" placeholder="二手帖填价格">
 <label for="pTags">标签（可选，空格分隔，最多3个）</label><input id="pTags" maxlength="60" placeholder="例如 高数 考研 宿舍">
 <label for="pPoll">投票选项（可选，每行一个，2-6个）</label><textarea id="pPoll" maxlength="300" placeholder="例如：食堂&#10;外卖" style="min-height:52px"></textarea>
 <label style="display:flex;gap:8px;align-items:center"><input id="pAnon" type="checkbox" style="width:auto">匿名发（树洞/表白墙，前台不显示昵称）</label>
@@ -209,6 +210,7 @@ footer{border-top:1px solid rgba(230,200,135,.16);margin-top:40px;padding-top:20
 </div>
 <aside>
 <section class="card"><h2>学校榜<span class="more">点学校进版块</span></h2><div class="chips" id="schoolChips"><span class="mut">加载中…</span></div></section>
+<section class="card"><h2>本周活动</h2><div id="activityList"><span class="mut">加载中…</span></div></section>
 <section class="card"><h2>今日十大</h2><div id="top10List"><span class="mut">加载中…</span></div></section>
 <section class="card"><h2>热帖榜</h2><div id="hotList"><span class="mut">加载中…</span></div></section>
 <section class="card"><h2>版规</h2><p class="mut" style="margin:0">友善交流，禁广告、代考、刷单。违规可举报。</p></section>
@@ -667,7 +669,7 @@ $('pBtn').onclick=function(){
  var body=msgBody($('pText').value,postComp);
  if(!body.text&&!body.sticker&&!body.sticker_img&&!body.voice_data){msg.textContent='写点内容，或发表情包/语音。';msg.className='msg err';return}
  body.poll_options=$('pPoll').value.split(/\n/).map(function(x){return x.trim()}).filter(Boolean).slice(0,6);
- body.anonymous=$('pAnon').checked;body.title=title;body.scope=$('pScope').value;body.category=$('pCat').value;body.tags=$('pTags').value.trim().split(/\s+/).filter(Boolean).slice(0,3);
+ body.price=Number($('pPrice').value)||null;body.anonymous=$('pAnon').checked;body.title=title;body.scope=$('pScope').value;body.category=$('pCat').value;body.tags=$('pTags').value.trim().split(/\s+/).filter(Boolean).slice(0,3);
  this.disabled=true;msg.textContent='发布中…';msg.className='msg';
  api('POST','/api/forum/posts',body).then(function(v){
   $('pBtn').disabled=false;
@@ -991,4 +993,13 @@ $('inviteRedeem').onclick=function(){if(needVerify($('inviteMsg')))return;
  setTimeout(function(){clearInterval(iv)},20000);})();
 
 })();
-</script><script>/* fusion-deeplink-20261226 */(function(){var v=new URLSearchParams(location.search).get('view')||location.hash.replace('#','');if(!v)return;var b=document.querySelector('.mtab[data-view="'+v+'"]');if(b)setTimeout(function(){b.click();},60);})();</script></body></html>
+</script><script>/* fusion-deeplink-20261226 */(function(){var v=new URLSearchParams(location.search).get('view')||location.hash.replace('#','');if(!v)return;var b=document.querySelector('.mtab[data-view="'+v+'"]');if(b)setTimeout(function(){b.click();},60);})();</script><script>
+(function(){function esc2(x){return String(x||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+fetch((((window.SHOP_CONFIG||{}).API_BASE)||'https://thorough-victory-production.up.railway.app')+'/api/forum/activities').then(function(r){return r.json()}).then(function(d){
+ var el=document.getElementById('activityList'); if(!el||!d.activities)return;
+ el.innerHTML=d.activities.map(function(a){return '<p style="margin:6px 0'+(a.is_today?';font-weight:700':'')+'">'+(a.is_today?'▶ ':'')+esc2(a.name)+' <span class="mut">'+esc2(a.desc)+'</span></p>'}).join('');
+}).catch(function(){var el=document.getElementById('activityList'); if(el)el.innerHTML='<span class="mut">活动加载失败</span>'});
+window.baokuPostStatus=function(pid,st){var t='';try{t=(JSON.parse(localStorage.getItem('bk_forum_identity')||'null')||{}).token||''}catch(e){};fetch((((window.SHOP_CONFIG||{}).API_BASE)||'https://thorough-victory-production.up.railway.app')+'/api/forum/posts/'+encodeURIComponent(pid)+'/status',{method:'POST',headers:{'Content-Type':'application/json','X-Forum-Token':t},body:JSON.stringify({status:st})}).then(function(r){return r.json()}).then(function(d){alert(d.ok?'状态已更新':'操作失败:'+(d.detail||'')); if(d.ok)location.reload()})};
+})();
+</script>
+</body></html>
