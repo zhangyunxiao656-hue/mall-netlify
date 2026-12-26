@@ -119,7 +119,7 @@ var matItems=[];
 function fmtSize(n){if(n<1024)return n+" B";if(n<1048576)return (n/1024).toFixed(1)+" KB";if(n<1073741824)return (n/1048576).toFixed(2)+" MB";return (n/1073741824).toFixed(2)+" GB"}
 function matBrief(){if(!matItems.length)return "无（未选文件，原件在网页提交）";return matItems.map(function(m,i){return (i+1)+". "+m.name+"（"+fmtSize(m.size)+"）"}).join("；")}
 function renderMats(){var ul=document.getElementById("matList");ul.innerHTML="";matItems.forEach(function(m){var li=document.createElement("li");li.textContent=m.name+" · "+fmtSize(m.size);ul.appendChild(li)});var tot=matItems.reduce(function(a,m){return a+m.size},0);document.getElementById("matMeta").textContent=matItems.length?("共 "+matItems.length+" 个文件，合计 "+fmtSize(tot)+"。仅清单在本机生成；原件按网页订单提示提交。"):"尚未选择文件。"}
-function depositCalc(){var v=parseFloat(document.getElementById("quoteAmt").value);var out=document.getElementById("depositOut");if(!(v>0)){out.textContent="填报价金额看定金。";return null}var d=Math.round(v*50)/100;var rest=Math.round((v-d)*100)/100;out.innerHTML="报价 ¥"+v.toFixed(2)+"：50% 定金 <b>¥"+d.toFixed(2)+"</b>，尾款 <b>¥"+rest.toFixed(2)+"</b>。试算仅供参考，实际金额以报价单为准。";return {quote:v,deposit:d,rest:rest}}
+function depositCalc(){var s=SERVICES[sel.selectedIndex];var tier=document.getElementById("tier").value;var mult=tier.indexOf("×2")>-1?2:(tier.indexOf("×1.5")>-1?1.5:1);var v=Math.round(s.price*mult*100)/100;var q=document.getElementById("quoteAmt");if(q)q.value=v;var d=Math.round(v*50)/100;var rest=Math.round((v-d)*100)/100;var out=document.getElementById("depositOut");if(out)out.innerHTML="自动报价 <b>¥"+v.toFixed(2)+"</b>（"+s.name+"起步价 ¥"+s.price+s.unit+" × 档位）：先付定金 <b>¥"+d.toFixed(2)+"</b>，验收后付尾款 <b>¥"+rest.toFixed(2)+"</b>。提交后本页直接出收款码付款。";return {quote:v,deposit:d,rest:rest}}
 function saveDraft(){try{var d={};DRAFT_FIELDS.forEach(function(id){d[id]=document.getElementById(id).value});d._mats=matItems;d._ts=Date.now();localStorage.setItem("baoku-draft2",JSON.stringify(d))}catch(e){}}
 function updProgress(){
   var done=0;
@@ -129,7 +129,7 @@ function updProgress(){
   if(document.getElementById("deadline").value)done++;
   var pct=Math.round(done/4*100);
   document.getElementById("formProgressBar").style.width=pct+"%";
-  document.getElementById("formProgressText").textContent=done>=4?"必填齐了，可以提交。先报价，不扣款。":"还差 "+(4-done)+" 项：科目、联系方式、需求20字、截止时间。草稿自动存本机。";
+  document.getElementById("formProgressText").textContent=done>=4?"必填齐了，点提交并付款，本页直接付款。":"还差 "+(4-done)+" 项：科目、联系方式、需求20字、截止时间。草稿自动存本机。";
 }
 function updCount(){document.getElementById("reqCount").textContent=reqEl.value.length;updProgress()}
 try{
@@ -145,7 +145,7 @@ document.getElementById("matFiles").addEventListener("change",function(){matItem
 document.getElementById("quoteAmt").addEventListener("input",depositCalc);
 document.getElementById("clearDraft").addEventListener("click",function(){matItems=[];document.getElementById("matFiles").value="";document.getElementById("tier").selectedIndex=0;document.getElementById("quoteAmt").value="";renderMats();depositCalc()});
 var dl=document.getElementById("deadline");dl.min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
-var STEPS=[["已下单","提交需求"],["核对需求","确认能做"],["确认报价","点头再付"],["扫码付款","认单发密钥"],["制作中","状态可查"],["交付核验","逐项检查"],["确认收货","满意收官"]];
+var STEPS=[["已下单","提交需求"],["自动报价","起步价×档位"],["本页付款","扫码认单"],["制作交付","预览验收"],["制作中","状态可查"],["交付核验","逐项检查"],["确认收货","满意收官"]];
 var flow=document.getElementById("flowSteps");
 STEPS.forEach(function(s,i){var e=document.createElement("div");e.className="fstep";e.innerHTML="<div class='n'>"+(i+1)+"</div><b>"+s[0]+"</b><p>"+s[1]+"</p>";flow.appendChild(e)});
 var submitted={};
@@ -202,11 +202,10 @@ document.getElementById("orderBtn").onclick=function(){
     if(!x.ok||!x.d.order_id){warn("提交失败："+(x.d.detail||"服务暂时不可用")+"。未生成订单号，可改好后重试。");return}
     submitted[key]=x.d.order_id;try{localStorage.setItem("bk_last_order",x.d.order_id)}catch(e){}try{localStorage.removeItem("baoku-draft");localStorage.removeItem("baoku-draft2")}catch(e){}
     box.style.background="#0e2a1e";box.style.color="#b9f2d4";box.style.borderColor="#12b981";
-    box.innerHTML="订单号：<b>"+esc(x.d.order_id)+"</b><br>服务："+esc(s.name)+"（¥"+s.price+s.unit+"，起步价）<br>档位："+esc(tier)+"<br>交付格式："+esc(fmt)+"<br>资料清单："+esc(matBrief())+(dep?("<br>定金试算：报价 ¥"+dep.quote.toFixed(2)+"，50% 定金 ¥"+dep.deposit.toFixed(2)+"，尾款 ¥"+dep.rest.toFixed(2)+"（以报价单为准）"):"")+
-      "<br>下一步：工作时间 2 小时内核对并报价（夜间次日上午），报价后在「我的订单」查看，也会按你留的联系方式通知；确认报价后再付款，资料原件在「我的订单」上传并备注订单号。<br><a href=\"order#myorders\">去我的订单看进度</a><br>状态："+esc(x.d.status_label||"待问清要求")+"<div class='brief-box'>"+esc(brief)+"</div>";
+    box.innerHTML="<b>已提交，订单号 "+esc(x.d.order_id)+"</b><br>自动报价 ¥"+dep.quote.toFixed(2)+"，先付定金 ¥"+dep.deposit.toFixed(2)+"。收款码就在下面，本页付款不用跳转；付款后制作、交付、验收都在本页走完。"+"<div class='bk-pay-here' id='bkPayHere'></div>"+"<div class='pay-row'><button class='btn btn-s' type='button' id='bkPayRefresh'>刷新付款码</button></div>";if(window.__bkStartPay)window.__bkStartPay(x.d.order_id,contact);
   })
   .catch(function(){warn("网络不通，提交失败，未生成订单号。请检查网络后重试。")})
-  .finally(function(){btn.disabled=false;btn.removeAttribute("aria-busy");btn.textContent="提交订单"});
+  .finally(function(){btn.disabled=false;btn.removeAttribute("aria-busy");btn.textContent="提交并付款"});
 };
 /* 独立下单页：点服务单开一页，带服务名/价格，返回按钮回首页 */
 var HOME_TITLE=document.title;
@@ -217,7 +216,7 @@ function syncSummary(){
   document.getElementById("ordName").textContent=s.name;
   document.getElementById("ordDesc").textContent=s.desc;
   document.getElementById("ordPrice").textContent="¥"+s.price;
-  document.getElementById("ordUnit").textContent=s.unit+"，先报价后付款";
+  document.getElementById("ordUnit").textContent=s.unit+"，自动报价直接付款";
 }
 function showOrder(i){
   if(typeof i==="number"&&SERVICES[i])sel.selectedIndex=i;
@@ -637,7 +636,7 @@ document.querySelectorAll("[data-bundle]").forEach(function(a){a.addEventListene
 function copy(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t);if(window.__island)window.__island(msg)}
 var cw=document.getElementById("copyWechat");if(cw&&cw.tagName==="BUTTON")cw.onclick=function(){location.href="chat"};
 function tog(id,cls,key){var b=document.getElementById(id);if(!b)return;if(localStorage.getItem(key)==="1"){document.documentElement.classList.add(cls);b.setAttribute("aria-pressed","true")}b.onclick=function(){var on=document.documentElement.classList.toggle(cls);b.setAttribute("aria-pressed",on);try{localStorage.setItem(key,on?"1":"0")}catch(e){}}}
-var ex=document.getElementById("exportBrief");if(ex)ex.onclick=function(){var ids=["svc","fmt","audience","scene","tier","subject","deadline","contact","school","req"];var lines=["宝库接单需求简报（先报价后付款）"];ids.forEach(function(id){var e=document.getElementById(id);if(e)lines.push(id+": "+e.value)});var b=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="baoku-brief.txt";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)};
+var ex=document.getElementById("exportBrief");if(ex)ex.onclick=function(){var ids=[["svc","服务"],["fmt","交付格式"],["audience","身份"],["scene","场景"],["tier","档位"],["subject","科目主题"],["deadline","截止时间"],["contact","联系方式"],["school","学校"],["req","需求说明"]];ids.forEach(function(p){var e=document.getElementById(p[0]);if(e)lines.push(p[1]+"："+(p[0]==="svc"?(e.options[e.selectedIndex]||{}).text||e.value:e.value))});var b=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="baoku-brief.txt";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)};
 }catch(e){}})();
 
 ;
@@ -681,15 +680,15 @@ function xmContact(){try{var u=JSON.parse(localStorage.getItem("bk_user")||"null
  var d=JSON.parse(localStorage.getItem("baoku-draft2")||"null");if(d&&d.contact)return d.contact}catch(e){}return ""}
 function xmMoney(v){return v==null?"未报价":"¥"+Number(v).toFixed(2)}
 function xmNext(o){var m={pending_clarify:"下一步：我们先问清要求再报价，还没报价、不用付款哦。报价出来我会第一时间告诉你哒～",
- quoted:"下一步：确认报价后到「我的订单」扫码付款，金额尾数照抄、备注订单号，10分钟内付哦，过期就不要付啦～",
+ quoted:"下一步：在本页订单区扫码付款，金额尾数照抄、备注订单号，10分钟内付哦，过期就不要付啦～",
  deposit_paid:"下一步：定金已到账，马上开工做预览，做好发你验收哦～",
  in_progress:"下一步：正在制作中，做好预览就发你验收哦～",
- preview:"下一步：预览已出，到「我的订单」看预览，满意确认验收、要改逐条写清哦～",
+ preview:"下一步：预览已出，在本页订单区看预览，满意确认验收、要改逐条写清哦～",
  revising:"下一步：正在按你的意见修改，改完发新版给你确认哦～",
  accepted:"下一步：已验收确认，付尾款后解锁无水印源文件哦～",
  balance_paid:"下一步：尾款已到账，用密钥解锁就能下载交付文件啦～",
- unlocked:"下一步：已解锁，到「我的订单」下载交付文件就可以啦～",
- delivered:"这单已经交付完成啦，文件在「我的订单」里，弄丢了喊我重发哦～",
+ unlocked:"下一步：已解锁，在本页订单区下载交付文件就可以啦～",
+ delivered:"这单已经交付完成啦，文件在本页订单区里，弄丢了喊我重发哦～",
  cancelled:"这单已取消，如需重新做直接下新单就好哦～",
  refunded:"这单已退款，退款原路退回付款账户哦～",
  pay_expired:"这单付款超时已关闭，不要再付啦。需要的话重新下单、重新报价哦～",
@@ -799,22 +798,36 @@ function renderOrder(o,files,box){
     "<div class='pay-qrs'><figure><img src='/pay-wechat-merchant.png' alt='微信商户收款码' loading='lazy'><figcaption>微信扫码</figcaption></figure>"+
     "<figure><img src='/pay-alipay-merchant.png' alt='支付宝商户收款码' loading='lazy'><figcaption>支付宝扫码</figcaption></figure></div>"+
     "<p class='hint'>多付少付都认不了，截图不算到账，以到账为准。对不上不要付，先问客服小墨。</p></div>";}
-  else if(o.status==="pending_clarify"){html+="<div class='pay-block'><b>付款流程</b><p>1 核对需求报价 → 2 你确认报价 → 3 这里显示收款码扫码付款（备注订单号）→ 4 到账认单。还没报价，不要先付款。</p></div>";}
+  else if(o.status==="pending_clarify"){html+="<div class='pay-block'><b>付款流程</b><p>自动报价已提交，收款码生成后就在本页显示，扫码付款备注订单号，到账自动认单。还没出码，不要先付款。</p></div>";}
   if(o.events&&o.events.length)html+="<p class='hint'>"+o.events.map(function(e){return esc(e.note||e.type)}).join(" → ")+"</p>";
-  html+="<div class='sample-links'></div><div class='pay-row'>"+
-    "<label>传资料原件 <input type='file' class='upMat'></label>"+
-    "<button class='btn btn-s' type='button' data-act='accept'>确认验收</button>"+
-    "<button class='btn btn-s' type='button' data-act='revise'>提修改</button></div>"+
-    "<div class='pay-row'><select class='rvStars' aria-label='评分'><option value='5'>5分</option><option value='4'>4分</option><option value='3'>3分</option><option value='2'>2分</option><option value='1'>1分</option></select>"+
-    "<input class='rvText' placeholder='交付后评价' style='flex:1;min-width:160px'>"+
-    "<button class='btn btn-s' type='button' data-act='review'>提交评价</button></div><p class='hint msg'></p>";
+  var st=o.status;
+  if(window.__bkSetStep)window.__bkSetStep(st==="preview"?4:(["accepted","balance_paid","unlocked","delivered"].indexOf(st)>-1?4:(["deposit_paid","in_progress","revising"].indexOf(st)>-1?3:2)));
+  html+="<div class='sample-links'></div>";
+  if(["pending_clarify","quoted"].indexOf(st)>-1){
+    html+="<details class='bk-more'><summary>传资料原件（选填）</summary><div class='pay-row'><label class='bk-file-btn'>选择资料文件<input type='file' class='upMat'></label></div></details>";
+  }else if(["deposit_paid","in_progress","revising"].indexOf(st)>-1){
+    html+="<p class='hint'>正在制作，做好预览会在这里出现，验收也在本页。</p><div class='pay-row'><label class='bk-file-btn'>补充资料文件<input type='file' class='upMat'></label></div>";
+  }else if(st==="preview"){
+    html+="<p class='hint'>预览在上面，点开看。满意确认验收，要改就提修改。</p><div class='pay-row'>"
+      +"<button class='btn btn-p' type='button' data-act='accept'>确认验收</button>"
+      +"<button class='btn btn-s' type='button' data-act='revise'>提修改</button></div>";
+  }else if(st==="accepted"){
+    html+="<p class='hint'>已验收，付尾款后在这里解锁下载无水印交付文件。</p>";
+  }else if(["balance_paid","unlocked","delivered"].indexOf(st)>-1){
+    html+="<p class='hint'>交付文件在上面，点开下载。</p>"
+      +"<details class='bk-eval-fold'><summary>评价这一单（选填）</summary><div class='pay-row'>"
+      +"<select class='rvStars' aria-label='评分'><option value='5'>5分</option><option value='4'>4分</option><option value='3'>3分</option><option value='2'>2分</option><option value='1'>1分</option></select>"
+      +"<input class='rvText' placeholder='说说做得怎么样' style='flex:1;min-width:140px'>"
+      +"<button class='btn btn-s' type='button' data-act='review'>提交评价</button></div></details>";
+  }
+  html+="<p class='hint msg'></p>";
   div.innerHTML=html;
   var links=div.querySelector(".sample-links"),msg=div.querySelector(".msg");
   (files||[]).forEach(function(f){
     var b=document.createElement("button");b.type="button";b.className="btn btn-s";
-    b.textContent=(f.kind==="delivery"?"交付":f.kind==="preview"?"预览":"资料")+"："+f.name;
+    b.textContent=({delivery:"交付文件",preview:"预览文件",material:"资料文件"}[f.kind]||"文件")+"："+f.name;
     b.onclick=function(){download(f.file_id,f.name,o.order_id)};links.appendChild(b);});
-  div.querySelector(".upMat").onchange=function(){
+  var _up=div.querySelector(".upMat");if(_up)_up.onchange=function(){
     var file=this.files[0];if(!file)return;msg.textContent="上传中…";
     fileToB64(file).then(function(b64){
       return call("POST","/api/orders/"+encodeURIComponent(o.order_id)+"/files",
@@ -834,8 +847,8 @@ function renderOrder(o,files,box){
   };});
   box.appendChild(div);
 }
-function showOrder(id){
-  var box=document.getElementById("myList");box.innerHTML="查询中…";
+function showOrder(id,target){
+  var box=target||document.getElementById("myList");box.innerHTML="查询中…";
   var q=contactOf()?"?contact="+encodeURIComponent(contactOf()):"";
   call("GET","/api/orders/"+encodeURIComponent(id)+q).then(function(x){
     box.innerHTML="";
@@ -843,6 +856,7 @@ function showOrder(id){
     if(x.d.order)renderOrder(x.d.order,x.d.files,box);
     else box.textContent="订单 "+x.d.order_id+"："+x.d.status_label+"（填下单联系方式看详情和文件）";
   }).catch(function(){box.textContent="网络不通，请重试。"});}
+window.__bkShowOrder=showOrder;
 document.getElementById("qGo").onclick=function(){
   var id=document.getElementById("qOrder").value.trim();
   if(id)showOrder(id);};
@@ -1146,3 +1160,56 @@ var p=document.createElement('button');p.textContent='安装宝库到桌面';
 p.style.cssText='position:fixed;right:12px;bottom:76px;z-index:60;background:#e6c887;color:#14121d;border:0;border-radius:999px;padding:8px 14px;font-weight:700';
 p.onclick=function(){e.prompt();p.remove()};document.body.appendChild(p);setTimeout(function(){p.remove()},15000)});
 }catch(e){}})();
+
+/* home-order-fix-20261226: 订单当前步/同页付款轮询/选填收纳 */
+(function(){
+  window.__bkSetStep=function(n){
+    document.querySelectorAll("#bkSteps li").forEach(function(li){
+      var k=Number(li.getAttribute("data-step"));
+      li.classList.toggle("on",k===n);li.classList.toggle("done",k<n);
+    });
+  };
+  var panel=document.querySelector(".order .panel");
+  if(panel&&document.getElementById("orderBtn")){
+    /* 选填项收纳: 身份/场景/学校进折叠, 主表单只留必填+档位+资料 */
+    if(!panel.querySelector(".bk-more-opts")){
+      var det=document.createElement("details");det.className="bk-more bk-more-opts";
+      det.innerHTML="<summary>更多选项（身份 / 场景 / 学校，选填）</summary>";
+      var aud=document.getElementById("audience"),sch=document.getElementById("school");
+      var audRow=aud?aud.closest(".row"):null;
+      var anchor=document.getElementById("matBox");
+      if(audRow&&anchor){anchor.parentNode.insertBefore(det,anchor);det.appendChild(audRow);}
+      if(sch){var wrap=sch.parentElement;if(wrap&&det.parentNode)det.appendChild(wrap);}
+    }
+    ["svc","tier"].forEach(function(id){
+      var e=document.getElementById(id);
+      if(e)e.addEventListener("change",function(){try{depositCalc()}catch(_){}});
+    });
+    try{depositCalc()}catch(_){}
+  }
+  var pollTimer=null,pollLeft=0;
+  window.__bkStartPay=function(orderId,contact){
+    window.__bkSetStep(2);
+    var qo=document.getElementById("qOrder"),qc=document.getElementById("qContact");
+    if(qo)qo.value=orderId;if(qc&&contact)qc.value=contact;
+    var form=panel;if(form)form.querySelectorAll(":scope > *:not(#result)").forEach(function(el){el.style.display="none"});
+    var res=document.getElementById("result");if(res)res.scrollIntoView({behavior:"smooth",block:"start"});
+    function render(){
+      var box=document.getElementById("bkPayHere");
+      if(box&&window.__bkShowOrder)window.__bkShowOrder(orderId,box);
+    }
+    render();
+    if(pollTimer)clearInterval(pollTimer);
+    pollLeft=40;
+    pollTimer=setInterval(function(){
+      var box=document.getElementById("bkPayHere");
+      if(!box||--pollLeft<=0){clearInterval(pollTimer);pollTimer=null;return}
+      /* 只在还没出收款码时轮询, 出码后停, 不打断付款/上传 */
+      if(box.textContent.indexOf("还没报价")>-1||box.textContent.indexOf("待问清")>-1)render();
+      else{clearInterval(pollTimer);pollTimer=null;}
+    },15000);
+    document.addEventListener("click",function(ev){
+      if(ev.target&&ev.target.id==="bkPayRefresh")render();
+    });
+  };
+})();
