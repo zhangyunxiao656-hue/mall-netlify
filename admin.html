@@ -31,10 +31,13 @@ button.pri{background:#e6c887;color:#191307;border-color:#e6c887}button:disabled
 </style></head><body><div class="wrap">
 <h1>宝库管理台</h1><p class="sub">订单 · 报价 · 核到账发密钥 · 改状态 · 传文件 · 导出 · 评价审核 · 投诉 · 论坛学校认证审核</p>
 
-<section class="card" id="loginBox"><h2>令牌登录</h2>
+<section class="card" id="loginBox"><h2>管理员登录</h2>
+<p class="hint" id="sessMsg">已登录管理员账号将自动进入后台，不用填令牌。</p>
+<div class="row"><a href="/me"><button class="pri" type="button">去登录宝库账号</button></a></div>
+<details style="margin-top:10px"><summary class="hint">备用通道：令牌登录</summary>
 <div class="row"><input id="token" type="password" placeholder="后台令牌" autocomplete="off" style="flex:2">
 <button class="pri" id="loginBtn" type="button">登录</button></div>
-<p class="hint" id="loginMsg">令牌只存在本机浏览器会话里，关页面即失效。</p></section>
+<p class="hint" id="loginMsg">令牌只存在本机浏览器会话里，关页面即失效。</p></details></section>
 
 <div id="panel" hidden>
 <div class="stats" id="stats"></div>
@@ -82,7 +85,7 @@ i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();x.fillStyle=s[1];x.fillText(s[0],
 x.fillStyle="#999";x.fillText(t[0].date,30,c.height-6);x.fillText(t[t.length-1].date,c.width-90,c.height-6)}
 document.getElementById("dashDays").addEventListener("change",drawChart);
 document.getElementById("dashLoad").addEventListener("click",function(){
-fetch(API+"/api/admin/dashboard",{headers:{"X-Admin-Token":token}}).then(function(r){return r.json()}).then(function(d){
+fetch(API+"/api/admin/dashboard",{headers:authHeaders()}).then(function(r){return r.json()}).then(function(d){
 if(!d.ok){document.getElementById("dashMsg").textContent="加载失败："+(d.detail||"");return}
 dashData=d;var o=d.orders,f=d.forum,fu=d.funnel;
 document.getElementById("dash").innerHTML=
@@ -104,10 +107,12 @@ drawChart()}).catch(function(e){document.getElementById("dashMsg").textContent="
 var API=(window.SHOP_CONFIG&&SHOP_CONFIG.API_BASE||"").replace(/\/$/,"");
 var LABELS={pending_clarify:"待问清要求",quoted:"待付款",deposit_paid:"已付定金",in_progress:"制作中",preview:"待验收",revising:"修改中",accepted:"已验收",balance_paid:"已付尾款",unlocked:"已解锁交付",delivered:"已交付",cancelled:"已取消",refunded:"已退款"};
 var token=sessionStorage.getItem("bk-admin")||"",orders=[];
+function sessTok(){try{return localStorage.getItem("bk_token")||""}catch(e){return ""}}
+function authHeaders(extra){var hd=Object.assign({},extra||{});if(sessTok())hd.Authorization="Bearer "+sessTok();if(token)hd["X-Admin-Token"]=token;return hd}
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function call(method,path,body){
-  return fetch(API+path,{method:method,headers:{"Content-Type":"application/json","X-Admin-Token":token},
+  return fetch(API+path,{method:method,headers:authHeaders({"Content-Type":"application/json"}),
     body:body?JSON.stringify(body):undefined}).then(function(r){
       return r.text().then(function(t){var d;try{d=JSON.parse(t)}catch(e){d={detail:t}}
         return{ok:r.ok,status:r.status,d:d}})})
@@ -187,7 +192,9 @@ function render(){
 }
 function load(keep){
   return call("GET","/api/orders").then(function(x){
-    if(!x.ok){$("loginMsg").innerHTML="<span class='err'>令牌不对或后台未开通（"+x.status+"）。</span>";return false}
+    if(!x.ok){var m=x.status===403?"当前账号无管理员权限，请换管理员账号登录。":
+        x.status===401?"未登录，请先登录管理员账号（或用备用令牌）。":"后台加载失败（"+x.status+"）。";
+        $("sessMsg").innerHTML="<span class='err'>"+m+"</span>";$("loginMsg").innerHTML="<span class='err'>"+m+"</span>";return false}
     orders=x.d.orders||[];$("loginBox").hidden=true;$("panel").hidden=false;render();return true});
 }
 $("loginBtn").onclick=function(){token=$("token").value.trim();if(!token)return;
@@ -197,7 +204,7 @@ $("refresh").onclick=function(){load()};
 $("q").oninput=render;$("stFilter").onchange=render;
 $("logout").onclick=function(){sessionStorage.removeItem("bk-admin");location.reload()};
 $("exportBtn").onclick=function(){
-  fetch(API+"/api/admin/export.csv",{headers:{"X-Admin-Token":token}}).then(function(r){
+  fetch(API+"/api/admin/export.csv",{headers:authHeaders()}).then(function(r){
     if(!r.ok)throw new Error(r.status);return r.blob()}).then(function(b){
     var u=URL.createObjectURL(b),l=document.createElement("a");
     l.href=u;l.download="baoku-orders.csv";l.click();setTimeout(function(){URL.revokeObjectURL(u)},4000);
@@ -260,7 +267,8 @@ $("fvLoad").onclick=function(){call("GET","/api/admin/forum/verifications").then
    call("POST","/api/admin/forum/verifications/"+encodeURIComponent(r.verify_id)+"/"+b.getAttribute("data-a"),{})
    .then(function(y){if(y.ok)$("fvLoad").click();else{b.disabled=false;alert(y.d.detail||"审核失败")}})}});
   $("fvs").appendChild(d)});})};
-if(token){$("token").value=token;load()}
+if(token)$("token").value=token;
+if(sessTok()||token){$("sessMsg").textContent="正在用登录账号进入后台…";load()}else{$("sessMsg").innerHTML="未登录：请先<a href=\"/me\" style=\"color:#e6c887\">登录宝库管理员账号</a>，登录后自动进入；也可展开备用令牌登录。"}
 
 $("frLoad").onclick=function(){call("GET","/api/admin/forum/reports").then(function(y){
  if(!y.ok){$("frs").innerHTML="<p class='hint'>加载失败。</p>";return}

@@ -1,6 +1,6 @@
 {
  "files": 161,
- "bytes": 31461922,
+ "bytes": 31462894,
  "list": [
   {
    "path": ".nojekyll",
@@ -29,8 +29,8 @@
   },
   {
    "path": "admin.html",
-   "bytes": 25260,
-   "sha256": "12fbbc0c4212852f"
+   "bytes": 26296,
+   "sha256": "f08ea7c2d2d24a1f"
   },
   {
    "path": "announcements.json",
@@ -194,8 +194,8 @@
   },
   {
    "path": "resources/dorm-life.md",
-   "bytes": 521,
-   "sha256": "6d73b05422423f63"
+   "bytes": 454,
+   "sha256": "9222b3cf857d5297"
   },
   {
    "path": "resources/english-speaking.md",
@@ -799,8 +799,8 @@
   },
   {
    "path": "sw.js",
-   "bytes": 3530,
-   "sha256": "a1bdf567bef3b7ee"
+   "bytes": 3533,
+   "sha256": "5549265054d356fe"
   },
   {
    "path": "terms.html",
