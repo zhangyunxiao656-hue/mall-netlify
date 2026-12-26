@@ -1,6 +1,6 @@
 /* 宝库弱网优化 netopt-20261226: 缓存优先秒开, 后台静默更新, 永不裸奔。 */
-const CACHE = 'baoku-v20261226-adminsession1';
-const CORE = ['./', '/shop.css?v=20261226campus1', '/shop.js?v=20261226campus1', '/detail.css?v=20261226campus1', '/detail.js?v=20261226campus1'];
+const CACHE = 'baoku-v20261226-swfix2';
+const CORE = ['./', '/shop.css?v=20261226swfix2', '/shop.js?v=20261226swfix2', '/detail.css?v=20261226swfix2', '/detail.js?v=20261226swfix2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(CORE.map(u => c.add(u)))).then(() => self.skipWaiting()));
 });
@@ -24,7 +24,7 @@ self.addEventListener('fetch', e => {
   if (url.pathname.includes('/api/') || url.pathname.endsWith('/config.js')) return;
   if (/\.(pdf|docx|pptx|xlsx|mp4|dxf|obj|stl|csv|md|py|srt|cs|cpp|h|cir|gbr)$/i.test(url.pathname)) return;
   if (req.mode === 'navigate') {
-    // 弱网: 缓存与网络竞速, 0.9秒网络没回来先给缓存(校园网跨境高延迟), 后台更新下次新版
+    // 弱网: HTML network-first, 3.5秒超时才给缓存, 防旧版长期不更新
     e.respondWith((async () => {
       const hit = await caches.match(req, {ignoreSearch: true}) || await caches.match('./');
       const net = fetch(req).then(r => cachePut(req, r));
@@ -35,7 +35,7 @@ self.addEventListener('fetch', e => {
       e.waitUntil(net.catch(() => {}));
       const fast = await Promise.race([
         net.catch(() => null),
-        new Promise(r => setTimeout(() => r(null), 900))
+        new Promise(r => setTimeout(() => r(null), 3500))
       ]);
       return fast || hit;
     })());
@@ -43,7 +43,7 @@ self.addEventListener('fetch', e => {
   }
   // css/js/字体/图片: 缓存优先秒开(带版本号), 后台更新
   e.respondWith((async () => {
-    const hit = await caches.match(req, {ignoreSearch: false}) || await caches.match(req, {ignoreSearch: true});
+    const hit = await caches.match(req, {ignoreSearch: false});
     const net = fetch(req).then(r => cachePut(req, r));
     if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
     try { return await net; }

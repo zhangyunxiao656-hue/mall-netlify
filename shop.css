@@ -1320,3 +1320,14 @@ html.hicontrast{--mut:#d8cdb2!important;--muted:#d8cdb2!important}
 /* campus-speed-20261226 弱网降级: 关动画/毛玻璃/光晕, 先出字 */
 html.bk-lite *,html.bk-lite *::before,html.bk-lite *::after{animation:none!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html.bk-lite .aurora,html.bk-lite .cursor-glow,html.bk-lite .glow{display:none!important}
+
+/* swfix2-20261226: 顶栏不溢出/dock不压卡 */
+header nav,.topbar nav{min-width:0}
+.nav-auth{flex:none;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:720px){
+ .logo{flex:none;white-space:nowrap}
+ header nav a,.topbar nav a{white-space:nowrap}
+ .sticky-cta{max-width:calc(100vw - 128px);overflow:hidden}
+ .sticky-cta>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:430px){.sticky-cta>span{display:none!important}}

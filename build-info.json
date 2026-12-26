@@ -1,6 +1,6 @@
 {
  "files": 161,
- "bytes": 31462894,
+ "bytes": 31463573,
  "list": [
   {
    "path": ".nojekyll",
@@ -74,8 +74,8 @@
   },
   {
    "path": "flow.html",
-   "bytes": 24332,
-   "sha256": "062e9d6800d838e4"
+   "bytes": 24327,
+   "sha256": "6f49f00d52d274ff"
   },
   {
    "path": "fonts/bk-sans-400.woff2",
@@ -99,8 +99,8 @@
   },
   {
    "path": "help.html",
-   "bytes": 11570,
-   "sha256": "291e55f692373179"
+   "bytes": 11569,
+   "sha256": "b075d1195f0dd280"
   },
   {
    "path": "icon-192.png",
@@ -114,8 +114,8 @@
   },
   {
    "path": "index.html",
-   "bytes": 28136,
-   "sha256": "a9465eeaaf24e4a2"
+   "bytes": 28131,
+   "sha256": "f3d3cee2b10edb1d"
   },
   {
    "path": "llms.txt",
@@ -139,8 +139,8 @@
   },
   {
    "path": "order.html",
-   "bytes": 25410,
-   "sha256": "7135ad4a301a8a0d"
+   "bytes": 25405,
+   "sha256": "90f2ff2a4a463584"
   },
   {
    "path": "pay-alipay-merchant.png",
@@ -159,8 +159,8 @@
   },
   {
    "path": "privacy.html",
-   "bytes": 12966,
-   "sha256": "e323068ce730901d"
+   "bytes": 12965,
+   "sha256": "6f3d73dfbb2be77f"
   },
   {
    "path": "resources/baoyan-guide.md",
@@ -704,8 +704,8 @@
   },
   {
    "path": "samples.html",
-   "bytes": 32979,
-   "sha256": "2b29e1818751c556"
+   "bytes": 32974,
+   "sha256": "94ea81b4fbe6d99d"
   },
   {
    "path": "security.txt",
@@ -714,78 +714,78 @@
   },
   {
    "path": "service-cad.html",
-   "bytes": 11732,
-   "sha256": "67d001106f599be4"
+   "bytes": 11728,
+   "sha256": "727e6e926c30ebb8"
   },
   {
    "path": "service-circuit.html",
-   "bytes": 11967,
-   "sha256": "e62d2f3edfb58636"
+   "bytes": 11963,
+   "sha256": "a3bb06cba8a76063"
   },
   {
    "path": "service-design.html",
-   "bytes": 11728,
-   "sha256": "aac1f26d9c24b231"
+   "bytes": 11724,
+   "sha256": "05e7ccdb52a952e3"
   },
   {
    "path": "service-model3d.html",
-   "bytes": 11698,
-   "sha256": "c1be7bdf14a20bdc"
+   "bytes": 11694,
+   "sha256": "f27350cfc2c24551"
   },
   {
    "path": "service-paper.html",
-   "bytes": 12039,
-   "sha256": "c687b686c8b8ef14"
+   "bytes": 12035,
+   "sha256": "6fbdd971441a15d1"
   },
   {
    "path": "service-ppt.html",
-   "bytes": 11702,
-   "sha256": "e373ccf1933da11d"
+   "bytes": 11698,
+   "sha256": "a3ba45b385c86dfa"
   },
   {
    "path": "service-resume.html",
-   "bytes": 11938,
-   "sha256": "85908ffa1dd117e4"
+   "bytes": 11934,
+   "sha256": "e5de465635ea2aec"
   },
   {
    "path": "service-translation.html",
-   "bytes": 11783,
-   "sha256": "b1117d4923caef73"
+   "bytes": 11779,
+   "sha256": "8d36f6fc33d95ad9"
   },
   {
    "path": "service-ue.html",
-   "bytes": 11768,
-   "sha256": "2b1366efc9beccfa"
+   "bytes": 11764,
+   "sha256": "4a83d5c44b94f2e6"
   },
   {
    "path": "service-unity.html",
-   "bytes": 11729,
-   "sha256": "719e7b6e347686f9"
+   "bytes": 11725,
+   "sha256": "e3d19f54f3530b16"
   },
   {
    "path": "service-video.html",
-   "bytes": 11780,
-   "sha256": "c8f8fc399c19a130"
+   "bytes": 11776,
+   "sha256": "59f2207ee9a21f32"
   },
   {
    "path": "service-website.html",
-   "bytes": 11738,
-   "sha256": "a24bae5edc1c0062"
+   "bytes": 11734,
+   "sha256": "74c983ef87fd8704"
   },
   {
    "path": "services.html",
-   "bytes": 30393,
-   "sha256": "9c70e1ed701e9376"
+   "bytes": 30388,
+   "sha256": "629ff4bec5a589df"
   },
   {
    "path": "shop.css",
-   "bytes": 102021,
-   "sha256": "2a58f09b774a22b1"
+   "bytes": 102520,
+   "sha256": "b079ef1b90a1d25d"
   },
   {
    "path": "shop.js",
-   "bytes": 94359,
-   "sha256": "25480018312b461c"
+   "bytes": 94713,
+   "sha256": "3a1aa8cbe60582df"
   },
   {
    "path": "sitemap.xml",
@@ -794,18 +794,18 @@
   },
   {
    "path": "status.html",
-   "bytes": 11831,
-   "sha256": "4fa77b8ae4ce9e78"
+   "bytes": 11830,
+   "sha256": "0dd405d1e8bde151"
   },
   {
    "path": "sw.js",
-   "bytes": 3533,
-   "sha256": "5549265054d356fe"
+   "bytes": 3436,
+   "sha256": "66654c589cd390ca"
   },
   {
    "path": "terms.html",
-   "bytes": 11477,
-   "sha256": "592597459f175e89"
+   "bytes": 11476,
+   "sha256": "c81c47755d0bee05"
   }
  ]
 }

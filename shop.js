@@ -689,7 +689,7 @@ window.__xiaomo={open:function(){toggle(true)},ask:send};
 (function(){var mode="login",mask=document.getElementById("authMask"),btn=document.getElementById("authBtn"),msg=document.getElementById("authMsg");
 function api(){return (window.SHOP_CONFIG&&SHOP_CONFIG.API_BASE)||""}
 function user(){try{return JSON.parse(localStorage.getItem("bk_user")||"null")}catch(e){return null}}
-function render(){var u=user();btn.textContent=u?("你好呀，"+(u.email.split("@")[0])+" · 个人中心"):"登录 / 注册";
+function render(){var u=user();btn.textContent=u?((u.nickname||u.email.split("@")[0]).slice(0,8)):"登录 / 注册";btn.title=u?"个人中心":"";
  if(u){var c=document.getElementById("contact");if(c&&!c.value)c.value=u.email}}
 btn.onclick=function(){if(user()){location.href="/me";return}mask.classList.add("open");if(api())fetch(api()+"/health").catch(function(){})};
 document.getElementById("authClose").onclick=function(){mask.classList.remove("open")};
@@ -1004,7 +1004,7 @@ window.__xiaomoDrag={collapse:function(){setCollapsed(true)},expand:function(){s
 })();
 
 ;
-if('serviceWorker' in navigator){var _swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(_swReloaded||!navigator.serviceWorker.controller)return;_swReloaded=true;location.reload()});window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update()}).catch(function(){})})}
+if('serviceWorker' in navigator){var _swHadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!_swHadController)return;try{var _k='bk-sw-reload';var _last=+sessionStorage.getItem(_k)||0;if(Date.now()-_last<60000)return;sessionStorage.setItem(_k,Date.now())}catch(e){}location.reload()});window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update();setInterval(function(){r.update()},30*60*1000);document.addEventListener('visibilitychange',function(){if(!document.hidden)r.update()})}).catch(function(){})})}
 ;
 
 (function(){
@@ -1086,7 +1086,7 @@ else fetch(api+'/api/track',{method:'POST',headers:{'Content-Type':'application/
 /* merge14-ui: font size, PWA install hint, local favorites */
 (function(){try{var fs=localStorage.getItem('bk-font');if(fs)document.documentElement.style.fontSize=fs+'px';
 var b=document.createElement('button');b.textContent='字号';b.setAttribute('aria-label','切换字号');
-b.style.cssText='position:fixed;left:12px;bottom:76px;z-index:60;background:#14121d;color:#e6c887;border:1px solid rgba(230,200,135,.4);border-radius:999px;padding:6px 12px';
+b.style.cssText='position:fixed;left:12px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:60;font-size:12px;opacity:.92;background:#14121d;color:#e6c887;border:1px solid rgba(230,200,135,.4);border-radius:999px;padding:6px 12px';
 b.onclick=function(){var cur=parseInt(document.documentElement.style.fontSize||'16');var nxt=cur>=20?16:cur+2;
 document.documentElement.style.fontSize=nxt+'px';localStorage.setItem('bk-font',nxt)};document.body.appendChild(b);
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();
