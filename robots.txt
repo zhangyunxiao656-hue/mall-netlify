@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin
 Disallow: /samples/*.docx
 Disallow: /samples/*.pptx
 Disallow: /samples/*.xlsx
