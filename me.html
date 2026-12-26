@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>if(/\.html$/.test(location.pathname)){location.replace(location.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'')+location.search+location.hash);}</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://thorough-victory-production.up.railway.app; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://thorough-victory-production.up.railway.app; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>个人中心｜宝库</title>
 <meta name="description" content="宝库个人中心：我的订单、论坛、资料库、账号设置。">
@@ -42,7 +42,12 @@ input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(230,
 .btn.ghost{background:transparent;border:1px solid rgba(230,200,135,.5);color:#f5efe4}
 .msg{min-height:22px;color:#f2d9a0;margin-top:10px}.muted{color:#b8ad94}
 </style>
-</head>
+<style id="similar-audit-css">
+@media(max-width:430px){nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav>*{flex:none}.nav-links,.nav-mid{gap:10px!important;font-size:14px!important}.logo{font-size:16px!important;white-space:nowrap}.nav-auth{max-width:92px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media(max-width:360px){.nav-links a:nth-child(3){display:none}.announce,.announcement{padding:10px 12px!important;font-size:13px!important;line-height:1.5!important}}
+.acct-fold{margin-top:10px}.acct-fold>summary{cursor:pointer;color:#e6c887;padding:10px 4px;font-weight:700}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+</style></head>
 <body>
 <nav><div class="nav-in"><a class="brand" href="/">宝<b>库</b></a><a href="/services">服务</a><a href="/forum">论坛</a><a href="/me#orders">我的</a></div></nav>
 <main class="wrap">

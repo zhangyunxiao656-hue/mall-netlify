@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://thorough-victory-production.up.railway.app; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://thorough-victory-production.up.railway.app; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="only dark">
 <title>客服小墨 · 宝库接单</title>
@@ -25,6 +25,11 @@ header b,header h1{font-size:18px;margin:0}header small{display:block;color:#cbb
 .foot input{flex:1;min-height:50px;border-radius:999px;border:1px solid rgba(230,200,135,.4);background:#0a0910;color:#f3ead6;padding:0 18px;font-size:16px;outline:none}
 .foot button{min-height:50px;padding:0 24px;border:0;border-radius:999px;background:#e6c887;color:#141118;font-weight:700;font-size:16px;cursor:pointer}
 /* mobile-audit-20261226b */header>a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+</style><style id="similar-audit-css">
+@media(max-width:430px){nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav>*{flex:none}.nav-links,.nav-mid{gap:10px!important;font-size:14px!important}.logo{font-size:16px!important;white-space:nowrap}.nav-auth{max-width:92px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media(max-width:360px){.nav-links a:nth-child(3){display:none}.announce,.announcement{padding:10px 12px!important;font-size:13px!important;line-height:1.5!important}}
+.acct-fold{margin-top:10px}.acct-fold>summary{cursor:pointer;color:#e6c887;padding:10px 4px;font-weight:700}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 </style></head><body>
 <header><a href="./" aria-label="返回商城">‹</a><span class="ava">墨<i></i></span><div><h1>客服小墨</h1><small>在线陪你聊呀～有问题尽管问我哦 (｡･ω･｡)ﾉ♡</small></div></header>
 <div id="xmMsgs" aria-live="polite"></div>
