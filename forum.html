@@ -218,6 +218,7 @@ footer{margin-top:24px;padding-top:14px;font-size:12.5px}
 <button class="mtab" data-view="hall" aria-selected="true" type="button">帖子大厅</button>
 <button class="mtab" data-view="resources" aria-selected="false" type="button">资料库</button>
 <button class="mtab" data-view="learn" aria-selected="false" type="button">学习库</button>
+<button class="mtab" data-view="schools" aria-selected="false" type="button">学校</button>
 <button class="mtab" data-view="groups" aria-selected="false" type="button">群聊</button>
 <button class="mtab" data-view="dm" aria-selected="false" type="button">私聊<span class="dot" id="dmDot" hidden>0</span></button>
 <button class="mtab" data-view="mine" aria-selected="false" type="button">我的<span class="dot" id="noticeDot" hidden>0</span></button>
@@ -300,6 +301,18 @@ footer{margin-top:24px;padding-top:14px;font-size:12.5px}
 <section class="card"><h2>学习库<span class="more" id="learnProg"></span></h2><div id="learnList"><p class="mut">加载中…</p></div></section>
 </section>
 
+
+<section class="panel" id="view-schools" hidden>
+<section class="card"><h2>各学校简介与推荐</h2>
+<div class="row"><div><input id="schQ" maxlength="60" placeholder="搜学校 / 城市 / 吃喝玩乐"></div><div><button class="btn sm" id="schSearch" type="button">搜索</button></div></div>
+<p class="mut">每所学校一页：简介、学习、吃喝、玩乐、推荐。认证同学可投稿补充自己学校，投稿自动挂到本校。</p>
+<details class="fold"><summary>＋ 投稿我学校的情况</summary><div class="fold-body">
+<div class="row"><div><label for="tipCat">分类</label><select id="tipCat"><option>学习</option><option>吃喝</option><option>玩乐</option><option>简介</option><option>推荐</option></select></div>
+<div><label for="tipText">内容</label><input id="tipText" maxlength="300" placeholder="例如 三食堂二楼麻辣香锅便宜好吃"></div></div>
+<button class="btn sm" id="tipSend" type="button" style="margin-top:10px">投稿到我的学校</button>
+<p class="msg" id="tipMsg" role="status"></p></div></details>
+<div id="schoolProfiles"><p class="mut">加载中…</p></div></section>
+</section>
 <section class="panel" id="view-groups" hidden>
 <div class="grid"><div>
 <details class="fold"><summary>＋ 建群</summary><div class="fold-body">
@@ -579,9 +592,10 @@ $('vApply').onclick=function(){
 /* ---------- views ---------- */
 function switchView(v){
  document.querySelectorAll('.mtab').forEach(function(x){x.setAttribute('aria-selected',x.dataset.view===v?'true':'false')});
- ['hall','resources','learn','groups','dm','mine','verify'].forEach(function(k){$('view-'+k).hidden=k!==v});
+ ['hall','resources','learn','schools','groups','dm','mine','verify'].forEach(function(k){$('view-'+k).hidden=k!==v});
  if(v==='resources')loadResources();
  if(v==='learn')loadLearn();
+ if(v==='schools')loadSchoolProfiles();
  if(v==='groups')loadGroups();
  if(v==='dm'){loadDmList();loadUsers()}
  if(v==='mine')loadMine();
@@ -742,6 +756,31 @@ $('pBtn').onclick=function(){
   else{msg.textContent=v.d.detail||'发布没成功';msg.className='msg err';
    if(v.d.need_verify)switchView('verify')}
  }).catch(function(){$('pBtn').disabled=false;msg.textContent='网络不通，发布没成功。';msg.className='msg err'});};
+
+function loadSchoolProfiles(){
+ var q=($('schQ')&&$('schQ').value||'').trim();
+ api('GET','/api/forum/school-profiles'+(q?'?q='+encodeURIComponent(q):'')).then(function(v){
+  var box=$('schoolProfiles');if(!box)return;
+  if(!v.ok||!v.d.profiles.length){box.innerHTML='<p class="mut">没找到，换个关键词，或认证后投稿你的学校。</p>';return}
+  box.innerHTML=v.d.profiles.map(function(p){
+   var tips=(p.tips||[]).map(function(t){return '<p class="mut">['+esc(t.cat)+'] '+esc(t.text)+' — '+esc(t.nickname)+'</p>'}).join('');
+   return '<details class="fold"><summary>'+esc(p.school)+(p.city?' · '+esc(p.city):'')+' <span class="mut">'+(p.tags||[]).map(esc).join(' / ')+'</span></summary><div class="fold-body">'
+   +'<p><b>简介</b> '+esc(p.intro||'待补充')+'</p>'
+   +(p.study?'<p><b>学习</b> '+esc(p.study)+'</p>':'')
+   +(p.food?'<p><b>吃喝</b> '+esc(p.food)+'</p>':'')
+   +(p.play?'<p><b>玩乐</b> '+esc(p.play)+'</p>':'')
+   +'<p><b>同学投稿</b> '+(p.tip_count||0)+' 条</p>'+tips+'</div></details>'}).join('');
+ });
+}
+document.addEventListener('click',function(e){
+ if(e.target&&e.target.id==='schSearch')loadSchoolProfiles();
+ if(e.target&&e.target.id==='tipSend'){
+  api('POST','/api/forum/school-tips',{cat:$('tipCat').value,text:$('tipText').value}).then(function(v){
+   $('tipMsg').textContent=v.d.detail||(v.ok?'已投稿':'投稿失败');
+   if(v.ok){$('tipText').value='';loadSchoolProfiles();}
+  });
+ }
+});
 function loadSchools(){
  api('GET','/api/forum/schools').then(function(v){
   var box=$('schoolChips');
