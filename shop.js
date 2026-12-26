@@ -793,12 +793,15 @@ function renderOrder(o,files,box){
   var html="<h3>"+esc(o.order_id)+" · "+esc(o.status_label||o.status)+"</h3>"+
     "<p>"+esc(o.service_type||"")+" "+esc(o.subject||"")+"</p>"+_fiveHtml;
   if(o.pay_amount&&o.status==="quoted"){var _exp=o.pay_expires_at?Date.parse(o.pay_expires_at):0;var _left=_exp?Math.max(0,Math.round((_exp-Date.now())/1000)):0;
-    html+="<div class='pay-block'><b>扫码付款</b><p class='pay-big'>应付 ¥"+Number(o.pay_amount).toFixed(2)+"</p>"+
-    "<p>扫码 · 金额照抄带尾数 · 备注订单号 <code>"+esc(o.order_id)+"</code> · 到账自动认单发密钥</p>"+
-    (_exp?("<p class='hint'>"+(_left>0?("剩余约 "+Math.ceil(_left/60)+" 分钟，过期别付，找小墨重报价。"):"已过期，别付，找小墨重报价。")+"</p>"):"")+
-    "<div class='pay-qrs'><figure><img src='/pay-wechat-merchant.svg?v=20261226content1' alt='微信经营码 夏念晚冬 经营' loading='lazy'><figcaption>微信 · 夏念晚冬（经营）</figcaption></figure>"+
-    "<figure><img src='/pay-alipay-merchant.svg?v=20261226content1' alt='支付宝经营码 宝库 经营' loading='lazy'><figcaption>支付宝 · 宝库（经营）</figcaption></figure></div>"+
-    "<p class='hint'>多付少付认不了，以到账为准。对不上别付，问小墨。</p></div>";}
+    html+="<div class='pay-block bk-paycard'><div class='bk-pay-head'><span class='bk-pay-brand'>宝库收款</span><span class='bk-pay-state'>待付款</span></div>"+
+    "<p class='pay-big'><small>应付</small> ¥"+Number(o.pay_amount).toFixed(2)+"</p>"+
+    "<ol class='bk-pay-steps'><li><i>1</i>扫码</li><li><i>2</i>金额照抄带尾数</li><li><i>3</i>备注订单号</li></ol>"+
+    "<div class='bk-pay-remark'><span>备注</span><code>"+esc(o.order_id)+"</code><button type='button' class='bk-copy-remark' data-copy-remark='"+esc(o.order_id)+"'>复制</button></div>"+
+    (_exp?("<p class='bk-pay-exp'>"+(_left>0?("剩余约 "+Math.ceil(_left/60)+" 分钟内付款，过期别付，找小墨重报价"):"已过期，别付，找小墨重报价")+"</p>"):"")+
+    "<div class='pay-qrs'>"+
+    "<figure class='bk-qr bk-qr-wx'><figcaption><b>微信支付</b><span>经营码</span></figcaption><img src='/pay-wechat-merchant.svg?v=20261227qrstyle1' alt='微信经营码 夏念晚冬 经营' loading='lazy'><p>夏念晚冬 · 经营</p></figure>"+
+    "<figure class='bk-qr bk-qr-ali'><figcaption><b>支付宝</b><span>经营码</span></figcaption><img src='/pay-alipay-merchant.svg?v=20261227qrstyle1' alt='支付宝经营码 宝库 经营' loading='lazy'><p>宝库 · 经营</p></figure></div>"+
+    "<p class='bk-pay-note'>到账自动认单发密钥 · 多付少付认不了，以到账为准</p></div>";}
   else if(o.status==="pending_clarify"){html+="<div class='pay-block'><b>付款码生成中</b><p>正在自动报价出码，本页每2秒自动重试，不用刷新，先别付。</p><button class='btn btn-s' type='button' id='bkPayRefresh'>立即重试出码</button></div>";}
   if(o.events&&o.events.length)html+="<p class='hint'>"+o.events.map(function(e){return esc(e.note||e.type)}).join(" → ")+"</p>";
   var st=o.status;
@@ -823,6 +826,7 @@ function renderOrder(o,files,box){
   }
   html+="<p class='hint msg'></p>";
   div.innerHTML=html;
+  var _cp=div.querySelector("[data-copy-remark]");if(_cp)_cp.onclick=function(){var t=_cp.getAttribute("data-copy-remark");if(window.__copyText)window.__copyText(t,null,"");else if(navigator.clipboard)navigator.clipboard.writeText(t);_cp.textContent="已复制";setTimeout(function(){_cp.textContent="复制"},2000)};
   var links=div.querySelector(".sample-links"),msg=div.querySelector(".msg");
   (files||[]).forEach(function(f){
     var b=document.createElement("button");b.type="button";b.className="btn btn-s";

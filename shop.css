@@ -1564,3 +1564,33 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .bk-five li.on{background:rgba(230,200,135,.22);opacity:1;font-weight:700}
 .bk-field-err{color:#ff9a9a;font-size:13px;min-height:18px}
 @media(max-width:520px){.bk-trust{grid-template-columns:repeat(2,1fr)}.bk-five li{font-size:11px}}
+
+/* bk-qrstyle-20261227 统一宝库样式二维码卡 */
+.bk-paycard{position:relative;overflow:hidden;background:linear-gradient(160deg,#1d1630,#120e1e 55%,#171126);border:1px solid rgba(230,200,135,.55);border-radius:22px;padding:20px 18px 16px!important;margin:14px 0;box-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,225,168,.18);text-align:center}
+.bk-paycard::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,#e6c887,#b98d45,#e6c887,transparent)}
+.bk-pay-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bk-pay-brand{font-weight:900;letter-spacing:.14em;color:#e6c887;font-size:15px}
+.bk-pay-brand::before{content:"◆ ";color:#b98d45}
+.bk-pay-state{font-size:12.5px;font-weight:800;color:#191307;background:linear-gradient(120deg,#e6c887,#b98d45);border-radius:999px;padding:4px 12px}
+.bk-paycard .pay-big{font-size:40px;font-weight:900;color:#ffe1a8;margin:10px 0 4px;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.bk-paycard .pay-big small{font-size:15px;font-weight:700;color:#b8ae9c;letter-spacing:.2em}
+.bk-pay-steps{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;list-style:none;margin:10px 0 12px;padding:0}
+.bk-pay-steps li{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#f3ead6;border:1px solid rgba(230,200,135,.35);background:rgba(230,200,135,.07);border-radius:999px;padding:5px 12px 5px 6px}
+.bk-pay-steps i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:linear-gradient(120deg,#e6c887,#b98d45);color:#191307;font-style:normal;font-size:12px;font-weight:900}
+.bk-pay-remark{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:rgba(0,0,0,.32);border:1px dashed rgba(230,200,135,.5);border-radius:14px;padding:10px 12px}
+.bk-pay-remark span{font-size:13px;color:#b8ae9c;font-weight:700;letter-spacing:.2em}
+.bk-pay-remark code{font-size:16px;font-weight:800;color:#ffe1a8;letter-spacing:.04em;word-break:break-all}
+.bk-copy-remark{min-height:36px;padding:0 16px;border:0;border-radius:999px;background:linear-gradient(120deg,#e6c887,#b98d45);color:#191307;font-weight:900;cursor:pointer}
+.bk-pay-exp{margin:10px 0 0;font-size:13.5px;color:#f2d9a0}
+.bk-paycard .pay-qrs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px auto 6px;max-width:460px}
+.bk-qr{margin:0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.4);border:2px solid rgba(230,200,135,.65)}
+.bk-qr figcaption{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 6px;color:#fff;font-size:15px}
+.bk-qr figcaption span{font-size:11.5px;font-weight:800;background:rgba(255,255,255,.24);border-radius:999px;padding:2px 9px}
+.bk-qr-wx figcaption{background:linear-gradient(120deg,#07c160,#059e4e)}
+.bk-qr-ali figcaption{background:linear-gradient(120deg,#1677ff,#0f5fd6)}
+.bk-qr img{width:100%!important;aspect-ratio:1/.86;height:auto;object-fit:cover;object-position:top;display:block;padding:8px 8px 0;box-sizing:border-box;background:#fff;border-radius:0}
+.bk-qr p{margin:0;padding:4px 6px 12px;color:#333;font-size:13.5px;font-weight:700}
+.bk-pay-note{margin:10px 0 2px;font-size:13px;color:#b8ae9c}
+.qr-box{text-align:center}
+#payQrImg{max-width:min(320px,86vw);height:auto;background:#fff;border:2px solid rgba(230,200,135,.65);border-radius:18px;padding:10px;box-shadow:0 14px 36px rgba(0,0,0,.45)}
+@media(max-width:430px){.bk-paycard{padding:16px 12px 12px!important}.bk-paycard .pay-big{font-size:34px}.bk-paycard .pay-qrs{gap:10px}.bk-qr figcaption{font-size:13.5px;padding:8px 4px}.bk-qr p{font-size:12.5px}.bk-pay-remark code{font-size:14.5px}}
