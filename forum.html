@@ -385,8 +385,8 @@ details.fold>summary{padding:9px 0;font-size:13.5px}
 <section class="card"><h2>我的</h2><div id="mineHead"><p class="mut">加载中…</p></div>
 <button class="btn sm" id="checkinBtn" type="button" style="margin-top:12px">每日签到</button>
 <p class="msg" id="checkinMsg" role="status"></p></section>
-<details class="fold" id="walletCard" open><summary>积分 · 勋章 · 折扣</summary><div class="fold-body"><div id="walletBox"><p class="mut">加载中…</p></div><div class="pills" id="redeemPills" style="margin-top:10px"><button class="pill" data-yuan="1" type="button">100分换1元券</button><button class="pill" data-yuan="3" type="button">300分换3元券</button><button class="pill" data-yuan="5" type="button">500分换5元券</button><button class="pill" data-yuan="10" type="button">1000分换10元券</button></div><p class="msg" id="walletMsg" role="status"></p></div></details>
-<details class="fold" id="inviteCard"><summary>邀请同学 · 拉新有礼</summary><div class="fold-body"><div id="inviteBox"><p class="mut">认证后生成你的邀请码，邀同学入驻双方得积分，同校翻倍。</p></div><div class="row"><div><label for="inviteCode">填同学的邀请码</label><input id="inviteCode" maxlength="20" placeholder="BQ-XXXXXX"></div><div style="display:flex;align-items:flex-end"><button class="btn sm" id="inviteRedeem" type="button">兑换积分</button></div></div><p class="msg" id="inviteMsg" role="status"></p></div></details>
+<details class="fold" id="walletCard" open><summary>免费一星期 · 积分 · 勋章 · 折扣</summary><div class="fold-body"><div id="walletBox"><p class="mut">加载中…</p></div><div class="pills" id="redeemPills" style="margin-top:10px"><button class="pill" data-yuan="1" type="button">100分换1元券</button><button class="pill" data-yuan="3" type="button">300分换3元券</button><button class="pill" data-yuan="5" type="button">500分换5元券</button><button class="pill" data-yuan="10" type="button">1000分换10元券</button></div><p class="msg" id="walletMsg" role="status"></p></div></details>
+<details class="fold" id="inviteCard"><summary>邀请好友 · 再续7天免费</summary><div class="fold-body"><div id="inviteBox"><p class="mut">新用户认证后免费使用7天；邀请好友入驻，你的免费期再+7天，双方得积分，同校更多。</p></div><div class="row"><div><label for="inviteCode">填同学的邀请码</label><input id="inviteCode" maxlength="20" placeholder="BQ-XXXXXX"></div><div style="display:flex;align-items:flex-end"><button class="btn sm" id="inviteRedeem" type="button">兑换积分</button></div></div><p class="msg" id="inviteMsg" role="status"></p></div></details>
 <details class="fold"><summary>我的帖子</summary><div class="fold-body"><div id="myPosts"><p class="mut">加载中…</p></div></div></details>
 <details class="fold"><summary>我的收藏</summary><div class="fold-body"><div id="myBookmarks"><p class="mut">加载中…</p></div></div></details>
 <details class="fold"><summary>消息提醒</summary><div class="fold-body"><div id="myNotices"><p class="mut">加载中…</p></div>
@@ -1024,7 +1024,7 @@ function loadResources(){
   if(!v.ok){$('resList').innerHTML='<p class="mut">加载失败。</p>';return}
   $('resList').innerHTML=v.d.resources.length?v.d.resources.map(function(r){
    return '<article class="card" style="margin-top:12px"><b>'+esc(r.title)+'</b> <span class="badge">'+esc(r.cat)+'</span>'+
-   (r.cost?'<span class="badge">'+r.cost+'积分解锁</span>':'<span class="badge">免费</span>')+
+   (r.cost?(r.trial_free?'<span class="badge">免费期免费</span>':'<span class="badge">'+r.cost+'积分解锁</span>'):'<span class="badge">免费</span>')+
    '<p class="mut">'+esc(r.desc)+'</p><p class="mut">'+esc(r.subject||'')+' · '+esc(r.nickname)+' · ✓ '+esc(r.school)+' · 下载 '+r.downloads+' · 赞 '+r.likes+'</p>'+
    '<button class="btn sm" data-res-dl="'+esc(r.resource_id)+'" type="button">'+(r.unlocked?'打开资料':'积分解锁')+'</button> '+
    '<button class="btn ghost sm" data-res-like="'+esc(r.resource_id)+'" type="button">'+(r.liked?'已赞':'点赞')+'</button></article>'}).join('')
@@ -1063,7 +1063,10 @@ function loadWallet(){
  api('GET','/api/forum/wallet').then(function(v){
   if(!v.ok)return;
   var w=v.d.wallet;
-  $('walletBox').innerHTML='<p><b>'+w.balance+'</b> 可用积分 <span class="mut">累计 '+w.points+' · 已用 '+w.spent+' · '+esc(w.rule)+'</span></p>'+
+  var tr=w.trial||{};
+  var trialLine=tr.active?'<p><b style="color:#e6c887">免费一星期进行中</b> <span class="mut">还剩 '+tr.days_left+' 天，到 '+esc(String(tr.trial_until||'').slice(0,10))+'；资料库积分资料免费解锁'+(tr.coupon_code?'，5元新人券 '+esc(tr.coupon_code):'')+'</span></p>'
+   :'<p class="mut">免费期已结束；邀请好友入驻可再续7天免费。</p>';
+  $('walletBox').innerHTML=trialLine+'<p><b>'+w.balance+'</b> 可用积分 <span class="mut">累计 '+w.points+' · 已用 '+w.spent+' · '+esc(w.rule)+'</span></p>'+
   '<div class="chips">'+v.d.badges.map(function(b){return '<span class="chip" style="'+(b.got?'':'opacity:.35')+'" title="'+esc(b.desc)+'">'+b.icon+' '+esc(b.name)+(b.got?'':' '+b.current+'/'+b.target)+'</span>'}).join('')+'</div>'+
   (w.coupons.length?'<p class="mut" style="margin-top:10px">我的券:'+w.coupons.map(function(c){return esc(c.code)+' '+c.yuan+'元'+(c.used?'(已用)':'')}).join(' · ')+'</p>':'');
  });}
@@ -1084,11 +1087,16 @@ function loadTop10(){api('GET','/api/forum/top10').then(function(v){
 function loadInvite(){if(!verified())return;
  api('GET','/api/forum/invite').then(function(v){if(!v.ok)return;
   var link=location.origin+v.d.link;
-  $('inviteBox').innerHTML='<p>我的邀请码 <b>'+esc(v.d.invite_code)+'</b> · 已邀 '+v.d.invite_count+' 人</p>'+
+  var tr=v.d.trial||{};
+  $('inviteBox').innerHTML='<p>我的邀请码 <b>'+esc(v.d.invite_code)+'</b> · 已邀 '+v.d.invite_count+' 人'+(tr.active?' · 免费期还剩 '+tr.days_left+' 天':'')+'</p>'+
    '<p class="mut">'+esc(v.d.rule)+'</p><p class="mut" style="word-break:break-all">'+esc(link)+'</p>'+
-   '<button class="btn ghost sm" id="inviteCopy" type="button">复制邀请链接</button>';
+   '<button class="btn ghost sm" id="inviteCopy" type="button">复制邀请链接</button> '+
+   '<button class="btn ghost sm" id="inviteShare" type="button">复制邀请文案</button>';
   $('inviteCopy').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(link);
-   $('inviteMsg').textContent='已复制，发给同学吧。';};});}
+   $('inviteMsg').textContent='已复制，发给同学吧。';};
+  $('inviteShare').onclick=function(){var txt='宝库新用户免费一星期:学校认证后资料库免费下,还送5元券。用我的邀请码 '+v.d.invite_code+' 注册认证,咱俩都得积分:'+link;
+   if(navigator.clipboard)navigator.clipboard.writeText(txt);
+   $('inviteMsg').textContent='邀请文案已复制，粘贴发给好友就行。';};});}
 $('inviteRedeem').onclick=function(){if(needVerify($('inviteMsg')))return;
  api('POST','/api/forum/invite/redeem',{code:$('inviteCode').value.trim()}).then(function(v){
   $('inviteMsg').textContent=v.ok?v.d.detail:(v.d.detail||'兑换失败');
