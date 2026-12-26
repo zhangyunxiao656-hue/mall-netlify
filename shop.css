@@ -1553,3 +1553,14 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  .bk-notice-x{min-width:44px!important;min-height:44px!important}
  main.wrap,.wrap{padding-bottom:8px}
 }
+
+/* p0-trust-v1 */
+.bk-trust{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.bk-trust div{background:rgba(230,200,135,.08);border:1px solid rgba(230,200,135,.25);border-radius:12px;padding:10px;text-align:center}
+.bk-trust b{display:block;font-size:15px}.bk-trust span{font-size:12px;opacity:.8}
+.bk-pay-assure{font-size:13px;line-height:1.6;margin:10px 0;text-align:center}
+.bk-five{display:flex;gap:4px;margin:12px 0;list-style:none;padding:0}
+.bk-five li{flex:1;text-align:center;font-size:12px;padding:8px 2px;border-radius:10px;background:rgba(255,255,255,.06);opacity:.55}
+.bk-five li.on{background:rgba(230,200,135,.22);opacity:1;font-weight:700}
+.bk-field-err{color:#ff9a9a;font-size:13px;min-height:18px}
+@media(max-width:520px){.bk-trust{grid-template-columns:repeat(2,1fr)}.bk-five li{font-size:11px}}

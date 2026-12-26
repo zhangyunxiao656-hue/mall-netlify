@@ -76,7 +76,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       <div class="ord-price"><b id="ordPrice">¥20</b><span id="ordUnit">元起</span></div>
     </div>
     <div class="sec-head" style="margin-top:30px"><div><h1>立即下单</h1></div></div>
-    <ol class="bk-steps" id="bkSteps" aria-label="下单进度"><li data-step="1" class="on">1 填需求</li><li data-step="2">2 付款</li><li data-step="3">3 制作交付</li><li data-step="4">4 验收评价</li></ol><div class="order">
+    <ol class="bk-steps" id="bkSteps" aria-label="下单进度"><li data-step="1" class="on">1 填需求</li><li data-step="2">2 付款</li><li data-step="3">3 制作交付</li><li data-step="4">4 验收评价</li></ol><div class="bk-trust" data-p0="trust"><div><b>明码标价</b><span>总价先看清，无隐藏费用</span></div><div><b>先报价后付款</b><span>金额锁定，变更先确认</span></div><div><b>改1/3/5次</b><span>基础/进阶/精修档</span></div><div><b>不满意可退</b><span>未开始全额，看样退70%</span></div></div><p class="hint">游客可直接下单，不用先注册；付款后再绑订单。</p><div class="order">
       <div class="panel reveal">
         <h3>订单信息</h3><div class="form-progress" aria-hidden="true"><i id="formProgressBar"></i></div><p class="form-progress-text" id="formProgressText">自动报价，提交后本页直接付款。</p>
         <div class="row">
@@ -97,10 +97,10 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         <div class="deposit-out" id="depositOut" role="status" aria-live="polite">报价在此显示。</div>
         <div class="row">
           <div><label for="subject">科目 / 主题</label><input id="subject" maxlength="80" autocomplete="off" placeholder="如：高等数学 / 毕业设计"></div>
-          <div><label for="deadline">截止时间（北京时间 UTC+8）</label><input id="deadline" type="datetime-local"></div>
+          <div><label for="deadline">截止时间（北京时间 UTC+8）</label><input id="deadline" type="datetime-local"><p class="bk-field-err" id="deadlineErr" role="alert"></p></div>
         </div>
         <div class="row">
-          <div><label for="contact">联系方式（邮箱 / QQ）</label><input id="contact" maxlength="80" autocomplete="off" placeholder="邮箱 / QQ，订单通知用"></div>
+          <div><label for="contact">联系方式（邮箱 / QQ）</label><input id="contact" maxlength="80" autocomplete="off" placeholder="邮箱 / QQ，订单通知用"><p class="bk-field-err" id="contactErr" role="alert"></p></div>
           <div><label for="school">学校（选填）</label><input id="school" maxlength="60" autocomplete="organization" placeholder="选填"></div>
         </div>
         <label for="req">需求说明</label>
@@ -112,7 +112,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
           <ul class="mat-list" id="matList" aria-live="polite"></ul>
           <p class="hint" id="matMeta">尚未选择文件。</p>
         </div>
-        <button class="btn btn-p submit" id="orderBtn">提交并付款</button>
+        <p class="bk-pay-assure">未开始全额退 · 看样不满意退70% · 交付不合格按比例退<br>付款金额照抄带尾数，备注订单号；对不上别付，<a href="chat">问小墨</a> · <a href="complaint">投诉</a></p><button class="btn btn-p submit" id="orderBtn">提交并付款</button>
         <details class="bk-more-actions"><summary>更多操作</summary><div class="pay-row"><button class="btn btn-s" type="button" id="clearDraft">清空草稿</button><button class="btn btn-s" type="button" id="exportBrief">导出需求简报</button></div></details><p class="privacy">草稿只存本机，7天过期。<a href="privacy">隐私说明</a></p><div id="result" role="status" aria-live="polite"></div>
       </div>
     </div>

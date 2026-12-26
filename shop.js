@@ -789,8 +789,9 @@ function download(fid,name,orderId){
   });}
 function renderOrder(o,files,box){
   var div=document.createElement("article");div.className="sample";
+  var _five=["已下单","已付款","制作中","已交付","待验收"];var _fi={pending_clarify:0,quoted:0,deposit_paid:1,in_progress:2,revising:2,preview:4,accepted:4,balance_paid:3,unlocked:3,delivered:3}[o.status];if(_fi===undefined)_fi=0;var _fiveHtml="<ol class='bk-five' aria-label='订单进度'>"+_five.map(function(s,i){return "<li class='"+(i<=_fi?"on":"")+"'>"+s+"</li>"}).join("")+"</ol>";
   var html="<h3>"+esc(o.order_id)+" · "+esc(o.status_label||o.status)+"</h3>"+
-    "<p>"+esc(o.service_type||"")+" "+esc(o.subject||"")+"</p>";
+    "<p>"+esc(o.service_type||"")+" "+esc(o.subject||"")+"</p>"+_fiveHtml;
   if(o.pay_amount&&o.status==="quoted"){var _exp=o.pay_expires_at?Date.parse(o.pay_expires_at):0;var _left=_exp?Math.max(0,Math.round((_exp-Date.now())/1000)):0;
     html+="<div class='pay-block'><b>扫码付款</b><p class='pay-big'>应付 ¥"+Number(o.pay_amount).toFixed(2)+"</p>"+
     "<p>扫码 · 金额照抄带尾数 · 备注订单号 <code>"+esc(o.order_id)+"</code> · 到账自动认单发密钥</p>"+
@@ -1213,3 +1214,10 @@ p.onclick=function(){e.prompt();p.remove()};document.body.appendChild(p);setTime
     });
   };
 })();
+
+/* p0 checkout inline validation */
+(function(){var c=document.getElementById('contact'),d=document.getElementById('deadline');
+function vc(){var e=document.getElementById('contactErr');if(!e||!c)return;var v=c.value.trim();e.textContent=!v?'':(/@/.test(v)&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?'邮箱格式不对，检查一下。':'')}
+function vd(){var e=document.getElementById('deadlineErr');if(!e||!d)return;e.textContent=d.value&&Date.parse(d.value)<Date.now()?'截止时间已过去，改一个将来时间。':''}
+if(c){c.addEventListener('input',vc);c.addEventListener('blur',vc)}
+if(d){d.addEventListener('input',vd);d.addEventListener('change',vd)}})();

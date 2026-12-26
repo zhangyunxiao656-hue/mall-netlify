@@ -67,6 +67,7 @@ table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:to
 <select id="dashDays"><option value="7">近7天</option><option value="30">近30天</option></select></div>
 <p class="hint" id="dashMsg">注册/流量/论坛/订单盈利/漏斗/趋势，真实到账与报价分开。</p>
 <div id="dash"></div><canvas id="dashChart" width="720" height="220" style="width:100%;background:#0d0b14;border-radius:12px"></canvas></section>
+<section class="card"><h2>全局搜索与对账</h2><div class="row"><input id="gq" type="search" placeholder="订单号 / 邮箱 / 学校 / 帖子 / 投诉" style="flex:2"><button id="gqGo" type="button">搜索</button><button id="reconLoad" type="button">对账五队列</button></div><div id="gqOut"></div><div id="reconOut"></div></section>
 <section class="card"><h2>订单</h2>
 <div class="row"><input id="q" type="search" placeholder="搜订单号 / 服务 / 联系方式" style="flex:2">
 <select id="stFilter"><option value="">全部状态</option></select>
@@ -311,4 +312,11 @@ function frAct(pid,act){if(!pid){$("frMsg").textContent="填帖子ID。";return}
 $("frPin").onclick=function(){frAct($("frPostId").value.trim(),"pin")};
 $("frEss").onclick=function(){frAct($("frPostId").value.trim(),"essence")};
 $("frHide").onclick=function(){frAct($("frPostId").value.trim(),"hide")};
+</script><script>
+document.getElementById('gqGo').addEventListener('click',function(){var q=document.getElementById('gq').value.trim();if(!q)return;
+fetch(API+'/api/admin/search?q='+encodeURIComponent(q),{headers:authHeaders()}).then(function(r){return r.json()}).then(function(d){
+document.getElementById('gqOut').innerHTML=d.ok?('<p>订单 '+d.orders.length+' · 帖子 '+d.posts.length+' · 投诉 '+d.complaints.length+'</p>'+d.orders.map(function(o){return '<p>'+esc(o.order_id)+' '+esc(o.status_label||o.status)+' '+esc(o.service_type||'')+'</p>'}).join('')+d.posts.map(function(p){return '<p>帖 '+esc(p.id)+' '+esc(p.title||p.text||'')+'</p>'}).join('')+d.complaints.map(function(c){return '<p>投诉 '+esc(c.id)+' '+esc(c.text||'')+'</p>'}).join('')):'搜索失败：'+esc(d.detail||'')}).catch(function(){document.getElementById('gqOut').textContent='搜索失败'})});
+document.getElementById('reconLoad').addEventListener('click',function(){
+fetch(API+'/api/admin/recon',{headers:authHeaders()}).then(function(r){return r.json()}).then(function(d){
+var q=d.queues||{};document.getElementById('reconOut').innerHTML='<p>待认单 '+(q.pending_match||0)+' · 金额不符 '+(q.amount_mismatch||0)+' · 迟付 '+(q.late_paid||0)+' · 重复付款 '+(q.duplicate||0)+' · 通知失败 '+(q.notify_failed||0)+'</p>'}).catch(function(){document.getElementById('reconOut').textContent='对账加载失败'})});
 </script></body></html>
