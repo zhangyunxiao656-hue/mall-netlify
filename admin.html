@@ -38,6 +38,11 @@ button.pri{background:#e6c887;color:#191307;border-color:#e6c887}button:disabled
 
 <div id="panel" hidden>
 <div class="stats" id="stats"></div>
+<section class="card" id="dashCard"><h2>数据看板</h2>
+<div class="row"><button id="dashLoad" type="button">加载看板</button>
+<select id="dashDays"><option value="7">近7天</option><option value="30">近30天</option></select></div>
+<p class="hint" id="dashMsg">注册/流量/论坛/订单盈利/漏斗/趋势，真实到账与报价分开。</p>
+<div id="dash"></div><canvas id="dashChart" width="720" height="220" style="width:100%;background:#0d0b14;border-radius:12px"></canvas></section>
 <section class="card"><h2>订单</h2>
 <div class="row"><input id="q" type="search" placeholder="搜订单号 / 服务 / 联系方式" style="flex:2">
 <select id="stFilter"><option value="">全部状态</option></select>
@@ -63,7 +68,38 @@ button.pri{background:#e6c887;color:#191307;border-color:#e6c887}button:disabled
 </div>
 <p class="hint"><a href="./" style="color:#e6c887">回商城</a></p>
 </div>
-<script src="config.js"></script>
+<script src="config.js">
+function esc2(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function kv(o){return Object.keys(o||{}).map(function(k){return esc2(k)+":"+esc2(o[k])}).join(" · ")||"无"}
+var dashData=null;
+function drawChart(){if(!dashData)return;var n=Number(document.getElementById("dashDays").value);
+var t=n===30?dashData.trend30:dashData.trend7;var c=document.getElementById("dashChart");var x=c.getContext("2d");
+x.clearRect(0,0,c.width,c.height);var series=[["registered","#e6c887"],["posts","#7fd4a8"],["orders","#7fb8d4"],["traffic","#d47fb8"]];
+var max=1;t.forEach(function(d){series.forEach(function(s){max=Math.max(max,d[s[0]]||0)})});
+series.forEach(function(s,si){x.strokeStyle=s[1];x.lineWidth=2;x.beginPath();
+t.forEach(function(d,i){var px=30+i*(c.width-50)/Math.max(1,t.length-1);var py=c.height-25-(d[s[0]]||0)/max*(c.height-50);
+i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();x.fillStyle=s[1];x.fillText(s[0],35+si*110,16)});
+x.fillStyle="#999";x.fillText(t[0].date,30,c.height-6);x.fillText(t[t.length-1].date,c.width-90,c.height-6)}
+document.getElementById("dashDays").addEventListener("change",drawChart);
+document.getElementById("dashLoad").addEventListener("click",function(){
+fetch(API+"/api/admin/dashboard",{headers:{"X-Admin-Token":token}}).then(function(r){return r.json()}).then(function(d){
+if(!d.ok){document.getElementById("dashMsg").textContent="加载失败："+(d.detail||"");return}
+dashData=d;var o=d.orders,f=d.forum,fu=d.funnel;
+document.getElementById("dash").innerHTML=
+"<p>注册总数 <b>"+esc2(d.registered_users)+"</b> · 今日 "+d.registered_today+" · 已认证 "+d.verified+" · 待审 "+d.pending_verify+" · 认证率 "+esc2(d.verify_rate_pct)+"%</p>"+
+"<p>身份分布："+kv(d.identity_dist)+"</p><p>学校分布："+kv(d.school_dist)+"</p>"+
+"<p>流量总访问(聚合) "+d.traffic.total+"</p>"+
+"<p>论坛：发帖 "+f.posts+" · 回复 "+f.replies+" · 签到 "+f.checkins+" · 资料下载 "+f.resource_downloads+" · 邀请 "+f.invites+" · 大使 "+f.ambassadors+"</p>"+
+"<p>订单：总 "+o.total+" · 待付 "+o.quoted+" · 已付 "+o.paid+" · 交付 "+o.delivered+" · 退款 "+o.refunded+" · 取消 "+o.cancelled+"</p>"+
+"<p>盈利：真实到账 ¥"+o.revenue_yuan+" · 报价合计 ¥"+o.quoted_yuan+" · 客单价 ¥"+o.avg_order_yuan+" · 券抵扣 ¥"+o.coupon_off_yuan+"</p>"+
+"<p>类目："+kv(o.by_service)+"</p>"+
+"<p>积分负债 "+o.points_liability+" 分(约¥"+o.points_liability_yuan+") · 收益待确认 "+o.earnings_pending_points+" 分</p>"+
+"<p>漏斗：访问 "+fu.visits+" → 注册 "+esc2(fu.registered)+" → 认证 "+fu.verified+" → 咨询/投诉+订单 "+fu.consulted+" → 下单 "+fu.ordered+" → 到账 "+fu.paid+"</p>"+
+"<p>转化率%："+kv(fu.rates_pct)+"</p>"+
+"<p>异常：待审 "+d.alerts.pending_verify+" · 举报 "+d.alerts.reports+" · 投诉 "+d.alerts.complaints+" · 冻结 "+d.alerts.frozen+" · 登录失败账号 "+d.alerts.login_fail_accounts+"</p>"+
+"<p class=hint>"+esc2(d.note)+"</p>";
+drawChart()}).catch(function(e){document.getElementById("dashMsg").textContent="加载失败"})});
+</script>
 <script>
 var API=(window.SHOP_CONFIG&&SHOP_CONFIG.API_BASE||"").replace(/\/$/,"");
 var LABELS={pending_clarify:"待问清要求",quoted:"待付款",deposit_paid:"已付定金",in_progress:"制作中",preview:"待验收",revising:"修改中",accepted:"已验收",balance_paid:"已付尾款",unlocked:"已解锁交付",delivered:"已交付",cancelled:"已取消",refunded:"已退款"};

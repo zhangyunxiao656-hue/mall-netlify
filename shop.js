@@ -1075,3 +1075,10 @@ if(req&&d.req&&req.value.trim().length<20)req.value=d.req;
     else setTimeout(warm,4000);
   }catch(e){}
 })();
+/* traffic-agg: aggregate page/from counts only, no personal tracking */
+(function(){try{var api=(window.SHOP_CONFIG&&SHOP_CONFIG.API_BASE||'').replace(/\/$/,'');if(!api)return;
+var page=(location.pathname.replace(/^\//,'').replace(/\.html$/,'')||'home');
+var from=new URLSearchParams(location.search).get('from')||'direct';
+var body=JSON.stringify({page:page,from:from});
+if(navigator.sendBeacon)navigator.sendBeacon(api+'/api/track',new Blob([body],{type:'application/json'}));
+else fetch(api+'/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).catch(function(){});}catch(e){}})();
