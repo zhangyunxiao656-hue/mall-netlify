@@ -48,6 +48,13 @@ button.pri{background:#e6c887;color:#191307;border-color:#e6c887}button:disabled
 <section class="card"><h2>论坛学校认证审核</h2>
 <p class="hint">学生证人工审核队列：核对学校全称与学号尾4位，通过后该用户才能挂校名发帖、建群、私聊。校园邮箱认证自动通过，也在这里留档。</p>
 <div class="row"><button id="fvLoad" type="button">加载认证申请</button></div><div id="fvs"><p class="hint">点加载查看待审与已审。</p></div></section>
+<section class="card"><h2>论坛管理</h2>
+<div class="row"><button id="frLoad" type="button">加载举报队列</button>
+<input id="frPostId" placeholder="帖子ID" style="flex:2">
+<button id="frPin" type="button">置顶/取消</button>
+<button id="frEss" type="button">精华/取消</button>
+<button id="frHide" class="ghost" type="button">隐藏帖子</button></div>
+<p class="hint" id="frMsg"></p><div id="frs"><p class="hint">点加载查看举报。</p></div></section>
 <section class="card"><h2>客户投诉</h2><div class="row"><button id="cmpLoad" type="button">加载投诉</button></div><div id="cmps"><p class="hint">点加载投诉查看。</p></div></section>
 <section class="card"><h2>评价审核</h2>
 <div class="row"><button id="revLoad" type="button">加载评价</button></div>
@@ -191,7 +198,28 @@ $("fvLoad").onclick=function(){call("GET","/api/admin/forum/verifications").then
     :r.status==="approved"?"<div class='row' style='margin-top:8px'><button data-a='reject' type='button'>撤销认证</button></div>":"");
   d.querySelectorAll("[data-a]").forEach(function(b){b.onclick=function(){b.disabled=true;
    call("POST","/api/admin/forum/verifications/"+encodeURIComponent(r.verify_id)+"/"+b.getAttribute("data-a"),{})
-   .then(function(y){if(y.ok)$("fvLoad").click();else{b.disabled=false;alert(y.d.detail||"审核失败")}})})});
+   .then(function(y){if(y.ok)$("fvLoad").click();else{b.disabled=false;alert(y.d.detail||"审核失败")}})}});
   $("fvs").appendChild(d)});})};
 if(token){$("token").value=token;load()}
+
+$("frLoad").onclick=function(){call("GET","/api/admin/forum/reports").then(function(y){
+ if(!y.ok){$("frs").innerHTML="<p class='hint'>加载失败。</p>";return}
+ var rows=y.d.reports||[];
+ $("frs").innerHTML=rows.length?rows.map(function(r){
+  return "<article class='ord'><h3>"+esc(r.post_id)+" <span class='badge'>"+esc(r.status)+"</span></h3>"+
+  "<div class='meta'>"+esc(r.nickname)+" · "+esc(r.school)+" · "+esc(r.reason)+" · "+esc((r.createdAt||"").replace("T"," ").slice(0,16))+"</div>"+
+  "<div class='row'><button type='button' data-fr-pin='"+esc(r.post_id)+"'>置顶/取消</button>"+
+  "<button type='button' data-fr-ess='"+esc(r.post_id)+"'>精华/取消</button>"+
+  "<button type='button' class='ghost' data-fr-hide='"+esc(r.post_id)+"'>隐藏</button></div></article>"}).join("")
+  :"<p class='hint'>暂无举报。</p>";
+ $("frs").querySelectorAll("[data-fr-pin]").forEach(function(b){b.onclick=function(){frAct(b.getAttribute("data-fr-pin"),"pin")}});
+ $("frs").querySelectorAll("[data-fr-ess]").forEach(function(b){b.onclick=function(){frAct(b.getAttribute("data-fr-ess"),"essence")}});
+ $("frs").querySelectorAll("[data-fr-hide]").forEach(function(b){b.onclick=function(){frAct(b.getAttribute("data-fr-hide"),"hide")}});
+})};
+function frAct(pid,act){if(!pid){$("frMsg").textContent="填帖子ID。";return}
+ call("POST","/api/admin/forum/"+encodeURIComponent(pid)+"/"+act,{}).then(function(y){
+  $("frMsg").textContent=y.ok?"已处理："+pid+" "+act:("失败："+(y.d.detail||y.status));})}
+$("frPin").onclick=function(){frAct($("frPostId").value.trim(),"pin")};
+$("frEss").onclick=function(){frAct($("frPostId").value.trim(),"essence")};
+$("frHide").onclick=function(){frAct($("frPostId").value.trim(),"hide")};
 </script></body></html>
