@@ -308,7 +308,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <details class="fold sm"><summary>更多选项：价格 / 标签 / 投票 / 匿名</summary><div class="fold-body"><label for="pPrice">二手价格（元）</label><input id="pPrice" type="number" min="0" max="100000" placeholder="二手帖填价格">
 <label for="pTags">标签（可选，空格分隔，最多3个）</label><input id="pTags" maxlength="60" placeholder="例如 高数 考研 宿舍">
 <label for="pPoll">投票选项（可选，每行一个，2-6个）</label><textarea id="pPoll" maxlength="300" placeholder="例如：食堂&#10;外卖" style="min-height:52px"></textarea>
-<label style="display:flex;gap:8px;align-items:center"><input id="pAnon" type="checkbox" style="width:auto">匿名发（树洞/表白墙，前台不显示昵称）</label>
+<label style="display:flex;gap:8px;align-items:center"><input id="pAnon" type="checkbox" style="width:auto">匿名发（不显示昵称）</label>
 </div></details><label for="pText">内容</label><textarea id="pText" maxlength="3000" placeholder="内容"></textarea>
 <div id="postComposer"></div>
 <input id="pHp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
@@ -322,7 +322,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <details class="fold"><summary>本周活动</summary><div class="fold-body"><div id="activityList"><span class="mut">加载中…</span></div></div></details>
 <details class="fold"><summary>今日十大</summary><div class="fold-body"><div id="top10List"><span class="mut">加载中…</span></div></div></details>
 <details class="fold"><summary>热帖榜</summary><div class="fold-body"><div id="hotList"><span class="mut">加载中…</span></div></div></details>
-<details class="fold"><summary>版规</summary><div class="fold-body"><p class="mut" style="margin:0">友善交流，禁广告、代考、刷单。违规可举报。</p></div></details>
+<details class="fold"><summary>版规</summary><div class="fold-body"><p class="mut" style="margin:0">禁广告、代考、刷单；违规可举报。</p></div></details>
 </aside></div>
 </section>
 
@@ -351,7 +351,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <section class="panel" id="view-schools" hidden>
 <section class="card"><h2>各学校简介与推荐</h2>
 <div class="row"><div><input id="schQ" maxlength="60" placeholder="搜学校 / 城市 / 吃喝玩乐"></div><div><button class="btn sm" id="schSearch" type="button">搜索</button></div></div>
-<p class="mut">每所学校一页：简介、学习、吃喝、玩乐、推荐。认证同学可投稿补充自己学校，投稿自动挂到本校。</p>
+<p class="mut">每校一页：简介、学习、吃喝、玩乐、推荐。认证后可投稿，自动挂到本校。</p>
 <details class="fold"><summary>＋ 投稿我学校的情况</summary><div class="fold-body">
 <div class="row"><div><label for="tipCat">分类</label><select id="tipCat"><option>学习</option><option>吃喝</option><option>玩乐</option><option>简介</option><option>推荐</option></select></div>
 <div><label for="tipText">内容</label><input id="tipText" maxlength="300" placeholder="例如 三食堂二楼麻辣香锅便宜好吃"></div></div>
@@ -395,8 +395,8 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <section class="card"><h2>我的</h2><div id="mineHead"><p class="mut">加载中…</p></div>
 <button class="btn sm" id="checkinBtn" type="button" style="margin-top:12px">每日签到</button>
 <p class="msg" id="checkinMsg" role="status"></p></section>
-<details class="fold" id="walletCard" open><summary>免费一星期 · 积分 · 勋章 · 折扣</summary><div class="fold-body"><div id="walletBox"><p class="mut">加载中…</p></div><div class="pills" id="redeemPills" style="margin-top:10px"><button class="pill" data-yuan="1" type="button">100分换1元券</button><button class="pill" data-yuan="3" type="button">300分换3元券</button><button class="pill" data-yuan="5" type="button">500分换5元券</button><button class="pill" data-yuan="10" type="button">1000分换10元券</button></div><p class="mut">每单限用一张积分券，抵扣不超过订单金额20%（向下取整到元），应付最低1元；券面额超过上限只抵上限，多余面额不找零不退分，选合适面额。</p><p class="msg" id="walletMsg" role="status"></p></div></details>
-<details class="fold" id="inviteCard"><summary>邀请好友 · 再续7天免费</summary><div class="fold-body"><div id="inviteBox"><p class="mut">新用户认证后免费使用7天；邀请好友入驻，你的免费期再+7天，双方得积分，同校更多。</p></div><div class="row"><div><label for="inviteCode">填同学的邀请码</label><input id="inviteCode" maxlength="20" placeholder="BQ-XXXXXX"></div><div style="display:flex;align-items:flex-end"><button class="btn sm" id="inviteRedeem" type="button">兑换积分</button></div></div><p class="msg" id="inviteMsg" role="status"></p></div></details>
+<details class="fold" id="walletCard" open><summary>免费一星期 · 积分 · 勋章 · 折扣</summary><div class="fold-body"><div id="walletBox"><p class="mut">加载中…</p></div><div class="pills" id="redeemPills" style="margin-top:10px"><button class="pill" data-yuan="1" type="button">100分换1元券</button><button class="pill" data-yuan="3" type="button">300分换3元券</button><button class="pill" data-yuan="5" type="button">500分换5元券</button><button class="pill" data-yuan="10" type="button">1000分换10元券</button></div><p class="mut">每单限一张券，最高抵20%（取整到元），应付最低1元；超额不找零不退分。</p><p class="msg" id="walletMsg" role="status"></p></div></details>
+<details class="fold" id="inviteCard"><summary>邀请好友 · 再续7天免费</summary><div class="fold-body"><div id="inviteBox"><p class="mut">认证后免费7天；邀好友再+7天，双方得积分，同校更多。</p></div><div class="row"><div><label for="inviteCode">填同学的邀请码</label><input id="inviteCode" maxlength="20" placeholder="BQ-XXXXXX"></div><div style="display:flex;align-items:flex-end"><button class="btn sm" id="inviteRedeem" type="button">兑换积分</button></div></div><p class="msg" id="inviteMsg" role="status"></p></div></details>
 <details class="fold"><summary>我的帖子</summary><div class="fold-body"><div id="myPosts"><p class="mut">加载中…</p></div></div></details>
 <details class="fold"><summary>我的收藏</summary><div class="fold-body"><div id="myBookmarks"><p class="mut">加载中…</p></div></div></details>
 <details class="fold"><summary>消息提醒</summary><div class="fold-body"><div id="myNotices"><p class="mut">加载中…</p></div>
@@ -410,7 +410,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <section class="panel" id="view-verify" hidden>
 <section class="card"><h2>学校强认证</h2>
 <div class="steps">
-<div class="step"><b>先选身份</b><p class="mut">学生、准新生、教师、校友、家长、商家、访客都有自己的核验方式和徽章，不能冒充。</p>
+<div class="step"><b>先选身份</b><p class="mut">各身份有对应核验与徽章，不得冒充。</p>
 <label for="vIdentity">你的身份</label><select id="vIdentity">
 <option value="student_undergrad">本科生</option><option value="student_college">专科生</option>
 <option value="student_master">研究生</option><option value="student_phd">博士生</option>
@@ -419,9 +419,9 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <option value="highschool">高中/中职生</option><option value="merchant">商家/机构</option>
 <option value="visitor">社会访客（不用审核）</option></select>
 <button class="btn sm ghost" id="vVisitor" type="button" style="margin-top:8px">访客直接进</button></div>
-<div class="step"><b>先填学校</b><p class="mut" id="vProbe">自己填学校全称，用校园邮箱验码即可；系统也会顺便识别校园网，识别到可一键确认。</p><button class="btn sm" id="vQuick" type="button" hidden>一键确认认证</button></div>
-<div class="step"><b>校园邮箱</b><p class="mut">.edu.cn 等教育邮箱收验证码；学校按邮箱域名、校园网、自填三路交叉核对，对不上强制纠正或拒绝。</p></div>
-<div class="step"><b>凭证审核</b><p class="mut">没有校园邮箱、没连校园网也能认证：传学生证/校园卡/录取通知书/在读证明/学籍或教务截图任一，人工审核。身份证号和人脸可打码，只露学校、姓名首字、学号尾号；审核后图片自动删除。</p></div>
+<div class="step"><b>先填学校</b><p class="mut" id="vProbe">填学校全称，校园邮箱验码；识别到校园网可一键确认。</p><button class="btn sm" id="vQuick" type="button" hidden>一键确认认证</button></div>
+<div class="step"><b>校园邮箱</b><p class="mut">教育邮箱收验证码；邮箱域名、校园网、自填三路核对，不符纠正或拒绝。</p></div>
+<div class="step"><b>凭证审核</b><p class="mut">无校园邮箱/校园网也可认证：传学生证等任一证明，人工审核。证件号、人脸可打码；审后删图。</p></div>
 </div>
 <p class="msg" id="vStatus" role="status"></p>
 <div class="pills" id="vMethodPills">
@@ -441,9 +441,9 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <div><label for="vSchool2">学校全称</label><input id="vSchool2" maxlength="60" list="vSchoolList" placeholder="打简称也行，如清华/北大"></div></div>
 <label for="vCardNo">学生证 / 学号</label><input id="vCardNo" maxlength="40" placeholder="只存哈希和尾4位，不存明文">
 <label for="vProofType">凭证类型（按身份选）</label><select id="vProofType"><option>学生证</option><option>校园卡</option><option>录取通知书</option><option>在读证明</option><option>学籍证明截图</option><option>教务或一卡通截图</option><option>图书馆证</option><option>教职工工牌</option><option>在职证明</option><option>毕业证</option><option>学位证</option><option>营业执照</option></select>
-<label for="vProofFile">凭证图片（自动压缩并去掉照片定位信息；身份证号/人脸可先打码）</label><input id="vProofFile" type="file" accept="image/png,image/jpeg,image/webp">
+<label for="vProofFile">凭证图片（自动压缩去定位；证件号/人脸可打码）</label><input id="vProofFile" type="file" accept="image/png,image/jpeg,image/webp">
 <p class="msg" id="vProofMsg" role="status"></p>
-<label for="vSponsor">同校担保人ID（可选，已认证同校同学的ID，只作审核参考）</label><input id="vSponsor" maxlength="60" placeholder="可选，不填也能审核">
+<label for="vSponsor">同校担保人ID（可选，仅供审核）</label><input id="vSponsor" maxlength="60" placeholder="可选，不填也能审核">
 <label for="vNote">补充说明（可选）</label><input id="vNote" maxlength="300" placeholder="例如 2024级计算机学院">
 <button class="btn sm" id="vApply" type="button" style="margin-top:14px">提交凭证审核</button>
 </div>
@@ -454,7 +454,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <footer><div class="foot-links"><a href="./">首页</a><a href="services">服务</a><a href="forum">交流论坛</a><a href="help">帮助中心</a><a href="complaint">投诉</a><a href="privacy">隐私说明</a></div>
 </footer>
 <section class="card" id="ambCard"><h3>校园大使专区</h3>
-<p class="mut">已认证学生/教师可申请大使：帮助同学、补资料、答疑、组织活动，攒积分与勋章，挂专属大使徽章。</p>
+<p class="mut">已认证学生/教师可申请大使：帮同学、补资料、答疑，攒积分勋章。</p>
 <label for="ambReason">申请理由</label><input id="ambReason" maxlength="500" placeholder="为什么想当大使、能带来什么">
 <label for="ambRes">社团/班级资源</label><input id="ambRes" maxlength="500" placeholder="例如 计算机协会、班委、社团群">
 <button class="btn sm" id="ambApply" type="button">申请校园大使</button>

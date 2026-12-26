@@ -54,7 +54,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <h1>个人中心</h1><p class="sub" id="sub">正在读取你的账号…</p>
 <section class="card" id="guest" hidden>
 <h2 style="margin-top:0">还没有登录</h2>
-<p class="muted">登录后这里能看我的订单、论坛积分和账号设置；不登录也能游客下单。</p>
+<p class="muted">登录看订单、积分与设置；不登录也能下单。</p>
 <a class="btn" href="/">回首页登录 / 注册</a>
 </section>
 <div id="panel" hidden>
@@ -62,12 +62,12 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <div style="min-width:0"><h2><span id="nick">宝库用户</span><span class="title-badge" id="titleBadge" hidden></span><span class="badge" id="roleBadge">普通用户</span></h2>
 <div class="sig" id="sig"></div>
 <div class="muted" id="meta"></div><div class="muted" id="email" style="font-size:13px"></div></div></div>
-<details style="margin-top:14px"><summary style="cursor:pointer;color:#e6c887">编辑资料：头像、昵称、头衔、个性签名</summary>
+<details style="margin-top:14px"><summary style="cursor:pointer;color:#e6c887">编辑资料</summary>
 <label for="pNick">昵称</label><input id="pNick" maxlength="24" placeholder="你在宝库的名字">
 <label for="pTitle">头衔（最多12字）</label><input id="pTitle" maxlength="12" placeholder="如：考研人 / 资料达人 / 新生">
 <label for="pSig">个性签名（最多60字）</label><input id="pSig" maxlength="60" placeholder="一句话介绍自己">
 <label>头像底色</label><div class="swatches" id="swatches"></div>
-<label for="pAvatar">或上传头像照片（选好自动压缩保存，手机大图也可以）</label><input id="pAvatar" type="file" accept="image/*,.heic,.heif,.jpg,.jpeg,.png,.gif,.webp,.bmp,.avif">
+<label for="pAvatar">上传头像（自动压缩）</label><input id="pAvatar" type="file" accept="image/*,.heic,.heif,.jpg,.jpeg,.png,.gif,.webp,.bmp,.avif">
 <button class="btn" id="saveProfile" type="button">保存资料</button>
 <div class="msg" id="pMsg" role="status"></div></details></section>
 <section class="card" id="orders"><h2 style="margin-top:0">我的订单</h2>
@@ -79,7 +79,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <a class="entry" href="/forum?view=learn"><b>学习库</b><span>每日一课，学完加积分</span></a>
 <a class="entry" href="/chat"><b>客服小墨</b><span>下单咨询、订单问题</span></a>
 <a class="entry" href="/complaint"><b>投诉与售后</b><span>专人处理售后</span></a>
-<a class="entry admin" id="adminEntry" href="/admin" hidden><b>管理后台</b><span>订单、报价、论坛审核、投诉处理（管理员）</span></a>
+<a class="entry admin" id="adminEntry" href="/admin" hidden><b>管理后台</b><span>管理员专用</span></a>
 </section>
 <section class="card"><h2 style="margin-top:0">账号设置</h2>
 <label for="phone">手机号（选填）</label><input id="phone" autocomplete="tel" placeholder="手机号">
