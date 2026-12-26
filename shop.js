@@ -743,7 +743,14 @@ function renderOrder(o,files,box){
   var div=document.createElement("article");div.className="sample";
   var html="<h3>"+esc(o.order_id)+" · "+esc(o.status_label||o.status)+"</h3>"+
     "<p>"+esc(o.service_type||"")+" "+esc(o.subject||"")+"</p>";
-  if(o.pay_amount)html+="<p>应付 ¥"+Number(o.pay_amount).toFixed(2)+"，备注写订单号</p>";
+  if(o.pay_amount&&o.status==="quoted"){var _exp=o.pay_expires_at?Date.parse(o.pay_expires_at):0;var _left=_exp?Math.max(0,Math.round((_exp-Date.now())/1000)):0;
+    html+="<div class='pay-block'><b>付款流程：扫码付款认单</b><p class='pay-big'>应付 ¥"+Number(o.pay_amount).toFixed(2)+"</p>"+
+    "<p>1 扫下面微信或支付宝商户码 &nbsp; 2 金额照抄带尾数 &nbsp; 3 备注写订单号 <code>"+esc(o.order_id)+"</code> &nbsp; 4 到账分毫不差自动认单发密钥</p>"+
+    (_exp?("<p class='hint'>"+(_left>0?("付款单剩余约 "+Math.ceil(_left/60)+" 分钟，过期不要付，找客服小墨重新报价。"):"付款单已过期，不要付款，找客服小墨重新报价。")+"</p>"):"")+
+    "<div class='pay-qrs'><figure><img src='/pay-wechat-merchant.png' alt='微信商户收款码' loading='lazy'><figcaption>微信扫码</figcaption></figure>"+
+    "<figure><img src='/pay-alipay-merchant.png' alt='支付宝商户收款码' loading='lazy'><figcaption>支付宝扫码</figcaption></figure></div>"+
+    "<p class='hint'>多付少付都认不了，截图不算到账，以到账为准。对不上不要付，先问客服小墨。</p></div>";}
+  else if(o.status==="pending_clarify"){html+="<div class='pay-block'><b>付款流程</b><p>1 核对需求报价 → 2 你确认报价 → 3 这里显示收款码扫码付款（备注订单号）→ 4 到账认单。还没报价，不要先付款。</p></div>";}
   if(o.events&&o.events.length)html+="<p class='hint'>"+o.events.map(function(e){return esc(e.note||e.type)}).join(" → ")+"</p>";
   html+="<div class='sample-links'></div><div class='pay-row'>"+
     "<label>传资料原件 <input type='file' class='upMat'></label>"+

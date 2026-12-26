@@ -1371,3 +1371,23 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator{filter:invert(.8
  #xmFab{width:42px!important;height:42px!important;right:10px!important}
  .count{padding-right:4px}
 }
+/* order-fix2-20261226 顶栏用户名/dock/付款块 */
+.nav-in{min-width:0}
+.logo{flex:none}
+.nav-auth{flex:0 1 auto;min-width:0}
+.pay-block{background:#141021;border:1px solid rgba(230,200,135,.4);border-radius:16px;padding:16px;margin:12px 0;color:#f3ead6;line-height:1.75}
+.pay-block .pay-big{font-size:26px;font-weight:900;color:#e6c887;margin:6px 0}
+.pay-block code{color:#ffe1a8;word-break:break-all}
+.pay-qrs{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.pay-qrs figure{margin:0;text-align:center;color:#b8ae9c;font-size:13px}
+.pay-qrs img{width:150px;height:150px;object-fit:contain;background:#fff;border-radius:12px;padding:6px}
+@media(max-width:720px){
+ nav{padding:0 10px!important}
+ .nav-in{gap:8px!important;padding:8px 8px 8px 14px!important}
+ .logo{font-size:15px!important}
+ .nav-auth{max-width:30vw!important;padding:8px 12px!important;font-size:14px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .nav-cta{flex:none;padding:9px 14px!important;font-size:14px!important}
+ main,.wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+ .sample,.card{scroll-margin-bottom:120px}
+ .pay-qrs img{width:132px;height:132px}
+}

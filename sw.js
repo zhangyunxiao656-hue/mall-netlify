@@ -1,6 +1,6 @@
 /* 宝库弱网优化 netopt-20261226: 缓存优先秒开, 后台静默更新, 永不裸奔。 */
-const CACHE = 'baoku-v20261226-orderfix1';
-const CORE = ['./', '/shop.css?v=20261226orderfix1', '/shop.js?v=20261226orderfix1', '/detail.css?v=20261226orderfix1', '/detail.js?v=20261226orderfix1'];
+const CACHE = 'baoku-v20261226-orderfix2';
+const CORE = ['./', '/shop.css?v=20261226orderfix2', '/shop.js?v=20261226orderfix2', '/detail.css?v=20261226orderfix2', '/detail.js?v=20261226orderfix2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(CORE.map(u => c.add(u)))).then(() => self.skipWaiting()));
 });
