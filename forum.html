@@ -602,7 +602,7 @@ $('vSendCode').onclick=function(){
  if(!nick||!email){vSay('填昵称和校园邮箱就行，学校名自动识别。',1);return}
  this.disabled=true;vSay('发送中…');
  api('POST','/api/forum/verify/start',{nickname:nick,school:school,edu_email:email}).then(function(v){
-  $('vSendCode').disabled=false;vSay(v.d.detail||(v.ok?'验证码已发送':'发送失败'),!v.ok);
+  $('vSendCode').disabled=false;vSay(v.d.detail||(v.ok?'验证码已发送，通常1分钟内到，没到看垃圾箱':'发送失败'),!v.ok);
  }).catch(function(){$('vSendCode').disabled=false;vSay('网络不通，发送失败。',1)});};
 $('vConfirm').onclick=function(){
  var nick=$('vNick1').value.trim(),school=$('vSchool1').value.trim(),email=$('vEmail').value.trim(),code=$('vCode').value.trim();
