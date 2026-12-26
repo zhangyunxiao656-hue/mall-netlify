@@ -806,8 +806,8 @@ function renderOrder(o,files,box){
     "<div class='bk-pay-remark'><span>备注</span><code>"+esc(o.order_id)+"</code><button type='button' class='bk-copy-remark' data-copy-remark='"+esc(o.order_id)+"'>复制</button></div>"+
     (_exp?("<p class='bk-pay-exp'>"+(_left>0?("剩余约 "+Math.ceil(_left/60)+" 分钟内付款，过期别付，找小墨重报价"):"已过期，别付，找小墨重报价")+"</p>"):"")+
     "<div class='pay-qrs'>"+
-    "<figure class='bk-qr bk-qr-wx'><figcaption><b>微信支付</b><span>经营码</span></figcaption><img src='/pay-wechat-merchant.svg?v=20261227qrstyle1' alt='微信经营码 夏念晚冬 经营' loading='lazy'><p>夏念晚冬 · 经营</p></figure>"+
-    "<figure class='bk-qr bk-qr-ali'><figcaption><b>支付宝</b><span>经营码</span></figcaption><img src='/pay-alipay-merchant.svg?v=20261227qrstyle1' alt='支付宝经营码 宝库 经营' loading='lazy'><p>宝库 · 经营</p></figure></div>"+
+    "<figure class='bk-qr bk-qr-wx'><figcaption><b>微信支付</b><span>经营码</span></figcaption><img src='/pay-wechat-merchant.svg?v=20261227qrstyle1' alt='微信经营码 夏念晚冬 经营' loading='lazy'><p>微信 · 夏念晚冬（经营）</p></figure>"+
+    "<figure class='bk-qr bk-qr-ali'><figcaption><b>支付宝</b><span>经营码</span></figcaption><img src='/pay-alipay-merchant.svg?v=20261227qrstyle1' alt='支付宝经营码 宝库 经营' loading='lazy'><p>支付宝 · 宝库（经营）</p></figure></div>"+
     "<p class='bk-pay-note'>到账自动认单发密钥 · 多付少付认不了，以到账为准</p></div>";}
   else if(o.status==="pending_clarify"){html+="<div class='pay-block'><b>付款码生成中</b><p>正在自动报价出码，本页每2秒自动重试，不用刷新，先别付。</p><button class='btn btn-s' type='button' id='bkPayRefresh'>立即重试出码</button></div>";}
   if(o.events&&o.events.length)html+="<p class='hint'>"+o.events.map(function(e){return esc(e.note||e.type)}).join(" → ")+"</p>";
