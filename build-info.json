@@ -1,6 +1,6 @@
 {
  "files": 177,
- "bytes": 25409518,
+ "bytes": 25419950,
  "list": [
   {
    "path": ".nojekyll",
@@ -44,8 +44,8 @@
   },
   {
    "path": "chat.html",
-   "bytes": 13608,
-   "sha256": "529bd36ae628376e"
+   "bytes": 18828,
+   "sha256": "c33c5627ab723b0f"
   },
   {
    "path": "complaint.html",
@@ -864,8 +864,8 @@
   },
   {
    "path": "shop.js",
-   "bytes": 95611,
-   "sha256": "08ef775afba36c16"
+   "bytes": 100822,
+   "sha256": "48d8b9010b3becc9"
   },
   {
    "path": "sitemap.xml",
@@ -879,8 +879,8 @@
   },
   {
    "path": "sw.js",
-   "bytes": 3451,
-   "sha256": "2854b2cd5c662f6e"
+   "bytes": 3452,
+   "sha256": "83d0aa63aaa0f9ea"
   },
   {
    "path": "terms.html",

@@ -667,13 +667,63 @@ var KB=[
 {k:["微信","支付宝","联系","人工","客服电话"],a:"就在这里问我就可以啦，我一直在线陪你哒～(｡･ω･｡)ﾉ♡ 价格、流程、交付、退款，什么都可以问哦。问得具体一点，我答得更准呢，快试试呀～"},
 {k:["你好","在吗","hi","hello"],a:"你好呀你好呀，我是小墨，见到你超开心的～(｡･ω･｡)ﾉ♡ 价格、流程、交付都可以直接打字问我哦，或者点下面可爱的快捷问题也行哒。慢慢来，不着急，我陪你慢慢看呀～"}
 ];
-var CHIPS=["价格怎么算","怎么下单","多久交付","怎么付款","不满意能退吗","密钥怎么用"];
+var CHIPS=["查我的订单","价格怎么算","怎么下单","多久交付","怎么付款","不满意能退吗","密钥怎么用"];
 var fab=document.getElementById("xmFab"),panel=document.getElementById("xmPanel"),msgs=document.getElementById("xmMsgs"),input=document.getElementById("xmInput"),chips=document.getElementById("xmChips");
 if(!panel||!msgs||!input||!chips){window.__xiaomo={open:function(){location.href="chat"}};return}
 var greeted=false;
 function add(text,me){var d=document.createElement("div");d.className="xm-msg "+(me?"me":"bot");d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;try{var h=JSON.parse(localStorage.getItem("xmChat")||"[]");h.push({t:text,me:!!me,at:Date.now()});localStorage.setItem("xmChat",JSON.stringify(h.slice(-30)))}catch(e){}}
 function answer(q){var s=q.toLowerCase();if(/格式|word|pdf|源文件/.test(s))return KB[8].a;var svc=[["简历","简历制作 ¥20 起哦，一页版加 Word/PDF 都给你哒～"],["翻译","翻译 ¥20 起呀，按字数和语种核对后确认哦～"],["论文","论文成稿 ¥25/3000字哦，做排版润色成品交付哒～"],["ppt","PPT制作 ¥30 起呀，封面内页统一风格哦～"],["平面","平面设计 ¥30 起哦，海报封面都可以哒～"],["cad","CAD制图 ¥60 起呀，交工程图加DXF源文件哦～"],["视频","视频制作 ¥60 起哦，时长风格先告诉我呀～"],["电路","电路/PCB制作 ¥80 起呀，先核对需求再确认哦～"],["网站","网站制作 ¥100 起哦，功能页数说清更准哒～"],["3d","3D建模 ¥100 起呀，先看参考图再确认哦～"],["unity","Unity制作 ¥120 起哦，交脚本和接入说明哒～"],["ue","UE制作 ¥150 起呀，交源码和说明哦～"]];if(/代写|降重|降ai|代考/.test(s))return KB[10].a;if(/多少钱|价格|收费|报价|费用/.test(s)){for(var n=0;n<svc.length;n++){if(s.indexOf(svc[n][0])>-1)return svc[n][1]+"(｡･ω･｡)ﾉ♡ 复杂一点的需求我会先仔细核对，再确认报价，你点头才付款哦～"}}for(var i=0;i<KB.length;i++){for(var j=0;j<KB[i].k.length;j++){if(s.indexOf(KB[i].k[j])>-1)return KB[i].a}}return "唔，这个我怕答不准呢，不敢乱说哦 (´･ω･`)。你把需求在下单页填清楚一点呀，我核对后认真给你报价哒；也可以换个说法再问我，或者点下面的快捷问题试试哦～"}
-function send(q){q=(q||input.value).trim();if(!q)return;add(q,true);input.value="";setTimeout(function(){add(answer(q),false)},350)}
+
+/* xm-order-query-v1 客服真查订单 */
+function xmApi(){return (window.SHOP_CONFIG&&SHOP_CONFIG.API_BASE)||"https://thorough-victory-production.up.railway.app"}
+function xmOrderId(q){var m=String(q||"").toUpperCase().match(/BK[A-Z0-9]{10,}/);if(m)return m[0];
+ if(/查.*订单|订单.*(状态|进度|到哪|查)|我的订单/.test(q)){try{return localStorage.getItem("bk_last_order")||""}catch(e){}}return ""}
+function xmContact(){try{var u=JSON.parse(localStorage.getItem("bk_user")||"null");if(u&&u.email)return u.email;
+ var d=JSON.parse(localStorage.getItem("baoku-draft2")||"null");if(d&&d.contact)return d.contact}catch(e){}return ""}
+function xmMoney(v){return v==null?"未报价":"¥"+Number(v).toFixed(2)}
+function xmNext(o){var m={pending_clarify:"下一步：我们先问清要求再报价，还没报价、不用付款哦。报价出来我会第一时间告诉你哒～",
+ quoted:"下一步：确认报价后到「我的订单」扫码付款，金额尾数照抄、备注订单号，10分钟内付哦，过期就不要付啦～",
+ deposit_paid:"下一步：定金已到账，马上开工做预览，做好发你验收哦～",
+ in_progress:"下一步：正在制作中，做好预览就发你验收哦～",
+ preview:"下一步：预览已出，到「我的订单」看预览，满意确认验收、要改逐条写清哦～",
+ revising:"下一步：正在按你的意见修改，改完发新版给你确认哦～",
+ accepted:"下一步：已验收确认，付尾款后解锁无水印源文件哦～",
+ balance_paid:"下一步：尾款已到账，用密钥解锁就能下载交付文件啦～",
+ unlocked:"下一步：已解锁，到「我的订单」下载交付文件就可以啦～",
+ delivered:"这单已经交付完成啦，文件在「我的订单」里，弄丢了喊我重发哦～",
+ cancelled:"这单已取消，如需重新做直接下新单就好哦～",
+ refunded:"这单已退款，退款原路退回付款账户哦～",
+ pay_expired:"这单付款超时已关闭，不要再付啦。需要的话重新下单、重新报价哦～",
+ amount_mismatch:"这单金额不符待核对，先不要再付款，我核对流水后告诉你哦～",
+ disputed:"这单争议处理中，我盯着处理，有结果马上告诉你哦～"};
+ return m[o.status]||"下一步看「我的订单」里的最新动态哦～"}
+function xmFmtOrder(d,files){var o=d.order||d;var L=[];
+ L.push("查到啦，我刚真查了后台哦 (｡･ω･｡)ﾉ♡");
+ L.push("订单号："+o.order_id);
+ L.push("当前状态："+(o.status_label||o.status));
+ if(o.subject)L.push("内容："+o.subject+(o.service_type?"（"+o.service_type+(o.tier?" · "+o.tier:"")+"）":""));
+ if(o.deadline)L.push("截止时间："+o.deadline);
+ if(d.order){L.push("报价："+xmMoney(o.quote_amount)+(o.pay_amount!=null?"，应付："+xmMoney(o.pay_amount)+(o.tail?"（含尾数0."+String(o.tail).padStart(2,"0")+"，照抄别改）":""):""));
+  if(o.pay_status_label)L.push("付款状态："+o.pay_status_label+(o.paid_amount!=null?"，已付："+xmMoney(o.paid_amount):""));
+  if(o.status==="quoted"&&o.pay_expires_at){var left=Math.round((Date.parse(o.pay_expires_at)-Date.now())/60000);
+   L.push(left>0?"付款还剩约"+left+"分钟，过期不要付哦～":"付款已过期，不要付啦，重新报价哦～")}
+  if(files&&files.length){var pv=files.filter(function(f){return f.kind==="preview"}).length;
+   var dv=files.filter(function(f){return f.kind==="delivery"}).length;
+   L.push("文件：预览"+pv+"个、交付"+dv+"个，在「我的订单」里看哦～")}
+  else if(["preview","accepted","balance_paid","unlocked","delivered"].indexOf(o.status)>-1)L.push("文件：还没看到文件记录，我帮你盯着哦～");
+  if(o.events&&o.events.length){var e=o.events[o.events.length-1];
+   L.push("最新动态："+(e.note||e.type)+(e.at?"（"+String(e.at).replace("T"," ").slice(0,16)+"）":""))}
+ }else{L.push("报价和付款详情要登录下单账号、或在「我的订单」填下单联系方式才能看哦，我先把真状态告诉你啦～")}
+ L.push(xmNext(o));return L.join("\n")}
+function xmQueryOrder(id){var tk="";try{tk=localStorage.getItem("bk_token")||""}catch(e){}
+ var c=xmContact();var url=xmApi()+"/api/orders/"+encodeURIComponent(id)+(c?"?contact="+encodeURIComponent(c):"");
+ return fetch(url,{headers:tk?{Authorization:"Bearer "+tk}:{}}).then(function(r){
+  return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,d:d}})})
+ .then(function(x){if(x.ok&&x.d&&x.d.ok)return xmFmtOrder(x.d,x.d.files);
+  if(x.d&&x.d.detail)return "唔，我真查了后台，这个订单号查不到哦 (´･ω･`)："+x.d.detail+"。你核对一下订单号有没有抄错，订单号是BK开头那串哦～";
+  return "唔，我真查了后台没查到这单哦 (´･ω･`)，核对一下订单号有没有抄错呀～"})
+ .catch(function(){return "唔，我刚真查后台时网络没通，没查到就不乱说哦 (´･ω･`)。你稍后再发一次订单号，我马上再查呀～"})}
+function send(q){q=(q||input.value).trim();if(!q)return;add(q,true);input.value="";var oid=xmOrderId(q);if(oid){add("收到订单号啦，我现在就去后台真查，稍等我一下下哦～",false);xmQueryOrder(oid).then(function(t){add(t,false)});return}setTimeout(function(){add(answer(q),false)},350)}
 CHIPS.forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=function(){send(c)};chips.appendChild(b)});
 function toggle(open){panel.classList.toggle("open",open);fab.setAttribute("aria-expanded",open?"true":"false");if(open){if(!greeted){greeted=true;try{var h=JSON.parse(localStorage.getItem("xmChat")||"[]").filter(function(m){return Date.now()-m.at<7*864e5});if(h.length){h.forEach(function(m){var d=document.createElement("div");d.className="xm-msg "+(m.me?"me":"bot");d.textContent=m.t;msgs.appendChild(d)});msgs.scrollTop=msgs.scrollHeight}else add("你好呀，我是小墨，见到你好开心～(｡･ω･｡)ﾉ♡ 价格、流程、交付、退款都可以问我哦，点下面的快捷问题也超方便哒，慢慢来不着急呀～",false)}catch(e){add("你好呀，我是小墨，见到你好开心～(｡･ω･｡)ﾉ♡ 价格、流程、交付、退款都可以问我哦，点下面的快捷问题也超方便哒，慢慢来不着急呀～",false)}}setTimeout(function(){input.focus()},60)}}
 fab.onclick=function(){if(window.__xmSuppress){window.__xmSuppress=false;return}toggle(!panel.classList.contains("open"))};
