@@ -287,7 +287,8 @@ footer{margin-top:36px!important;padding-top:22px!important;line-height:1.9}
  .reply-n{flex-basis:42px!important;width:42px!important;height:46px!important}
  .card{padding:14px!important}
 }
-</style></head>
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a0910"><link rel="apple-touch-icon" href="icon-192.png">
+</head>
 <body>
 <nav><div class="nav-in"><a class="brand" href="./">宝库<b>接单</b></a><a href="./">首页</a><a href="services">服务</a><a href="forum" aria-current="page">交流论坛</a><a href="order">我的订单</a><a href="chat">客服小墨</a></div></nav>
 <main class="wrap">
@@ -1277,4 +1278,5 @@ window.baokuPostStatus=function(pid,st){var t='';try{t=(JSON.parse(localStorage.
 </script>
 <button class="fab" id="fabPost" type="button" aria-label="发新帖">＋</button>
 <script>document.getElementById("fabPost").onclick=function(){var t=document.querySelector('[data-view="hall"]');if(t)t.click();var f=document.getElementById("postFold");f.open=true;f.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(function(){document.getElementById("pTitle").focus()},350)};</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})})}</script>
 </body></html>

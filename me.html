@@ -47,7 +47,8 @@ input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(230,
 @media(max-width:360px){.nav-links a:nth-child(3){display:none}.announce,.announcement{padding:10px 12px!important;font-size:13px!important;line-height:1.5!important}}
 .acct-fold{margin-top:10px}.acct-fold>summary{cursor:pointer;color:#e6c887;padding:10px 4px;font-weight:700}
 body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-</style></head>
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a0910"><link rel="apple-touch-icon" href="icon-192.png">
+</head>
 <body>
 <nav><div class="nav-in"><a class="brand" href="/">宝<b>库</b></a><a href="/services">服务</a><a href="/forum">论坛</a><a href="/me#orders">我的</a></div></nav>
 <main class="wrap">
@@ -285,5 +286,6 @@ $("logout").onclick=function(){
  localStorage.removeItem("bk_token");localStorage.removeItem("bk_user");location.href="/"};
 })();
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})})}</script>
 </body>
 </html>

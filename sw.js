@@ -1,6 +1,6 @@
 /* 宝库弱网优化 netopt-20261226: 缓存优先秒开, 后台静默更新, 永不裸奔。 */
-const CACHE = 'baoku-v20261226-space1';
-const CORE = ['./', '/shop.css?v=20261226space1', '/shop.js?v=20261226space1', '/detail.css?v=20261226space1', '/detail.js?v=20261226space1'];
+const CACHE = 'baoku-v20261226-content1';
+const CORE = ['./', '/shop.css?v=20261226content1', '/shop.js?v=20261226content1', '/detail.css?v=20261226content1', '/detail.js?v=20261226content1'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(CORE.map(u => c.add(u)))).then(() => self.skipWaiting()));
 });
@@ -22,6 +22,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
   if (url.pathname.includes('/api/') || url.pathname.endsWith('/config.js')) return;
+  if (/^\/(me|chat|admin)(\.html)?$/.test(url.pathname)) return; /* bk-no-cache-personal 个人页不进缓存 */
   if (/\.(pdf|docx|pptx|xlsx|mp4|dxf|obj|stl|csv|md|py|srt|cs|cpp|h|cir|gbr)$/i.test(url.pathname)) return;
   if (req.mode === 'navigate') {
     // 弱网: HTML network-first, 3.5秒超时才给缓存, 防旧版长期不更新

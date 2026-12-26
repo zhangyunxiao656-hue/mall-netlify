@@ -77,7 +77,8 @@ nav a{letter-spacing:.08em}
 @media(max-width:360px){.nav-links a:nth-child(3){display:none}.announce,.announcement{padding:10px 12px!important;font-size:13px!important;line-height:1.5!important}}
 .acct-fold{margin-top:10px}.acct-fold>summary{cursor:pointer;color:#e6c887;padding:10px 4px;font-weight:700}
 body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-</style><style id="audit-fix-page">@media(max-width:640px){table{display:block;overflow-x:auto}th{white-space:normal!important;width:auto!important}}</style></head>
+</style><style id="audit-fix-page">@media(max-width:640px){table{display:block;overflow-x:auto}th{white-space:normal!important;width:auto!important}}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a0910"><link rel="apple-touch-icon" href="icon-192.png">
+</head>
 <body><noscript><p style="padding:16px;text-align:center">请开启 JavaScript。</p></noscript>
 <nav><div class="nav-in"><a class="brand" href="./">宝库<b>接单</b></a><a href="./">首页</a><a href="status">订单状态</a><a href="help">帮助中心</a><a href="privacy" aria-current="page">隐私说明</a><a href="terms">服务条款</a><a href="complaint">投诉</a></div></nav>
 <main class="wrap">
@@ -96,6 +97,9 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <tr><th>内容</th><th>存什么</th><th>留多久</th></tr>
 <tr><td>下单草稿</td><td>服务、格式、身份/场景、档位、报价试算、科目、截止时间、<strong>联系方式</strong>、学校（选填）、需求说明，以及资料<strong>文件名与大小</strong>（不含文件内容）</td><td>7 天自动过期；提交成功或点「清空草稿」立即删除</td></tr>
 <tr><td>匿名计数</td><td>仅记浏览/点击次数，不记姓名、联系方式、需求，不上传；开启 DNT 不计数</td><td>直到你清除，见下方按钮</td></tr>
+<tr><td>登录与论坛身份</td><td>登录令牌（bk_token）、账号昵称/邮箱（bk_user）、论坛身份（bk_forum_identity）</td><td>直到你退出登录或清除本机记录</td></tr>
+<tr><td>客服聊天</td><td>与小墨的聊天记录（xmChat）与客服窗状态</td><td>直到你清除本机记录</td></tr>
+<tr><td>偏好与最近订单</td><td>收藏、购物车、公告已读、最近订单号</td><td>直到你清除本机记录</td></tr>
 <tr><td>偏好与防滥用</td><td>密钥核验失败次数与锁定时间</td><td>直到你清除或核验成功</td></tr>
 </table>
 <p>共用设备请及时清空草稿。</p>
@@ -115,7 +119,8 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
 <section class="card"><h2>经过第三方的部分</h2>
 <ul>
-<li><strong>网站托管：</strong>由 GitHub Pages 托管，访问日志按其政策记录。</li>
+<li><strong>订单与账号服务：订单、账号、论坛与文件经本站后端（Railway / Eurobase）与数据库（Supabase）处理，邮箱验证码经邮件服务（Appwrite）发送，仅用于下单、交付与售后。
+网站托管：</strong>由 GitHub Pages 托管，访问日志按其政策记录。</li>
 <li><strong>扫码付款：</strong>仅见金额、备注、昵称，用于认单退款；不经手卡号与支付密码。</li>
 <li><strong>付款链接：</strong>付款链接含订单号与金额，不要转发。</li>
 </ul></section>
@@ -146,5 +151,6 @@ document.getElementById("clearLocal").onclick=function(){
   document.getElementById("clearMsg").textContent="已清除：下单草稿、匿名计数、偏好与核验记录。";
 };
 </script>
-<section><h2>账号、订单与文件</h2><p>邮箱注册，手机号选填。订单与文件仅下单账号、核对联系方式者及后台可见。交付保留7天；删除找客服小墨。评价审核后展示。</p></section><script src="detail.js?v=20261226globalaudit2" defer></script></body>
+<section><h2>账号、订单与文件</h2><p>邮箱注册，手机号选填。订单与文件仅下单账号、核对联系方式者及后台可见。交付保留7天；删除找客服小墨。评价审核后展示。</p></section><script src="detail.js?v=20261226globalaudit2" defer></script><script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})})}</script>
+</body>
 </html>
