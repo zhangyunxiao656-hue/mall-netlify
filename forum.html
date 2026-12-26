@@ -381,6 +381,8 @@ nav a{font-size:13.5px!important;min-height:42px!important;white-space:nowrap}
 #postList{padding-bottom:56px}
 @media(max-width:640px){.ba-head h1{font-size:19px!important}.mtabs{top:43px!important}}
 </style>
+<style id="forum-single-v6">.backbar{display:flex;align-items:center;gap:12px;margin:4px 0 14px}.backbar h2{margin:0;font-size:18px}.backbtn{background:none;border:1px solid rgba(230,200,135,.35);color:#e6c887;border-radius:999px;padding:7px 16px;font-size:14px;cursor:pointer;min-height:38px}#view-compose #postFold>summary{display:none}#view-thread .thread-box{margin:0}</style>
+<style id="forum-plus-v7">#view-thread .card{position:sticky;bottom:0;background:#14101d!important;z-index:5}body.single .fab{display:none!important}#threadTitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}.draft-note{color:#9a917f;font-size:12px;margin-top:6px}</style>
 </head>
 <body>
 <nav><div class="nav-in"><a class="brand" href="./">宝库<b>接单</b></a><a href="./">首页</a><a href="services">服务</a><a href="forum" aria-current="page">论坛</a><a href="order">订单</a><a href="chat">客服</a></div></nav>
@@ -586,6 +588,8 @@ nav a{font-size:13.5px!important;min-height:42px!important;white-space:nowrap}
 <p class="msg" id="stickerMsg" role="status"></p></div></details>
 </section>
 
+<section class="panel" id="view-thread" hidden><div class="backbar"><button class="backbtn" id="threadBack" type="button">‹ 返回</button><h2 id="threadTitle">帖子</h2></div><div class="thread-box" id="threadBox"></div></section>
+<section class="panel" id="view-compose" hidden><div class="backbar"><button class="backbtn" id="composeBack" type="button">‹ 返回</button><h2>发新帖</h2></div><div id="composeBox"></div></section>
 <section class="panel" id="view-verify" hidden>
 <section class="card"><h2>学校强认证</h2>
 <div class="steps">
@@ -905,7 +909,7 @@ $('vApply').onclick=function(){
 /* ---------- views ---------- */
 function switchView(v){
  document.querySelectorAll('.mtab').forEach(function(x){x.setAttribute('aria-selected',x.dataset.view===v?'true':'false')});
- ['hall','resources','learn','schools','friends','groups','dm','mine','verify'].forEach(function(k){$('view-'+k).hidden=k!==v});
+ ['hall','resources','learn','schools','friends','groups','dm','mine','verify','thread','compose'].forEach(function(k){$('view-'+k).hidden=k!==v});
  if(v==='resources')loadResources();
  if(v==='learn')loadLearn();
  if(v==='schools')loadSchoolProfiles();
@@ -917,6 +921,11 @@ function switchView(v){
  if(v==='verify'){refreshIdentity();probeNet()}
 }
 document.querySelectorAll('.mtab').forEach(function(b){b.onclick=function(){switchView(b.dataset.view)}});
+var hallScroll=0;
+function openSingle(v){document.body.classList.add('single');hallScroll=window.scrollY;switchView(v);document.querySelector('.mtabs').style.display='none';$('idBanner').style.display='none';window.scrollTo(0,0)}
+function closeSingle(){document.body.classList.remove('single');history.replaceState(null,'','forum');switchView('hall');document.querySelector('.mtabs').style.display='';$('idBanner').style.display='';window.scrollTo(0,hallScroll)}
+$('threadBack').onclick=closeSingle;$('composeBack').onclick=closeSingle;
+(function(){var f=$('postFold');if(f){$('composeBox').appendChild(f);f.open=true}})();
 
 /* ---------- hall: boards, thread list, floors ---------- */
 var catFilter='', pageOffset=0, PAGE=20;
@@ -993,14 +1002,11 @@ function floorHtml(p,floorNo,isOp,bestId,postAuthorId){
   '</div></div></div>';
 }
 function openThread(id,scroll){
- var box=document.querySelector('[data-box="'+CSS.escape(id)+'"]');
- if(!box){if(scroll)window.scrollTo({top:0,behavior:'smooth'});return}
- if(box.dataset.open&&!scroll){box.innerHTML='';box.dataset.open='';return}
- if(box.dataset.open&&scroll){box.scrollIntoView({behavior:'smooth',block:'start'});return}
+ var box=$('threadBox');openSingle('thread');
  box.innerHTML='<p class="mut">加载楼层中…</p>';
  api('GET','/api/forum/posts/'+encodeURIComponent(id)).then(function(v){
   if(!v.ok){box.innerHTML='<p class="mut">'+esc(v.d.detail||'打不开')+'</p>';return}
-  box.dataset.open='1';
+  box.dataset.open='1';$('threadTitle').textContent=v.d.post.title||'帖子';history.replaceState(null,'','forum?post='+encodeURIComponent(id));
   var floors=[floorHtml(v.d.post,1,true,v.d.post.best_reply_id,v.d.post.author_id)].concat(v.d.replies.map(function(r,i){return floorHtml(r,i+2,false,v.d.post.best_reply_id,v.d.post.author_id)}));
   box.innerHTML='<div class="toolbar"><button class="tool" data-act="onlyop" type="button">只看楼主</button></div><div class="floors">'+floors.join('')+'</div>'+
    '<div class="card" style="margin-top:12px"><h2>回复盖楼</h2>'+
@@ -1045,7 +1051,6 @@ function openThread(id,scroll){
     if(r.ok){box.dataset.open='';openThread(id);loadPostsKeep(id)}
     else{box.querySelector('[data-act="reply"]').disabled=false;msg.textContent=r.d.detail||'回复没成功';msg.className='msg err'}
    }).catch(function(){box.querySelector('[data-act="reply"]').disabled=false;msg.textContent='网络不通，回复没成功。';msg.className='msg err'});};
-  if(scroll)box.scrollIntoView({behavior:'smooth',block:'start'});
  }).catch(function(){box.innerHTML='<p class="mut">网络不通。</p>'});
 }
 function loadPostsKeep(){/* reply counts refresh on next board load; keep thread open */}
@@ -1066,10 +1071,10 @@ $('pBtn').onclick=function(){
  this.disabled=true;msg.textContent='发布中…';msg.className='msg';
  api('POST','/api/forum/posts',body).then(function(v){
   $('pBtn').disabled=false;
-  if(v.ok){msg.textContent='已发布，挂着 '+identity.school+'。';
+  if(v.ok){try{localStorage.removeItem('bk-draft')}catch(e){}msg.textContent='已发布，挂着 '+identity.school+'。';
    $('pTitle').value='';$('pText').value='';$('pPoll').value='';$('pTags').value='';postComp.reset();
    if(body.scope==='campus')viewSchool=identity.school;
-   setScope(body.scope);loadSchools();loadStats();}
+   closeSingle();setScope(body.scope);loadSchools();loadStats();}
   else{msg.textContent=v.d.detail||'发布没成功';msg.className='msg err';
    if(v.d.need_verify)switchView('verify')}
  }).catch(function(){$('pBtn').disabled=false;msg.textContent='网络不通，发布没成功。';msg.className='msg err'});};
@@ -1613,6 +1618,14 @@ window.baokuPostStatus=function(pid,st){var t='';try{t=(JSON.parse(localStorage.
 })();
 </script>
 <button class="fab" id="fabPost" type="button" aria-label="发新帖">＋</button>
-<script>document.getElementById("fabPost").onclick=function(){var t=document.querySelector('[data-view="hall"]');if(t)t.click();var f=document.getElementById("postFold");f.open=true;f.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(function(){document.getElementById("pTitle").focus()},350)};</script>
+<script>document.getElementById("fabPost").onclick=function(){openSingle("compose");setTimeout(function(){document.getElementById("pTitle").focus()},150)};</script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})})}</script>
+<script>
+(function(){var t=document.getElementById("pTitle"),x=document.getElementById("pText");
+try{var d=JSON.parse(localStorage.getItem("bk-draft")||"{}");if(d.t)t.value=d.t;if(d.x)x.value=d.x;
+function save(){localStorage.setItem("bk-draft",JSON.stringify({t:t.value,x:x.value}))}
+t.addEventListener("input",save);x.addEventListener("input",save);}catch(e){}
+var q=new URLSearchParams(location.search).get("post");
+if(q)setTimeout(function(){if(window.openThread)openThread(q)},600);})();
+</script>
 </body></html>
