@@ -184,7 +184,7 @@ document.getElementById("orderBtn").onclick=function(){
   if(submitted[key]){box.style.background="#f2fbf6";box.style.borderColor="#12b981";
     box.innerHTML="这笔订单已提交过，订单号 <b>"+esc(submitted[key])+"</b>，不会重复提交。";return}
   var apiBase=((window.SHOP_CONFIG||{}).API_BASE||"").replace(/\/$/,"");
-  if(!apiBase){box.style.background="#fff6e8";box.style.borderColor="#ffb020";box.innerHTML="下单 API 未通：本次未提交、未生成订单号、未扣款。请复制下面简报发网页客服小墨确认报价，资料原件在网页提交。<div class='brief-box'>"+esc(brief)+"</div>";return}
+  if(!apiBase){box.style.background="#fff6e8";box.style.borderColor="#ffb020";box.innerHTML="下单 API 未通：本次未提交、未生成订单号、未扣款。请复制下面简报发客服小墨确认报价，资料原件在网页提交。<div class='brief-box'>"+esc(brief)+"</div>";return}
   var mapped=API_MAP[s.name]||["其他","其他"];
   var payload={subject:subject,type:mapped[0],service_type:mapped[1],
     delivery_format:FMT_MAP[fmt]||"其他",tier:tier,
@@ -360,7 +360,7 @@ syncSummary();
  if(!/^[A-Za-z0-9_-]{4,40}$/.test(order))order="";
  if(!(amount>0&&amount<=100000)||Math.abs(amount*100-Math.round(amount*100))>1e-6)amount=NaN;else amount=Math.round(amount*100)/100;
  if(!(tail>=0&&tail<100))tail=0;
- if(order&&!isNaN(amount)){var ph=document.getElementById("payHint");if(ph)ph.textContent="付款前核对：金额和备注须与网页报价单一致，对不上不要付，先问网页客服小墨。尾数认单，多付少付都认不了；截图不算到账，以到账为准。";}
+ if(order&&!isNaN(amount)){var ph=document.getElementById("payHint");if(ph)ph.textContent="付款前核对：金额和备注须与网页报价单一致，对不上不要付，先问客服小墨。尾数认单，多付少付都认不了；截图不算到账，以到账为准。";}
  var cfg=window.SHOP_CONFIG||{};
  var qrUrl=(q.get("channel")==="alipay"?cfg.ALIPAY_QR_URL:cfg.WECHAT_QR_URL)||"";
  if(qrUrl&&order&&!isNaN(amount)&&amount>0){var img=document.getElementById("payQrImg");img.src=qrUrl;img.style.display="block";var w=document.getElementById("payQrWait");if(w)w.style.display="none";}
@@ -379,7 +379,7 @@ syncSummary();
  if(exp>0&&expEl){
    (function tick(){
      var left=exp-Date.now();
-     if(left<=0){expEl.textContent="付款单已过期，不要付款，找网页客服小墨重新发单。";var img=document.getElementById("payQrImg");if(img)img.style.display="none";return}
+     if(left<=0){expEl.textContent="付款单已过期，不要付款，找客服小墨重新发单。";var img=document.getElementById("payQrImg");if(img)img.style.display="none";return}
      var m=Math.floor(left/60000),sec=Math.floor(left%60000/1000);
      expEl.textContent="付款单剩余 "+m+" 分 "+(sec<10?"0":"")+sec+" 秒，过期重新发单。";
      setTimeout(tick,1000);
@@ -393,19 +393,19 @@ syncSummary();
    var parts=[];for(var i=0;i<v.length;i+=4)parts.push(v.slice(i,i+4));
    keyEl.value=v?("KEY-"+parts.join("-")):"";
  });
- document.getElementById("redeemBtn").onclick=function(){var lk=window.__redeemLocked&&window.__redeemLocked();if(lk){document.getElementById("keyUnlock").style.display="block";document.getElementById("keyUnlock").textContent="尝试太多次，请 "+lk+" 秒后再试，或找网页客服小墨核对。";return;}
+ document.getElementById("redeemBtn").onclick=function(){var lk=window.__redeemLocked&&window.__redeemLocked();if(lk){document.getElementById("keyUnlock").style.display="block";document.getElementById("keyUnlock").textContent="尝试太多次，请 "+lk+" 秒后再试，或找客服小墨核对。";return;}
    var key=document.getElementById("keyInput").value.trim().toUpperCase();
    var box=document.getElementById("keyResult");
    if(!/^KEY-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(key)){box.textContent="密钥格式不对，应为 KEY-XXXX-XXXX-XXXX-XXXX。";return;}
    var apiBase=(cfg.API_BASE||"").replace(/\/$/,"");
-   if(!apiBase||!order){box.textContent="密钥已收到格式无误；订单接口开通前由网页客服小墨核对到账后解锁，请把密钥和订单号发小墨确认。";return;}
+   if(!apiBase||!order){box.textContent="密钥已收到格式无误；订单接口开通前由客服小墨核对到账后解锁，请把密钥和订单号发小墨确认。";return;}
    var rbtn=this;rbtn.disabled=true;rbtn.textContent="核验中…";box.textContent="核验中…";
    fetch(apiBase+"/api/orders/"+encodeURIComponent(order)+"/redeem",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:key})})
    .then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,d:d}})})
    .then(function(x){
      if(x.ok){document.getElementById("keyUnlock").style.display="block";box.textContent="密钥核验通过，已解锁交付。";}
-     else box.textContent="未解锁："+(x.d.detail||"密钥不对或已用过，找网页客服小墨人工认领。");
-   }).catch(function(){box.textContent="网络不通，未解锁，请重试或问网页客服小墨。";})
+     else box.textContent="未解锁："+(x.d.detail||"密钥不对或已用过，找客服小墨人工认领。");
+   }).catch(function(){box.textContent="网络不通，未解锁，请重试或问客服小墨。";})
    .finally(function(){rbtn.disabled=false;rbtn.textContent="解锁交付"});
  };
 })();
@@ -432,8 +432,8 @@ syncSummary();
   window.__copyText=copyText;
   var ar=document.getElementById("acceptResult");
   var ac=document.getElementById("acceptConfirm"),av=document.getElementById("acceptRevise");
-  if(ac)ac.onclick=function(){copyText("订单号：____\n预览已看，确认验收。请发尾款付款单，付清后发无水印源文件。",ar,"确认语已复制，填上订单号发网页客服小墨即可。")};
-  if(av)av.onclick=function(){copyText("订单号：____\n预览修改意见：\n1. 第几页/哪一处：____\n2. 改成什么样：____\n3. 其他：____",ar,"修改模板已复制，逐条填好发网页客服小墨。")};
+  if(ac)ac.onclick=function(){copyText("订单号：____\n预览已看，确认验收。请发尾款付款单，付清后发无水印源文件。",ar,"确认语已复制，填上订单号发客服小墨即可。")};
+  if(av)av.onclick=function(){copyText("订单号：____\n预览修改意见：\n1. 第几页/哪一处：____\n2. 改成什么样：____\n3. 其他：____",ar,"修改模板已复制，逐条填好发客服小墨。")};
   var links=document.querySelectorAll(".nav-links a");
   function setActive(){
     var h=location.hash||"#";
@@ -633,10 +633,9 @@ function est(){if(!sel||typeof SERVICES==="undefined")return 0;var v=SERVICES[+s
 var go=document.getElementById("estGo");if(go)go.onclick=function(){var v=SERVICES[+sel.value||0];var t="估价咨询："+v.name+"，估算起价¥"+est()+"，请核对需求后报价。";var r=document.getElementById("req");if(r&&!r.value)r.value=t;try{sessionStorage.setItem("baoku-prefill",JSON.stringify({svc:+sel.value,req:t}))}catch(e){}location.href="order"};
 document.querySelectorAll("[data-bundle]").forEach(function(a){a.addEventListener("click",function(){var t="组合咨询："+a.getAttribute("data-bundle")+"，请核对需求后报价。";var r=document.getElementById("req");if(r)r.value=t;try{sessionStorage.setItem("baoku-prefill",JSON.stringify({req:t}))}catch(e){}})})
 function copy(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t);if(window.__island)window.__island(msg)}
-var cw=document.getElementById("copyWechat");if(cw)cw.onclick=function(){var f=document.getElementById("xmFab");if(f)f.click()};
+var cw=document.getElementById("copyWechat");if(cw&&cw.tagName==="BUTTON")cw.onclick=function(){location.href="chat"};
 var sh=document.getElementById("shareShop");if(sh)sh.onclick=function(){copy(location.origin+location.pathname,"商城链接已复制")};
 function tog(id,cls,key){var b=document.getElementById(id);if(!b)return;if(localStorage.getItem(key)==="1"){document.documentElement.classList.add(cls);b.setAttribute("aria-pressed","true")}b.onclick=function(){var on=document.documentElement.classList.toggle(cls);b.setAttribute("aria-pressed",on);try{localStorage.setItem(key,on?"1":"0")}catch(e){}}}
-tog("fontToggle","bigfont","baoku-bigfont");tog("contrastToggle","hicontrast","baoku-hicontrast");
 var ex=document.getElementById("exportBrief");if(ex)ex.onclick=function(){var ids=["svc","fmt","audience","scene","tier","subject","deadline","contact","school","req"];var lines=["宝库接单需求简报（先报价后付款）"];ids.forEach(function(id){var e=document.getElementById(id);if(e)lines.push(id+": "+e.value)});var b=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="baoku-brief.txt";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)};
 }catch(e){}})();
 
@@ -668,6 +667,7 @@ var KB=[
 ];
 var CHIPS=["价格怎么算","怎么下单","多久交付","怎么付款","不满意能退吗","密钥怎么用"];
 var fab=document.getElementById("xmFab"),panel=document.getElementById("xmPanel"),msgs=document.getElementById("xmMsgs"),input=document.getElementById("xmInput"),chips=document.getElementById("xmChips");
+if(!panel||!msgs||!input||!chips){window.__xiaomo={open:function(){location.href="chat"}};return}
 var greeted=false;
 function add(text,me){var d=document.createElement("div");d.className="xm-msg "+(me?"me":"bot");d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;try{var h=JSON.parse(localStorage.getItem("xmChat")||"[]");h.push({t:text,me:!!me,at:Date.now()});localStorage.setItem("xmChat",JSON.stringify(h.slice(-30)))}catch(e){}}
 function answer(q){var s=q.toLowerCase();if(/格式|word|pdf|源文件/.test(s))return KB[8].a;var svc=[["简历","简历优化 ¥20 起哦，一页版加 Word/PDF 都给你哒～"],["翻译","翻译 ¥20 起呀，按字数和语种核对后确认哦～"],["论文","论文辅导 ¥25/3000字哦，只做辅导排版润色哒～"],["ppt","PPT排版 ¥30 起呀，封面内页统一风格哦～"],["平面","平面设计 ¥30 起哦，海报封面都可以哒～"],["cad","CAD绘图 ¥60 起呀，交工程图加DXF源文件哦～"],["视频","视频剪辑/动画 ¥60 起哦，时长风格先告诉我呀～"],["电路","电路仿真/PCB ¥80 起呀，先核对需求再确认哦～"],["网站","网站/小程序 ¥100 起哦，功能页数说清更准哒～"],["3d","3D建模 ¥100 起呀，先看参考图再确认哦～"],["unity","Unity开发 ¥120 起哦，交脚本和接入说明哒～"],["ue","UE开发 ¥150 起呀，交源码和说明哦～"]];if(/代写|降重|降ai|代考/.test(s))return KB[10].a;if(/多少钱|价格|收费|报价|费用/.test(s)){for(var n=0;n<svc.length;n++){if(s.indexOf(svc[n][0])>-1)return svc[n][1]+"(｡･ω･｡)ﾉ♡ 复杂一点的需求我会先仔细核对，再确认报价，你点头才付款哦～"}}for(var i=0;i<KB.length;i++){for(var j=0;j<KB[i].k.length;j++){if(s.indexOf(KB[i].k[j])>-1)return KB[i].a}}return "唔，这个我怕答不准呢，不敢乱说哦 (´･ω･`)。你把需求在下单页填清楚一点呀，我核对后认真给你报价哒；也可以换个说法再问我，或者点下面的快捷问题试试哦～"}
@@ -820,7 +820,7 @@ if(api())call("GET","/api/reviews").then(function(x){
   call("POST","/api/pay/verify",{order:q.get("order"),amount:Number(q.get("amount")),
     tail:Number(q.get("tail")),sig:q.get("sig")}).then(function(x){
     if(x.ok&&x.d.ok){if(img&&img.src)img.style.display="block";}
-    else{var h=document.getElementById("payHint");if(h)h.textContent="付款单核验没通过，不要付款，找网页客服小墨重新发单。";}
+    else{var h=document.getElementById("payHint");if(h)h.textContent="付款单核验没通过，不要付款，找客服小墨重新发单。";}
   }).catch(function(){});
 })();
 /* 后台：#admin 打开，令牌只存本机 session */
@@ -937,7 +937,7 @@ function setCollapsed(on){
   fold.textContent=state.collapsed?"+":"\u2212";
   fold.title=state.collapsed?"展开客服按钮":"折叠客服按钮";
   fold.setAttribute("aria-label",fold.title);
-  fab.setAttribute("aria-label",state.collapsed?"展开网页客服小墨":"打开网页客服小墨");
+  fab.setAttribute("aria-label",state.collapsed?"展开客服小墨":"打开客服小墨");
   if(state.collapsed){
     if(panel.classList.contains("open")){panel.classList.remove("open");fab.setAttribute("aria-expanded","false")}
     var w=fab.offsetWidth;

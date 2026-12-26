@@ -121,13 +121,13 @@ function gen(){
   if(tail.value.trim())lines.push('下单联系方式尾号：'+tail.value.trim());
   lines.push('请问现在到哪一步了？预计什么时候能看预览 / 交付？谢谢。');
   out.value=lines.join('\n');
-  msg.textContent='话术已生成，点「一键复制」后发给网页客服小墨。';
+  msg.textContent='话术已生成，点「一键复制」后发给客服小墨。';
 }
 document.getElementById('gen').addEventListener('click',gen);
 document.getElementById('copy').addEventListener('click',function(){
   if(!out.value)gen();
   if(!out.value)return;
-  function done(){msg.textContent='已复制，粘贴发给网页客服小墨即可。';}
+  function done(){msg.textContent='已复制，粘贴发给客服小墨即可。';}
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(out.value).then(done,function(){out.select();document.execCommand('copy');done();});
   }else{out.select();document.execCommand('copy');done();}
