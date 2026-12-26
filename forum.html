@@ -400,7 +400,7 @@ details.fold>summary{padding:9px 0;font-size:13.5px}
 <section class="panel" id="view-verify" hidden>
 <section class="card"><h2>学校强认证</h2>
 <div class="steps">
-<div class="step"><b>系统先识别</b><p class="mut" id="vProbe">正在识别你的网络是不是校园网…</p><button class="btn sm" id="vQuick" type="button" hidden>一键确认认证</button></div>
+<div class="step"><b>先填学校</b><p class="mut" id="vProbe">自己填学校全称，用校园邮箱验码即可；系统也会顺便识别校园网，识别到可一键确认。</p><button class="btn sm" id="vQuick" type="button" hidden>一键确认认证</button></div>
 <div class="step"><b>校园邮箱</b><p class="mut">.edu.cn 等教育邮箱收验证码，验码通过。</p></div>
 <div class="step"><b>学生证</b><p class="mut">填学校全称和学号，人工审核。</p></div>
 </div>
@@ -458,7 +458,7 @@ function badge(p){
 function contentHtml(p){
  var h='';
  if(p.text)h+='<p>'+esc(p.text)+'</p>';
- if(p.sticker_img)h+='<img class="sticker-img" src="'+esc(p.sticker_img)+'" alt="表情包">';
+ if(p.sticker_img)h+='<img decoding="async" loading="lazy" class="sticker-img" src="'+esc(p.sticker_img)+'" alt="表情包">';
  if(p.sticker&&STICKERS[p.sticker])h+='<span class="sticker-big" title="'+esc(STICKERS[p.sticker][1])+'">'+STICKERS[p.sticker][0]+'</span>';
  if(p.voice_data)h+='<audio class="voice" controls preload="none" src="'+esc(p.voice_data)+'"></audio><span class="mut">语音 '+(p.voice_dur||'')+' 秒</span>';
  return h||'<p class="mut">（无内容）</p>';
@@ -482,7 +482,7 @@ function makeComposer(mount,textarea){
  function renderAttach(){
   var parts=[];
   if(state.sticker)parts.push('<span class="chip">表情包 '+STICKERS[state.sticker][0]+' '+STICKERS[state.sticker][1]+'<button type="button" data-clear="sticker" aria-label="去掉表情包">✕</button></span>');
-  if(state.sticker_img)parts.push('<span class="chip">我的表情包 <img src="'+state.sticker_img+'" style="height:28px;vertical-align:middle;border-radius:6px"><button type="button" data-clear="sticker_img" aria-label="去掉表情包">✕</button></span>');
+  if(state.sticker_img)parts.push('<span class="chip">我的表情包 <img decoding="async" loading="lazy" src="'+state.sticker_img+'" style="height:28px;vertical-align:middle;border-radius:6px"><button type="button" data-clear="sticker_img" aria-label="去掉表情包">✕</button></span>');
   if(state.voice_data)parts.push('<span class="chip">语音 '+state.voice_dur+' 秒<button type="button" data-clear="voice" aria-label="去掉语音">✕</button></span>');
   attach.innerHTML=parts.join('');attach.className='attach'+(parts.length?' show':'');
   attach.querySelectorAll('[data-clear]').forEach(function(b){b.onclick=function(){
@@ -536,7 +536,7 @@ function makeComposer(mount,textarea){
  function loadMyStickers(){var box=mount.querySelector('[data-role="my-stickers"]');if(!box||!verified())return;
   api('GET','/api/forum/stickers').then(function(v){if(!v.ok||!v.d.stickers.length)return;
    box.innerHTML='<div class="mut" style="margin:6px 0">我的表情包</div><div class="sticker-grid">'+
-    v.d.stickers.map(function(x){return '<button type="button" data-my-sticker="'+esc(x.sticker_id)+'"><img src="'+esc(x.image_data)+'" style="max-width:64px;max-height:64px;border-radius:8px">'+esc(x.name)+'</button>'}).join('')+'</div>';
+    v.d.stickers.map(function(x){return '<button type="button" data-my-sticker="'+esc(x.sticker_id)+'"><img decoding="async" loading="lazy" src="'+esc(x.image_data)+'" style="max-width:64px;max-height:64px;border-radius:8px">'+esc(x.name)+'</button>'}).join('')+'</div>';
    box.querySelectorAll('[data-my-sticker]').forEach(function(b,i){b.onclick=function(){state.sticker_img=v.d.stickers[i].image_data;renderAttach()}});});}
  loadMyStickers();
  return {state:state,reset:function(){state.sticker=null;state.sticker_img=null;state.voice_data=null;state.voice_dur=null;
@@ -584,9 +584,9 @@ var probeInfo=null;
 function probeNet(){api('GET','/api/forum/verify/probe').then(function(v){if(!v.ok)return;probeInfo=v.d;
  var t=v.d.detail+(v.d.org?'（网络：'+v.d.org+(v.d.city?' · '+v.d.city:'')+'）':'');
  $('vProbe').textContent=t;
- if(v.d.suggested_school){$('vSchool1').value=v.d.suggested_school;$('vSchool2').value=v.d.suggested_school}
+ if(v.d.suggested_school&&v.d.edu_network){$('vSchool1').value=v.d.suggested_school;$('vSchool2').value=v.d.suggested_school}
  $('vQuick').hidden=!(v.d.next_step==='one_tap');
-}).catch(function(){$('vProbe').textContent='网络识别失败，填校园邮箱验码即可，学校名会按邮箱自动填。'})}
+}).catch(function(){$('vProbe').textContent='自己填学校全称，用校园邮箱验码即可，学校名也会按邮箱自动核对。'})}
 $('vEmail').addEventListener('input',function(){var m=this.value.trim().toLowerCase().match(/@([a-z0-9-]+)\.edu\.cn$/);
  if(m&&!$('vSchool1').value)$('vSchool1').placeholder='学校名将按邮箱域名自动识别';});
 $('vQuick').onclick=function(){var nick=$('vNick1').value.trim()||$('vNick2').value.trim();
@@ -864,7 +864,7 @@ function loadMine(){loadWallet();
 
  api('GET','/api/forum/stickers').then(function(v){
   $('myStickers').innerHTML=v.ok&&v.d.stickers.length?v.d.stickers.map(function(x){
-   return '<span class="chip"><img src="'+esc(x.image_data)+'" style="height:36px;border-radius:6px;vertical-align:middle"> '+esc(x.name)+
+   return '<span class="chip"><img decoding="async" loading="lazy" src="'+esc(x.image_data)+'" style="height:36px;border-radius:6px;vertical-align:middle"> '+esc(x.name)+
    '<button type="button" data-del-sticker="'+esc(x.sticker_id)+'">删</button></span>'}).join(' '):'<p class="mut">暂无，添加一张自己的表情包。</p>';
   $('myStickers').querySelectorAll('[data-del-sticker]').forEach(function(b){b.onclick=function(){
    api('POST','/api/forum/stickers/'+encodeURIComponent(b.dataset.delSticker)+'/delete',{}).then(loadMine)};});});
