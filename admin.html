@@ -1,4 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://thorough-victory-production.up.railway.app; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="only dark">
 <title>宝库管理台</title><link rel="icon" href="icon-192.png">
@@ -191,12 +192,34 @@ $("fvLoad").onclick=function(){call("GET","/api/admin/forum/verifications").then
  if(!x.ok){$("fvs").innerHTML="<p class='err'>认证申请加载失败。</p>";return}
  var rows=x.d.verifications||[];$("fvs").innerHTML=rows.length?"":"<p class='hint'>暂无认证申请。</p>";
  rows.forEach(function(r){var d=document.createElement("div");d.className="rev";
-  var how=r.method==="edu_email"?("校园邮箱 "+(r.edu_masked||"")):("学生证 学号尾"+(r.card_last4||""));
-  var st=r.status==="approved"?"已通过":r.status==="pending"?"待审核":"已驳回";
+  var how=r.method==="edu_email"?("校园邮箱 "+(r.edu_masked||"")):((r.proof_type||"学生证")+" 学号尾"+(r.card_last4||""));
+  var st=r.status==="approved"?"已通过":r.status==="pending"?"待核验":r.status==="frozen"?"冻结复核":"已驳回";
+  var sheet=(r.verify_sheet&&r.verify_sheet.parties||[]).map(function(x){
+    return esc(x.party)+"："+esc(x.conclusion)+"（权重"+x.weight+"）"+esc(x.detail)}).join("<br>");
+  var check=(r.checklist||[]).map(function(x){return "☐ "+esc(x)}).join("<br>");
   d.innerHTML="<b>"+esc(r.nickname)+"</b> · "+esc(r.school)+" · "+esc(how)+" · <b>"+st+"</b>"+
-   (r.note?"<br>说明："+esc(r.note):"")+"<br><span class='hint'>"+esc(r.verify_id)+" · "+esc((r.createdAt||"").replace("T"," ").slice(0,16))+"</span>"+
-   (r.status==="pending"?"<div class='row' style='margin-top:8px'><button class='pri' data-a='approve' type='button'>通过认证</button><button data-a='reject' type='button'>驳回</button></div>"
-    :r.status==="approved"?"<div class='row' style='margin-top:8px'><button data-a='reject' type='button'>撤销认证</button></div>":"");
+   (r.note?"<br>说明："+esc(r.note):"")+
+   (r.sponsor_nickname?"<br>担保："+esc(r.sponsor_nickname)+"（"+esc(r.sponsor_school||"")+"）":"")+
+   "<br><span class='hint'>多方核验单（置信 "+(r.cross_confidence==null?"-":r.cross_confidence)+"）<br>"+sheet+
+   "<br>人工核对清单<br>"+check+"</span>"+
+   "<br><span class='hint'>"+esc(r.verify_id)+" · "+esc((r.createdAt||"").replace("T"," ").slice(0,16))+"</span>"+
+   (r.has_proof?"<div class='row' style='margin-top:8px'><button data-proof='1' type='button'>看凭证图（审核后自动删）</button></div><div class='proofbox'></div>":"")+
+   (r.status==="pending"||r.status==="frozen"?"<div class='row' style='margin-top:8px'><button class='pri' data-a='approve' type='button'>通过认证</button><button data-a='reject' type='button'>驳回</button></div>"
+    :r.status==="approved"?"<div class='row' style='margin-top:8px'><button data-a='freeze' type='button'>冻结复核</button><button data-a='reject' type='button'>撤销认证</button></div>":"");
+  var pb=d.querySelector("[data-proof]");
+  if(pb)pb.onclick=function(){pb.disabled=true;
+   call("GET","/api/admin/forum/verifications/"+encodeURIComponent(r.verify_id)+"/proof").then(function(y){
+    pb.disabled=false;var box=d.querySelector(".proofbox");
+    if(y.ok){var im=document.createElement("img");im.src=y.d.proof_image;im.alt="凭证图";
+     im.style.maxWidth="100%";im.style.borderRadius="8px";box.innerHTML="";box.appendChild(im)}
+    else box.textContent=y.d.detail||"凭证图打不开"});};
+  var pb=d.querySelector("[data-proof]");
+  if(pb)pb.onclick=function(){pb.disabled=true;
+   call("GET","/api/admin/forum/verifications/"+encodeURIComponent(r.verify_id)+"/proof").then(function(y){
+    pb.disabled=false;var box=d.querySelector(".proofbox");
+    if(y.ok){var im=document.createElement("img");im.src=y.d.proof_image;im.alt="凭证图";
+     im.style.maxWidth="100%";im.style.borderRadius="8px";box.innerHTML="";box.appendChild(im)}
+    else box.textContent=y.d.detail||"凭证图打不开"});};
   d.querySelectorAll("[data-a]").forEach(function(b){b.onclick=function(){b.disabled=true;
    call("POST","/api/admin/forum/verifications/"+encodeURIComponent(r.verify_id)+"/"+b.getAttribute("data-a"),{})
    .then(function(y){if(y.ok)$("fvLoad").click();else{b.disabled=false;alert(y.d.detail||"审核失败")}})}});

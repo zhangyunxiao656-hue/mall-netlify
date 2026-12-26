@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* clean-url-20261226 */if(/\.html$/.test(location.pathname)){location.replace(location.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'')+location.search+location.hash);}</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://thorough-victory-production.up.railway.app; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>交流论坛吧｜宝库接单</title>
@@ -400,14 +400,23 @@ details.fold>summary{padding:9px 0;font-size:13.5px}
 <section class="panel" id="view-verify" hidden>
 <section class="card"><h2>学校强认证</h2>
 <div class="steps">
+<div class="step"><b>先选身份</b><p class="mut">学生、准新生、教师、校友、家长、商家、访客都有自己的核验方式和徽章，不能冒充。</p>
+<label for="vIdentity">你的身份</label><select id="vIdentity">
+<option value="student_undergrad">本科生</option><option value="student_college">专科生</option>
+<option value="student_master">研究生</option><option value="student_phd">博士生</option>
+<option value="freshman">准新生（录取通知书）</option><option value="teacher">教师</option>
+<option value="staff">教职工</option><option value="alumni">校友</option><option value="parent">家长</option>
+<option value="highschool">高中/中职生</option><option value="merchant">商家/机构</option>
+<option value="visitor">社会访客（不用审核）</option></select>
+<button class="btn sm ghost" id="vVisitor" type="button" style="margin-top:8px">访客直接进</button></div>
 <div class="step"><b>先填学校</b><p class="mut" id="vProbe">自己填学校全称，用校园邮箱验码即可；系统也会顺便识别校园网，识别到可一键确认。</p><button class="btn sm" id="vQuick" type="button" hidden>一键确认认证</button></div>
 <div class="step"><b>校园邮箱</b><p class="mut">.edu.cn 等教育邮箱收验证码；学校按邮箱域名、校园网、自填三路交叉核对，对不上强制纠正或拒绝。</p></div>
-<div class="step"><b>学生证</b><p class="mut">填学校和学号人工审核；录取通知书、在读证明写在补充说明也可。</p></div>
+<div class="step"><b>凭证审核</b><p class="mut">没有校园邮箱、没连校园网也能认证：传学生证/校园卡/录取通知书/在读证明/学籍或教务截图任一，人工审核。身份证号和人脸可打码，只露学校、姓名首字、学号尾号；审核后图片自动删除。</p></div>
 </div>
 <p class="msg" id="vStatus" role="status"></p>
 <div class="pills" id="vMethodPills">
 <button class="pill" data-method="edu" aria-selected="true" type="button">校园邮箱验证码</button>
-<button class="pill" data-method="card" aria-selected="false" type="button">学生证人工审核</button>
+<button class="pill" data-method="card" aria-selected="false" type="button">凭证人工审核</button>
 </div>
 <div id="vEdu">
 <div class="row"><div><label for="vNick1">昵称</label><input id="vNick1" maxlength="24" placeholder="论坛里显示的名字"></div>
@@ -421,8 +430,12 @@ details.fold>summary{padding:9px 0;font-size:13.5px}
 <div class="row"><div><label for="vNick2">昵称</label><input id="vNick2" maxlength="24" placeholder="论坛里显示的名字"></div>
 <div><label for="vSchool2">学校全称</label><input id="vSchool2" maxlength="60" list="vSchoolList" placeholder="打简称也行，如清华/北大"></div></div>
 <label for="vCardNo">学生证 / 学号</label><input id="vCardNo" maxlength="40" placeholder="只存哈希和尾4位，不存明文">
+<label for="vProofType">凭证类型（按身份选）</label><select id="vProofType"><option>学生证</option><option>校园卡</option><option>录取通知书</option><option>在读证明</option><option>学籍证明截图</option><option>教务或一卡通截图</option><option>图书馆证</option><option>教职工工牌</option><option>在职证明</option><option>毕业证</option><option>学位证</option><option>营业执照</option></select>
+<label for="vProofFile">凭证图片（自动压缩并去掉照片定位信息；身份证号/人脸可先打码）</label><input id="vProofFile" type="file" accept="image/png,image/jpeg,image/webp">
+<p class="msg" id="vProofMsg" role="status"></p>
+<label for="vSponsor">同校担保人ID（可选，已认证同校同学的ID，只作审核参考）</label><input id="vSponsor" maxlength="60" placeholder="可选，不填也能审核">
 <label for="vNote">补充说明（可选）</label><input id="vNote" maxlength="300" placeholder="例如 2024级计算机学院">
-<button class="btn sm" id="vApply" type="button" style="margin-top:14px">提交人工审核</button>
+<button class="btn sm" id="vApply" type="button" style="margin-top:14px">提交凭证审核</button>
 </div>
 <p class="msg" id="vMsg" role="status"></p>
 </section>
@@ -430,6 +443,28 @@ details.fold>summary{padding:9px 0;font-size:13.5px}
 
 <footer><div class="foot-links"><a href="./">首页</a><a href="services">服务</a><a href="forum">交流论坛</a><a href="help">帮助中心</a><a href="complaint">投诉</a><a href="privacy">隐私说明</a></div>
 </footer>
+<section class="card" id="ambCard"><h3>校园大使专区</h3>
+<p class="mut">已认证学生/教师可申请大使：帮助同学、补资料、答疑、组织活动，攒积分与勋章，挂专属大使徽章。</p>
+<label for="ambReason">申请理由</label><input id="ambReason" maxlength="500" placeholder="为什么想当大使、能带来什么">
+<label for="ambRes">社团/班级资源</label><input id="ambRes" maxlength="500" placeholder="例如 计算机协会、班委、社团群">
+<button class="btn sm" id="ambApply" type="button">申请校园大使</button>
+<button class="btn sm ghost" id="ambMe" type="button">我的大使/积分面板</button>
+<p class="msg" id="ambMsg" role="status"></p><div id="ambPanel"></div></section>
+<script>
+document.getElementById('ambApply').onclick=function(){
+ api('POST','/api/forum/ambassador/apply',{reason:document.getElementById('ambReason').value,resources:document.getElementById('ambRes').value})
+ .then(function(v){document.getElementById('ambMsg').textContent=v.d.detail||(v.ok?'已提交':'失败')});};
+document.getElementById('ambMe').onclick=function(){
+ api('GET','/api/forum/ambassador/me').then(function(v){
+  var p=document.getElementById('ambPanel');
+  if(!v.ok){p.textContent=v.d.detail||'先认证';return}
+  var e=v.d.earnings||{};
+  p.innerHTML='<p>大使：'+(v.d.ambassador?'是':'否')+'｜徽章 '+esc(v.d.badge||'')+
+   '<br>邀请链接 '+(v.d.invite_link||'审核通过后开通')+
+   '<br>积分 累计'+(e.total_points||0)+'分 待确认'+(e.pending_points||0)+' 可用'+(e.available_points||0)+
+   '<br>'+esc(e.rule||'')+'</p>'+
+   (v.d.materials?'<p>宣传话术（可复制）：'+esc(v.d.materials.script)+'</p>':'');});};
+</script>
 </main>
 <script src="config.js"></script>
 <script>
@@ -610,18 +645,44 @@ $('vConfirm').onclick=function(){
  var nick=$('vNick1').value.trim(),school=$('vSchool1').value.trim(),email=$('vEmail').value.trim(),code=$('vCode').value.trim();
  if(!nick||!email||!code){vSay('把昵称、邮箱、验证码填上，学校名自动识别。',1);return}
  this.disabled=true;vSay('认证中…');
- api('POST','/api/forum/verify/confirm',{nickname:nick,school:school,edu_email:email,code:code}).then(function(v){
+ api('POST','/api/forum/verify/confirm',{nickname:nick,school:school,edu_email:email,code:code,identity_type:$('vIdentity').value,device_hash:deviceHash()}).then(function(v){
   $('vConfirm').disabled=false;
   if(v.ok){saveIdentity({token:v.d.verify_token,verify_id:v.d.verify_id,nickname:v.d.nickname,school:v.d.school,status:'approved'});
    if(v.d.school){$('vSchool1').value=v.d.school;$('vSchool2').value=v.d.school}
    vSay(v.d.detail);loadPosts();loadSchools();}
   else vSay(v.d.detail||'认证失败',1);
  }).catch(function(){$('vConfirm').disabled=false;vSay('网络不通，认证失败。',1)});};
+var proofData='',proofPhash='';
+$('vVisitor').onclick=function(){var nick=($('vNick')?$('vNick').value:'').trim()||prompt('访客昵称');if(!nick)return;
+ api('POST','/api/forum/verify/visitor',{nickname:nick}).then(function(v){
+  if(v.ok){saveIdentity({token:v.d.verify_token,verify_id:v.d.verify_id,nickname:v.d.nickname,school:'',status:'approved'});vSay(v.d.detail);location.reload()}
+  else vSay(v.d.detail||'失败',1)});};
+function deviceHash(){var s=navigator.userAgent+'|'+screen.width+'x'+screen.height+'|'+(navigator.language||'');var h1=0,h2=0;for(var i=0;i<s.length;i++){h1=(h1*31+s.charCodeAt(i))>>>0;h2=(h2*17+s.charCodeAt(i))>>>0}return ('00000000'+h1.toString(16)).slice(-8)+('00000000'+h2.toString(16)).slice(-8)}
+$('vProofFile').onchange=function(){
+ var file=this.files[0];proofData='';if(!file)return;
+ if(!/^image\/(png|jpeg|webp)$/.test(file.type)){$('vProofMsg').textContent='凭证图传 png/jpg/webp 图片。';return}
+ var img=new Image(),url=URL.createObjectURL(file);
+ img.onload=function(){URL.revokeObjectURL(url);
+  var scale=Math.min(1,1280/Math.max(img.width,img.height));
+  var cv=document.createElement('canvas');
+  cv.width=Math.max(1,Math.round(img.width*scale));cv.height=Math.max(1,Math.round(img.height*scale));
+  cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+  proofData=cv.toDataURL('image/jpeg',0.82); /* canvas re-encode strips EXIF/location */
+  var pc=document.createElement('canvas');pc.width=8;pc.height=8;
+  var px=pc.getContext('2d');px.drawImage(img,0,0,8,8);
+  var d=px.getImageData(0,0,8,8).data,g=[],avg=0,i;
+  for(i=0;i<64;i++){var v=d[i*4]*0.3+d[i*4+1]*0.59+d[i*4+2]*0.11;g.push(v);avg+=v}
+  avg/=64;proofPhash='';for(i=0;i<64;i+=4){var n=0;for(var j=0;j<4;j++)n=n*2+(g[i+j]>avg?1:0);proofPhash+=n.toString(16)}
+  $('vProofMsg').textContent='凭证图已压缩好（'+Math.round(proofData.length*3/4096)+'KB），定位信息已去掉。';};
+ img.onerror=function(){URL.revokeObjectURL(url);$('vProofMsg').textContent='这张图打不开，换一张。'};
+ img.src=url;};
 $('vApply').onclick=function(){
  var nick=$('vNick2').value.trim(),school=$('vSchool2').value.trim(),card=$('vCardNo').value.trim();
  if(!nick||!school||!card){vSay('昵称、学校全称、学号都要填。',1);return}
+ if(!proofData){vSay('传一张凭证图：学生证/校园卡/录取通知书/在读证明/学籍或教务截图任一。',1);return}
  this.disabled=true;vSay('提交中…');
- api('POST','/api/forum/verify/apply',{nickname:nick,school:school,card_no:card,note:$('vNote').value.trim()}).then(function(v){
+ api('POST','/api/forum/verify/apply',{nickname:nick,school:school,card_no:card,note:$('vNote').value.trim(),
+  proof_type:$('vProofType').value,proof_image:proofData,proof_phash:proofPhash,device_hash:deviceHash(),identity_type:$('vIdentity').value,sponsor_ids:$('vSponsor').value.split(/[,，\s]+/).filter(Boolean)}).then(function(v){
   $('vApply').disabled=false;
   if(v.ok){saveIdentity({token:v.d.verify_token,verify_id:v.d.verify_id,nickname:v.d.nickname,school:v.d.school,status:'pending'});
    vSay(v.d.detail+' 审核通过后刷新本页即可发帖。');}
@@ -681,7 +742,8 @@ $('fQ').addEventListener('keydown',function(e){if(e.key==='Enter')loadPosts()});
 function excerpt(p){
  if(p.text)return p.text;
  if(p.sticker&&STICKERS[p.sticker])return '[表情包 '+STICKERS[p.sticker][1]+']';
- if(p.voice_data)return '[语音 '+(p.voice_dur||'')+' 秒]';
+ if(p.voice_data||p.has_voice)return '[语音 '+(p.voice_dur||'')+' 秒]';
+ if(p.has_sticker_img)return '[表情包]';
  return '';
 }
 var sortMode='new';
@@ -1056,7 +1118,7 @@ function loadResources(){
   $('resList').querySelectorAll('[data-res-dl]').forEach(function(b){b.onclick=function(){
    if(needVerify($('resMsg')))return;
    api('POST','/api/forum/resources/'+encodeURIComponent(b.dataset.resDl)+'/download',{}).then(function(x){
-    if(x.ok)window.open(x.d.link,'_blank');else{$('resMsg').textContent=x.d.detail||'打不开';$('resMsg').className='msg err'}});}});
+    if(x.ok)window.open(x.d.link,'_blank','noopener,noreferrer');else{$('resMsg').textContent=x.d.detail||'打不开';$('resMsg').className='msg err'}});}});
   $('resList').querySelectorAll('[data-res-like]').forEach(function(b){b.onclick=function(){
    if(needVerify($('resMsg')))return;
    api('POST','/api/forum/resources/'+encodeURIComponent(b.dataset.resLike)+'/like',{}).then(loadResources);}});
