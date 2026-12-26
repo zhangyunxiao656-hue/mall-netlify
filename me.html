@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>if(/\.html$/.test(location.pathname)){location.replace(location.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'')+location.search+location.hash);}</script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://thorough-victory-production.up.railway.app; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://thorough-victory-production.up.railway.app; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>个人中心｜宝库</title>
 <meta name="description" content="宝库个人中心：我的订单、论坛、资料库、账号设置。">
@@ -62,7 +62,7 @@ input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(230,
 <label for="pTitle">头衔（最多12字）</label><input id="pTitle" maxlength="12" placeholder="如：考研人 / 资料达人 / 新生">
 <label for="pSig">个性签名（最多60字）</label><input id="pSig" maxlength="60" placeholder="一句话介绍自己">
 <label>头像底色</label><div class="swatches" id="swatches"></div>
-<label for="pAvatar">或上传头像照片（自动压缩）</label><input id="pAvatar" type="file" accept="image/png,image/jpeg,image/webp">
+<label for="pAvatar">或上传头像照片（选好自动压缩保存，手机大图也可以）</label><input id="pAvatar" type="file" accept="image/*,.heic,.heif,.jpg,.jpeg,.png,.gif,.webp,.bmp,.avif">
 <button class="btn" id="saveProfile" type="button">保存资料</button>
 <div class="msg" id="pMsg" role="status"></div></details></section>
 <section class="card" id="orders"><h2 style="margin-top:0">我的订单</h2>
@@ -161,12 +161,34 @@ function renderOrders(orders,summary){
 }
 $("pAvatar").onchange=function(){
  var f=this.files&&this.files[0];if(!f)return;
- var img=new Image(),url=URL.createObjectURL(f);
- img.onload=function(){var c=document.createElement("canvas");c.width=c.height=192;
-  var side=Math.min(img.width,img.height);
-  c.getContext("2d").drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,192,192);
-  avatarVal=c.toDataURL("image/jpeg",0.82);URL.revokeObjectURL(url);
-  $("pMsg").textContent="头像已选好，点保存资料生效。"};
+ var self=this;
+ if(f.size>30*1024*1024){$("pMsg").textContent="图片太大了（超过30MB），换一张小一点的。";self.value="";return}
+ if(f.type&&f.type.indexOf("image/")!==0&&!/\.(heic|heif|jpg|jpeg|png|gif|webp|bmp|avif)$/i.test(f.name||"")){
+  $("pMsg").textContent="这不是图片文件，选一张照片再试。";self.value="";return}
+ $("pMsg").textContent="正在处理头像…";
+ var url=URL.createObjectURL(f),img=new Image();
+ img.onerror=function(){URL.revokeObjectURL(url);self.value="";
+  $("pMsg").textContent="这张图手机浏览器打不开（可能是HEIC原图）。请先在相册里截图，或换一张JPG/PNG照片再选。";};
+ img.onload=function(){
+  try{
+   var size=256,c=document.createElement("canvas");c.width=c.height=size;
+   var side=Math.min(img.naturalWidth||img.width,img.naturalHeight||img.height);
+   if(!side)throw new Error("empty");
+   var ctx=c.getContext("2d");ctx.fillStyle="#17131f";ctx.fillRect(0,0,size,size);
+   ctx.drawImage(img,((img.naturalWidth||img.width)-side)/2,((img.naturalHeight||img.height)-side)/2,side,side,0,0,size,size);
+   var q=0.85;avatarVal=c.toDataURL("image/jpeg",q);
+   while(avatarVal.length>120000&&q>0.4){q-=0.15;avatarVal=c.toDataURL("image/jpeg",q)}
+   URL.revokeObjectURL(url);
+   var ava=$("ava");ava.innerHTML="";var im=document.createElement("img");im.alt="头像";im.src=avatarVal;ava.appendChild(im);
+   $("pMsg").textContent="头像已选好，正在保存…";
+   call("POST","/api/auth/profile",{nickname:$("pNick").value.trim(),title:$("pTitle").value.trim(),
+    signature:$("pSig").value.trim(),avatar:avatarVal}).then(function(x){
+    if(!x.ok){$("pMsg").textContent="头像保存失败："+((x.d&&x.d.detail)||"网络或服务器问题")+"，再点一次保存资料试试。";return}
+    applyProfile(x.d.user);try{localStorage.setItem("bk_user",JSON.stringify(x.d.user))}catch(e){}
+    $("pMsg").textContent="头像已保存，论坛里也会同步显示。"})
+   .catch(function(){$("pMsg").textContent="网络不通，头像还没保存，点保存资料重试。"});
+  }catch(e){URL.revokeObjectURL(url);$("pMsg").textContent="头像处理失败，换一张照片再试。"}
+ };
  img.src=url};
 $("saveProfile").onclick=function(){
  call("POST","/api/auth/profile",{nickname:$("pNick").value.trim(),title:$("pTitle").value.trim(),
@@ -205,12 +227,34 @@ function renderOrders(orders,summary){
 }
 $("pAvatar").onchange=function(){
  var f=this.files&&this.files[0];if(!f)return;
- var img=new Image(),url=URL.createObjectURL(f);
- img.onload=function(){var c=document.createElement("canvas");c.width=c.height=192;
-  var side=Math.min(img.width,img.height);
-  c.getContext("2d").drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,192,192);
-  avatarVal=c.toDataURL("image/jpeg",0.82);URL.revokeObjectURL(url);
-  $("pMsg").textContent="头像已选好，点保存资料生效。"};
+ var self=this;
+ if(f.size>30*1024*1024){$("pMsg").textContent="图片太大了（超过30MB），换一张小一点的。";self.value="";return}
+ if(f.type&&f.type.indexOf("image/")!==0&&!/\.(heic|heif|jpg|jpeg|png|gif|webp|bmp|avif)$/i.test(f.name||"")){
+  $("pMsg").textContent="这不是图片文件，选一张照片再试。";self.value="";return}
+ $("pMsg").textContent="正在处理头像…";
+ var url=URL.createObjectURL(f),img=new Image();
+ img.onerror=function(){URL.revokeObjectURL(url);self.value="";
+  $("pMsg").textContent="这张图手机浏览器打不开（可能是HEIC原图）。请先在相册里截图，或换一张JPG/PNG照片再选。";};
+ img.onload=function(){
+  try{
+   var size=256,c=document.createElement("canvas");c.width=c.height=size;
+   var side=Math.min(img.naturalWidth||img.width,img.naturalHeight||img.height);
+   if(!side)throw new Error("empty");
+   var ctx=c.getContext("2d");ctx.fillStyle="#17131f";ctx.fillRect(0,0,size,size);
+   ctx.drawImage(img,((img.naturalWidth||img.width)-side)/2,((img.naturalHeight||img.height)-side)/2,side,side,0,0,size,size);
+   var q=0.85;avatarVal=c.toDataURL("image/jpeg",q);
+   while(avatarVal.length>120000&&q>0.4){q-=0.15;avatarVal=c.toDataURL("image/jpeg",q)}
+   URL.revokeObjectURL(url);
+   var ava=$("ava");ava.innerHTML="";var im=document.createElement("img");im.alt="头像";im.src=avatarVal;ava.appendChild(im);
+   $("pMsg").textContent="头像已选好，正在保存…";
+   call("POST","/api/auth/profile",{nickname:$("pNick").value.trim(),title:$("pTitle").value.trim(),
+    signature:$("pSig").value.trim(),avatar:avatarVal}).then(function(x){
+    if(!x.ok){$("pMsg").textContent="头像保存失败："+((x.d&&x.d.detail)||"网络或服务器问题")+"，再点一次保存资料试试。";return}
+    applyProfile(x.d.user);try{localStorage.setItem("bk_user",JSON.stringify(x.d.user))}catch(e){}
+    $("pMsg").textContent="头像已保存，论坛里也会同步显示。"})
+   .catch(function(){$("pMsg").textContent="网络不通，头像还没保存，点保存资料重试。"});
+  }catch(e){URL.revokeObjectURL(url);$("pMsg").textContent="头像处理失败，换一张照片再试。"}
+ };
  img.src=url};
 $("saveProfile").onclick=function(){
  call("POST","/api/auth/profile",{nickname:$("pNick").value.trim(),title:$("pTitle").value.trim(),
