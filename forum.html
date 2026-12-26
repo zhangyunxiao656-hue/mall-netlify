@@ -182,6 +182,9 @@ details.fold.sm>summary{font-size:12.5px;color:#9a917f;font-weight:600;padding:6
 aside .card{padding:4px 12px}
 .school-row{min-height:36px;padding:5px 6px;font-size:13.5px}
 .hot-row{padding:5px 6px;font-size:13px}
+.lb-row{display:flex;align-items:center;gap:6px;padding:5px 6px;font-size:13px;border-radius:8px;color:#e8dfca}
+.lb-row:hover{background:rgba(230,200,135,.08)}.lb-row .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-row .n{color:#9a917f;font-size:12px;white-space:nowrap}.lb-me{color:#c9a45c;font-size:12.5px;margin:2px 6px 6px}
 .list-row{padding:9px 2px}.list-row h3{font-size:14.5px}
 .mini-av{width:32px;height:32px;flex-basis:32px;font-size:14px}
 .chat-box{padding:10px;max-height:420px}
@@ -314,6 +317,8 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 </div>
 <aside>
 <details class="fold"><summary>学校榜</summary><div class="fold-body"><div class="chips" id="schoolChips"><span class="mut">加载中…</span></div></div></details>
+<details class="fold"><summary>用户排行榜</summary><div class="fold-body"><div id="userRankList"><span class="mut">加载中…</span></div></div></details>
+<details class="fold"><summary>资料下载榜</summary><div class="fold-body"><div id="resRankList"><span class="mut">加载中…</span></div></div></details>
 <details class="fold"><summary>本周活动</summary><div class="fold-body"><div id="activityList"><span class="mut">加载中…</span></div></div></details>
 <details class="fold"><summary>今日十大</summary><div class="fold-body"><div id="top10List"><span class="mut">加载中…</span></div></div></details>
 <details class="fold"><summary>热帖榜</summary><div class="fold-body"><div id="hotList"><span class="mut">加载中…</span></div></div></details>
@@ -1195,6 +1200,25 @@ $('inviteRedeem').onclick=function(){if(needVerify($('inviteMsg')))return;
   $('inviteMsg').className='msg'+(v.ok?'':' err');if(v.ok){loadInvite();loadWallet();}});};
 (function(){var q=new URLSearchParams(location.search).get('invite');
  if(q)$('inviteCode').value=q;loadTop10();
+
+/* ---------- 排行榜: 用户榜 + 资料下载榜 ---------- */
+function loadLeaderboards(){api('GET','/api/forum/leaderboards').then(function(v){
+ if(!v.ok)return;
+ var ub=$('userRankList'),rb=$('resRankList');
+ if(ub)ub.innerHTML=(v.d.me?'<p class="lb-me">我排第 '+v.d.me.rank+' / '+v.d.me.total+' · '+v.d.me.points+' 分</p>':'')
+  +(v.d.users.length?v.d.users.map(function(u){
+   return '<div class="lb-row"><span class="rank">'+u.rank+'</span><span class="grow"><b>'+esc(u.nickname)+'</b> <span class="mut">✓'+esc(u.school)+'</span></span>'
+   +'<span class="n">Lv'+u.level+' · '+u.points+'分 · '+u.posts+'帖</span></div>'}).join('')
+  :'<span class="mut">还没有同学入榜，认证发帖后会出现在这里。</span>');
+ if(rb)rb.innerHTML=v.d.downloads.length?v.d.downloads.map(function(r){
+   return '<a class="lb-row" href="#" data-lb-res="'+esc(r.resource_id)+'"><span class="rank">'+r.rank+'</span>'
+   +'<span class="grow">'+esc(r.title)+' <span class="mut">'+esc(r.cat)+'</span></span>'
+   +'<span class="n">下载 '+r.downloads+'</span></a>'}).join('')
+  :'<span class="mut">暂无资料。</span>';
+ if(rb)rb.querySelectorAll('[data-lb-res]').forEach(function(a){a.onclick=function(e){
+  e.preventDefault();switchView('resources');}});}).catch(function(){});}
+loadLeaderboards();
+
  var iv=setInterval(function(){if(verified()){loadInvite();clearInterval(iv)}},1500);
  setTimeout(function(){clearInterval(iv)},20000);})();
 
