@@ -1,6 +1,6 @@
 {
  "files": 164,
- "bytes": 38163601,
+ "bytes": 14371587,
  "list": [
   {
    "path": ".nojekyll",
@@ -74,8 +74,8 @@
   },
   {
    "path": "flow.html",
-   "bytes": 25051,
-   "sha256": "2b2ef088ec3f854a"
+   "bytes": 25046,
+   "sha256": "ed91aa25d5ed682b"
   },
   {
    "path": "fonts/bk-sans-400.woff2",
@@ -99,8 +99,8 @@
   },
   {
    "path": "help.html",
-   "bytes": 12280,
-   "sha256": "073167c125cf23fa"
+   "bytes": 12279,
+   "sha256": "48b1083db9be2178"
   },
   {
    "path": "icon-192.png",
@@ -114,8 +114,8 @@
   },
   {
    "path": "index.html",
-   "bytes": 28855,
-   "sha256": "323f01e7076abe3b"
+   "bytes": 28850,
+   "sha256": "0d8e5e44e89bfa56"
   },
   {
    "path": "llms.txt",
@@ -139,8 +139,8 @@
   },
   {
    "path": "order.html",
-   "bytes": 26215,
-   "sha256": "a3cdbda57df26efe"
+   "bytes": 26210,
+   "sha256": "0274189c3a1b6656"
   },
   {
    "path": "pay-alipay-merchant.png",
@@ -159,8 +159,8 @@
   },
   {
    "path": "privacy.html",
-   "bytes": 13676,
-   "sha256": "7b086f0fe5199265"
+   "bytes": 13675,
+   "sha256": "d4226c9b71e29f3d"
   },
   {
    "path": "resources/baoyan-guide.md",
@@ -289,183 +289,183 @@
   },
   {
    "path": "samples/01-resume-640.webp",
-   "bytes": 42410,
-   "sha256": "79c865add440f993"
+   "bytes": 26246,
+   "sha256": "396093b188f257ee"
   },
   {
    "path": "samples/01-resume-960.webp",
-   "bytes": 76324,
-   "sha256": "8dbc74bd9412230c"
+   "bytes": 48816,
+   "sha256": "4b7276c1c5da65c5"
   },
   {
    "path": "samples/01-resume-sample.docx",
-   "bytes": 38588,
-   "sha256": "57fee884f93f7763"
+   "bytes": 38562,
+   "sha256": "ed5841360cca5825"
   },
   {
    "path": "samples/01-resume-sample.pdf",
-   "bytes": 145272,
-   "sha256": "c566747937f13dbb"
+   "bytes": 131375,
+   "sha256": "8119478f9aef769c"
   },
   {
    "path": "samples/01-resume.png",
-   "bytes": 1240479,
-   "sha256": "3d00e9b625ffba14"
+   "bytes": 176794,
+   "sha256": "ca03ac3d5ec74803"
   },
   {
    "path": "samples/02-translation-640.webp",
-   "bytes": 44972,
-   "sha256": "dad50874faf268d1"
+   "bytes": 26540,
+   "sha256": "91b4832fc2d6c826"
   },
   {
    "path": "samples/02-translation-960.webp",
-   "bytes": 86652,
-   "sha256": "d1ffdec127be71d6"
+   "bytes": 49916,
+   "sha256": "9baac33054f8db1a"
   },
   {
    "path": "samples/02-translation-sample.docx",
-   "bytes": 38593,
-   "sha256": "3bd7336ad620fa59"
+   "bytes": 37960,
+   "sha256": "4321989ed2a4fd86"
   },
   {
    "path": "samples/02-translation-sample.md",
-   "bytes": 516,
-   "sha256": "fb692d5430e75a99"
+   "bytes": 501,
+   "sha256": "1126c72cf1c67702"
   },
   {
    "path": "samples/02-translation.png",
-   "bytes": 1449495,
-   "sha256": "591e10b1aebb2d24"
+   "bytes": 176015,
+   "sha256": "97b7aa54b72df706"
   },
   {
    "path": "samples/03-paper-640.webp",
-   "bytes": 45020,
-   "sha256": "36e9f05a6717e3f2"
+   "bytes": 22386,
+   "sha256": "061ba0478668fc27"
   },
   {
    "path": "samples/03-paper-960.webp",
-   "bytes": 84050,
-   "sha256": "99faf3f0a3134877"
+   "bytes": 41908,
+   "sha256": "35742a716bd64de2"
   },
   {
    "path": "samples/03-paper-sample.docx",
-   "bytes": 38962,
-   "sha256": "e43ff3c619ae9d3a"
+   "bytes": 38329,
+   "sha256": "841afe6976cecaaa"
   },
   {
    "path": "samples/03-paper-sample.pdf",
-   "bytes": 294630,
-   "sha256": "0685e73aaea60691"
+   "bytes": 101777,
+   "sha256": "1e60d61cc56b0f93"
   },
   {
    "path": "samples/03-paper.png",
-   "bytes": 1535618,
-   "sha256": "80b8a22b83be9e8b"
+   "bytes": 167611,
+   "sha256": "132732009777b9c8"
   },
   {
    "path": "samples/04-ppt-640.webp",
-   "bytes": 43792,
-   "sha256": "dfebff5ed2fdaa86"
+   "bytes": 19198,
+   "sha256": "38107247a4af7efe"
   },
   {
    "path": "samples/04-ppt-960.webp",
-   "bytes": 77778,
-   "sha256": "c8ccf464a803b3ca"
+   "bytes": 33216,
+   "sha256": "57ff42351b203bd2"
   },
   {
    "path": "samples/04-ppt-sample.pptx",
-   "bytes": 54480,
-   "sha256": "0f2540f7ca6b2f52"
+   "bytes": 54317,
+   "sha256": "e24c33a438673d7d"
   },
   {
    "path": "samples/04-ppt.png",
-   "bytes": 1232221,
-   "sha256": "8f7b766b51b5b336"
+   "bytes": 121490,
+   "sha256": "ab82adac90e5d36f"
   },
   {
    "path": "samples/05-poster-640.webp",
-   "bytes": 46872,
-   "sha256": "56cd04517fad6d70"
+   "bytes": 37724,
+   "sha256": "ad0471a4938613af"
   },
   {
    "path": "samples/05-poster-960.webp",
-   "bytes": 85836,
-   "sha256": "ad8c4ae6de2ef501"
+   "bytes": 71304,
+   "sha256": "ef917180789c9e75"
   },
   {
    "path": "samples/05-poster-sample.pdf",
-   "bytes": 71255,
-   "sha256": "d3f909fe6e2a586e"
+   "bytes": 66683,
+   "sha256": "824d589653841641"
   },
   {
    "path": "samples/05-poster-sample.png",
-   "bytes": 252874,
-   "sha256": "c49cc7cf79d2a612"
+   "bytes": 51966,
+   "sha256": "3b0c110fe6e5f556"
   },
   {
    "path": "samples/05-poster.png",
-   "bytes": 1325462,
-   "sha256": "a1111f375678b9e1"
+   "bytes": 1009687,
+   "sha256": "3b0bccf2935b3c65"
   },
   {
    "path": "samples/06-cad-640.webp",
-   "bytes": 50788,
-   "sha256": "b3b8e04620fa9903"
+   "bytes": 22838,
+   "sha256": "fcdf0c5fe0870edd"
   },
   {
    "path": "samples/06-cad-960.webp",
-   "bytes": 96848,
-   "sha256": "5ae42dcd1426b35d"
+   "bytes": 40140,
+   "sha256": "87a752aee992f2cc"
   },
   {
    "path": "samples/06-cad-sample.dxf",
-   "bytes": 17205,
-   "sha256": "cef4efe0c3130c6d"
+   "bytes": 17192,
+   "sha256": "74d0bac517fdb0d5"
   },
   {
    "path": "samples/06-cad.png",
-   "bytes": 1257999,
-   "sha256": "6686e722e9b6a222"
+   "bytes": 116203,
+   "sha256": "8d02799e06157601"
   },
   {
    "path": "samples/07-video-640.webp",
-   "bytes": 63752,
-   "sha256": "08215f6eaf86ad51"
+   "bytes": 29070,
+   "sha256": "4f8e8138bff81880"
   },
   {
    "path": "samples/07-video-960.webp",
-   "bytes": 125882,
-   "sha256": "f6b06c4852575f38"
+   "bytes": 55048,
+   "sha256": "5ffab402d3d5745c"
   },
   {
    "path": "samples/07-video-sample.mp4",
-   "bytes": 4264440,
-   "sha256": "359028fec8a69a16"
+   "bytes": 3528592,
+   "sha256": "bf16378697b90680"
   },
   {
    "path": "samples/07-video.png",
-   "bytes": 1814129,
-   "sha256": "389e745ff3613224"
+   "bytes": 447507,
+   "sha256": "272047331d29f0fd"
   },
   {
    "path": "samples/08-bom-sample.csv",
-   "bytes": 199,
-   "sha256": "0576e5fc39d45ce0"
+   "bytes": 184,
+   "sha256": "3d483af874d160a6"
   },
   {
    "path": "samples/08-circuit-sample.cir",
-   "bytes": 113,
-   "sha256": "5c193d0a2d39c556"
+   "bytes": 98,
+   "sha256": "118e76596654adb0"
   },
   {
    "path": "samples/08-pcb-640.webp",
-   "bytes": 58054,
-   "sha256": "522b9a7306962583"
+   "bytes": 17426,
+   "sha256": "b6b30468e14e6369"
   },
   {
    "path": "samples/08-pcb-960.webp",
-   "bytes": 114156,
-   "sha256": "8aa969ddd5820f58"
+   "bytes": 30040,
+   "sha256": "d5fe5ffb5cbd2bf5"
   },
   {
    "path": "samples/08-pcb-outline.gbr",
@@ -474,253 +474,253 @@
   },
   {
    "path": "samples/08-pcb-sample.gbr",
-   "bytes": 239,
-   "sha256": "2eebf824e26a4606"
+   "bytes": 224,
+   "sha256": "24a91a89c6d38735"
   },
   {
    "path": "samples/08-pcb.png",
-   "bytes": 1747408,
-   "sha256": "dd7aaefd99c1aed3"
+   "bytes": 93923,
+   "sha256": "476b2cffa7e60d9f"
   },
   {
    "path": "samples/09-website-640.webp",
-   "bytes": 52586,
-   "sha256": "7d8fd2847882e1d2"
+   "bytes": 20630,
+   "sha256": "6652dd907f773929"
   },
   {
    "path": "samples/09-website-960.webp",
-   "bytes": 98274,
-   "sha256": "0da0d0b1bb649b09"
+   "bytes": 36184,
+   "sha256": "7ba74ba3e09af885"
   },
   {
    "path": "samples/09-website-sample.html",
-   "bytes": 1080,
-   "sha256": "92af555817df71e4"
+   "bytes": 1065,
+   "sha256": "c17eb97f01a6d678"
   },
   {
    "path": "samples/09-website.png",
-   "bytes": 1409613,
-   "sha256": "e2795c4ffb54d0d4"
+   "bytes": 108812,
+   "sha256": "9e1bbe6113510d6d"
   },
   {
    "path": "samples/10-3d-640.webp",
-   "bytes": 52732,
-   "sha256": "2e740657add61042"
+   "bytes": 42726,
+   "sha256": "a59933d8b483efb1"
   },
   {
    "path": "samples/10-3d-960.webp",
-   "bytes": 101458,
-   "sha256": "7b902b70d7493e37"
+   "bytes": 83528,
+   "sha256": "c7e94373c824ca9d"
   },
   {
    "path": "samples/10-3d.png",
-   "bytes": 1626603,
-   "sha256": "131869b4d5f5127b"
+   "bytes": 1169113,
+   "sha256": "91718773ff4f8aad"
   },
   {
    "path": "samples/10-model-sample.obj",
-   "bytes": 917,
-   "sha256": "a7a7bba07dd58663"
+   "bytes": 902,
+   "sha256": "35accb9fef6a3e8e"
   },
   {
    "path": "samples/10-model-sample.stl",
-   "bytes": 5111,
-   "sha256": "3da65dcd5eb67c1b"
+   "bytes": 5099,
+   "sha256": "df797455adb7a664"
   },
   {
    "path": "samples/11-unity-640.webp",
-   "bytes": 63916,
-   "sha256": "206925a02e05c797"
+   "bytes": 17668,
+   "sha256": "5844a2085b695521"
   },
   {
    "path": "samples/11-unity-960.webp",
-   "bytes": 125558,
-   "sha256": "bdf45e452349acee"
+   "bytes": 30128,
+   "sha256": "a82530965dcee0af"
   },
   {
    "path": "samples/11-unity-README.md",
-   "bytes": 156,
-   "sha256": "4145feb0cf8691a6"
+   "bytes": 141,
+   "sha256": "a30bbc9d3f4db2b1"
   },
   {
    "path": "samples/11-unity-sample.cs",
-   "bytes": 661,
-   "sha256": "45ae5303403a3edb"
+   "bytes": 646,
+   "sha256": "dd6f57343ff85ff8"
   },
   {
    "path": "samples/11-unity.png",
-   "bytes": 2054824,
-   "sha256": "06d2f13c241affeb"
+   "bytes": 93513,
+   "sha256": "1b871f08e2d1130f"
   },
   {
    "path": "samples/12-ue-640.webp",
-   "bytes": 53776,
-   "sha256": "48ce4ad1cecc6fdb"
+   "bytes": 49474,
+   "sha256": "2a1267aeeb184493"
   },
   {
    "path": "samples/12-ue-960.webp",
-   "bytes": 105732,
-   "sha256": "2d876eb690229a56"
+   "bytes": 98714,
+   "sha256": "369fbde734870f44"
   },
   {
    "path": "samples/12-ue-README.md",
-   "bytes": 139,
-   "sha256": "487e6273c561caed"
+   "bytes": 124,
+   "sha256": "edf2885cf73aa785"
   },
   {
    "path": "samples/12-ue-sample.cpp",
-   "bytes": 259,
-   "sha256": "ace8de308613490e"
+   "bytes": 244,
+   "sha256": "cda526639a4a0bd4"
   },
   {
    "path": "samples/12-ue-sample.h",
-   "bytes": 294,
-   "sha256": "097d65c425ac5e40"
+   "bytes": 279,
+   "sha256": "2fffa0d29faf99ba"
   },
   {
    "path": "samples/12-ue.png",
-   "bytes": 1963940,
-   "sha256": "188e9fb3eddc8811"
+   "bytes": 1534760,
+   "sha256": "950f329915c66495"
   },
   {
    "path": "samples/13-excel-640.webp",
-   "bytes": 51492,
-   "sha256": "e6163feda31d234e"
+   "bytes": 21936,
+   "sha256": "8d016d835f95690d"
   },
   {
    "path": "samples/13-excel-960.webp",
-   "bytes": 98340,
-   "sha256": "7a6e8c5478d77d24"
+   "bytes": 39438,
+   "sha256": "f8200e4b11baf835"
   },
   {
    "path": "samples/13-excel-sample.xlsx",
-   "bytes": 7672,
-   "sha256": "2a7e187d6e2814ef"
+   "bytes": 7605,
+   "sha256": "885850f3cfe67980"
   },
   {
    "path": "samples/13-excel.png",
-   "bytes": 1491260,
-   "sha256": "3c16cd78ce6c19fd"
+   "bytes": 128433,
+   "sha256": "11aee5b45a0899f2"
   },
   {
    "path": "samples/14-word-640.webp",
-   "bytes": 44208,
-   "sha256": "72a3583b84faf0a9"
+   "bytes": 17686,
+   "sha256": "efceb0dc317ea9f9"
   },
   {
    "path": "samples/14-word-960.webp",
-   "bytes": 81342,
-   "sha256": "7bbfde0d29f492f5"
+   "bytes": 32132,
+   "sha256": "62d3ab95479248c4"
   },
   {
    "path": "samples/14-word-sample.docx",
-   "bytes": 38344,
-   "sha256": "6ee53e8b04a7d2e5"
+   "bytes": 37711,
+   "sha256": "b9c637603415e1d1"
   },
   {
    "path": "samples/14-word.png",
-   "bytes": 1418354,
-   "sha256": "94c98d6b11a6a137"
+   "bytes": 114322,
+   "sha256": "b37f025d066c19e7"
   },
   {
    "path": "samples/15-infographic-640.webp",
-   "bytes": 51428,
-   "sha256": "64dfe7e8d2fa0039"
+   "bytes": 21074,
+   "sha256": "2b1fe9bc7a33f7b1"
   },
   {
    "path": "samples/15-infographic-960.webp",
-   "bytes": 98712,
-   "sha256": "38e089e41bb039ac"
+   "bytes": 37698,
+   "sha256": "84ed9b0b99b3fcbd"
   },
   {
    "path": "samples/15-infographic-sample.pdf",
-   "bytes": 89060,
-   "sha256": "52182c7a3311b1b1"
+   "bytes": 84845,
+   "sha256": "98b9118e761a5411"
   },
   {
    "path": "samples/15-infographic-sample.png",
-   "bytes": 331300,
-   "sha256": "ad349220f156a29b"
+   "bytes": 75184,
+   "sha256": "71c1f2b0ef09792b"
   },
   {
    "path": "samples/15-infographic.png",
-   "bytes": 1519022,
-   "sha256": "1261f6cce0a559b2"
+   "bytes": 123183,
+   "sha256": "ae49dbf6b70862c6"
   },
   {
    "path": "samples/16-cover-640.webp",
-   "bytes": 64680,
-   "sha256": "12a3501ef81c95ad"
+   "bytes": 21650,
+   "sha256": "ba73abef2663987b"
   },
   {
    "path": "samples/16-cover-960.webp",
-   "bytes": 123726,
-   "sha256": "43f34851f80e7dab"
+   "bytes": 37932,
+   "sha256": "694d8ef773938067"
   },
   {
    "path": "samples/16-cover-sample.pdf",
-   "bytes": 59432,
-   "sha256": "2db9e5a3979f8365"
+   "bytes": 55394,
+   "sha256": "8e72132f57219490"
   },
   {
    "path": "samples/16-cover-sample.png",
-   "bytes": 185681,
-   "sha256": "a563757382aa04d3"
+   "bytes": 41546,
+   "sha256": "4255f2a629271362"
   },
   {
    "path": "samples/16-cover.png",
-   "bytes": 1746202,
-   "sha256": "5295ca88977fbda7"
+   "bytes": 119946,
+   "sha256": "6c7dbc4a282bb8c3"
   },
   {
    "path": "samples/17-python-640.webp",
-   "bytes": 48822,
-   "sha256": "911fe61b8c3f0c46"
+   "bytes": 21954,
+   "sha256": "b5c28e8be6c49025"
   },
   {
    "path": "samples/17-python-960.webp",
-   "bytes": 90468,
-   "sha256": "e0ed55fbb901bdf2"
+   "bytes": 39720,
+   "sha256": "59146bc80e6c3fc4"
   },
   {
    "path": "samples/17-python-sample.py",
-   "bytes": 528,
-   "sha256": "4db27ef872f45162"
+   "bytes": 513,
+   "sha256": "072793ec2dfd9e2a"
   },
   {
    "path": "samples/17-python.png",
-   "bytes": 1387995,
-   "sha256": "6f375fb75067087a"
+   "bytes": 133991,
+   "sha256": "4f0d47e782651f81"
   },
   {
    "path": "samples/18-subtitle-640.webp",
-   "bytes": 52314,
-   "sha256": "9d676f6a6536fd26"
+   "bytes": 43434,
+   "sha256": "ad089c9a97a4f6fe"
   },
   {
    "path": "samples/18-subtitle-960.webp",
-   "bytes": 97700,
-   "sha256": "641da0de54222269"
+   "bytes": 77216,
+   "sha256": "f97e4383a4468485"
   },
   {
    "path": "samples/18-subtitle-sample.srt",
-   "bytes": 415,
-   "sha256": "7bed97ce676e6bd0"
+   "bytes": 400,
+   "sha256": "b2afcad3d9096985"
   },
   {
    "path": "samples/18-subtitle-sample.txt",
-   "bytes": 151,
-   "sha256": "cf64fbbe5c72e7f4"
+   "bytes": 136,
+   "sha256": "b0705f4b404e7c8d"
   },
   {
    "path": "samples/18-subtitle.png",
-   "bytes": 1469291,
-   "sha256": "55a9ba44a151de72"
+   "bytes": 959541,
+   "sha256": "3c11cb729540c9d1"
   },
   {
    "path": "samples.html",
-   "bytes": 60388,
-   "sha256": "90b83ab91b577602"
+   "bytes": 60206,
+   "sha256": "5c5f02d6e469fb6c"
   },
   {
    "path": "security.txt",
@@ -729,68 +729,68 @@
   },
   {
    "path": "service-cad.html",
-   "bytes": 12442,
-   "sha256": "0d640c2231934032"
+   "bytes": 12438,
+   "sha256": "d8c6dd2477b7e6aa"
   },
   {
    "path": "service-circuit.html",
-   "bytes": 12677,
-   "sha256": "a1d602d2f33c8207"
+   "bytes": 12673,
+   "sha256": "faec79e8b4cdb0a3"
   },
   {
    "path": "service-design.html",
-   "bytes": 12438,
-   "sha256": "272418c0621d1808"
+   "bytes": 12434,
+   "sha256": "012ac50c2caa7050"
   },
   {
    "path": "service-model3d.html",
-   "bytes": 12408,
-   "sha256": "0abbef809e1a24e8"
+   "bytes": 12404,
+   "sha256": "9697e2831a5dfdbd"
   },
   {
    "path": "service-paper.html",
-   "bytes": 12749,
-   "sha256": "0f62fb6d27bc1838"
+   "bytes": 12745,
+   "sha256": "e3754ea0fb58b99e"
   },
   {
    "path": "service-ppt.html",
-   "bytes": 12412,
-   "sha256": "efd48497ed4155c5"
+   "bytes": 12408,
+   "sha256": "f633bfd8107cf9e0"
   },
   {
    "path": "service-resume.html",
-   "bytes": 12648,
-   "sha256": "0455d9a9edf46034"
+   "bytes": 12644,
+   "sha256": "bc9983f9e93afb25"
   },
   {
    "path": "service-translation.html",
-   "bytes": 12493,
-   "sha256": "69d7d36c76f093a5"
+   "bytes": 12489,
+   "sha256": "0385dca52059635b"
   },
   {
    "path": "service-ue.html",
-   "bytes": 12478,
-   "sha256": "31c27b304fdf18e9"
+   "bytes": 12474,
+   "sha256": "86234cd502852c2e"
   },
   {
    "path": "service-unity.html",
-   "bytes": 12439,
-   "sha256": "b62289d429b6ad70"
+   "bytes": 12435,
+   "sha256": "38cd5965a1bdbdd4"
   },
   {
    "path": "service-video.html",
-   "bytes": 12490,
-   "sha256": "224c1a6eb697314e"
+   "bytes": 12486,
+   "sha256": "6f3e5a893ea238d3"
   },
   {
    "path": "service-website.html",
-   "bytes": 12448,
-   "sha256": "01cb92aa62e48b87"
+   "bytes": 12444,
+   "sha256": "0f985e65929603a2"
   },
   {
    "path": "services.html",
-   "bytes": 30757,
-   "sha256": "dcd59da2f4f1226b"
+   "bytes": 30752,
+   "sha256": "a8098568cd10d12b"
   },
   {
    "path": "shop.css",
@@ -809,18 +809,18 @@
   },
   {
    "path": "status.html",
-   "bytes": 12541,
-   "sha256": "7601dab143ece48e"
+   "bytes": 12540,
+   "sha256": "3a5d037441731db6"
   },
   {
    "path": "sw.js",
-   "bytes": 3441,
-   "sha256": "73fd4105d0cafbd8"
+   "bytes": 3436,
+   "sha256": "4491f835ea7c983c"
   },
   {
    "path": "terms.html",
-   "bytes": 12187,
-   "sha256": "3f46a2be95ec9514"
+   "bytes": 12186,
+   "sha256": "a44445644e6bc984"
   }
  ]
 }

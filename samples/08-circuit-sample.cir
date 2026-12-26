@@ -1,4 +1,4 @@
-* 宝库样例 · baoku.cc.cd
+* 宝库样例
 * STM32最小系统样例(虚拟)
 V1 VCC 0 3.3
 R1 VCC NRST 10k

@@ -1,4 +1,4 @@
-# 宝库样例 · baoku.cc.cd
+# 宝库样例
 #!/usr/bin/env python3
 """虚拟样例: 订单汇总一键生成月报. 运行: python3 17-python-sample.py"""
 import csv, collections, io

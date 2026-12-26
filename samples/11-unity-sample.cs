@@ -1,4 +1,4 @@
-// 宝库样例 · baoku.cc.cd
+// 宝库样例
 using UnityEngine;
 // 虚拟样例: 机甲角色控制器, 挂到角色上即可移动/跳跃
 public class PlayerController : MonoBehaviour {

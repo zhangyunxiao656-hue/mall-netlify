@@ -1,4 +1,4 @@
-// 宝库样例 · baoku.cc.cd
+// 宝库样例
 #pragma once
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
