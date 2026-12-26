@@ -1,6 +1,6 @@
 /* 宝库商城离线缓存 perf-stability-20261226：弱网先给缓存，API/下载永不缓存。 */
-const CACHE = 'baoku-v20261226-forum11';
-const CORE = ['./', 'services', 'samples', 'flow', 'order', 'forum', 'chat', 'help', 'complaint', 'shop.css?v=20261226dockfix1', 'shop.js?v=20261226dockfix1', 'detail.css?v=20261226dockfix1', 'detail.js?v=20261226dockfix1'];
+const CACHE = 'baoku-v20261226-authcode1';
+const CORE = ['./', 'services', 'samples', 'flow', 'order', 'forum', 'chat', 'help', 'complaint', 'shop.css?v=20261226authcode1', 'shop.js?v=20261226authcode1', 'detail.css?v=20261226dockfix1', 'detail.js?v=20261226dockfix1'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(CORE.map(u => c.add(u)))).then(() => self.skipWaiting()));
 });

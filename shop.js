@@ -693,15 +693,17 @@ btn.onclick=function(){if(user()){localStorage.removeItem("bk_user");localStorag
 document.getElementById("authClose").onclick=function(){mask.classList.remove("open")};
 mask.onclick=function(e){if(e.target===mask)mask.classList.remove("open")};
 function setMode(m){mode=m;document.getElementById("tabLogin").className=m==="login"?"on":"";document.getElementById("tabReg").className=m==="reg"?"on":"";
- document.getElementById("authGo").textContent=m==="login"?"登录":"注册并登录";document.getElementById("authTitle").textContent=m==="login"?"欢迎回来呀～":"来注册一个吧～";msg.textContent=""}
+ document.getElementById("authGo").textContent=m==="login"?"登录":"注册并登录";var cr=document.getElementById("authCodeRow");if(cr)cr.style.display=m==="reg"?"block":"none";document.getElementById("authTitle").textContent=m==="login"?"欢迎回来呀～":"来注册一个吧～";msg.textContent=""}
 document.getElementById("tabLogin").onclick=function(){setMode("login")};
 document.getElementById("tabReg").onclick=function(){setMode("reg")};
+var sendBtn=document.getElementById("authSendCode"),cooling=false;if(sendBtn)sendBtn.onclick=function(){if(cooling)return;var email=document.getElementById("authEmail").value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent="先填对邮箱，再点发送验证码哦～";return}if(!api()){msg.textContent="账号服务开通中，先游客下单也可以哒～";return}sendBtn.disabled=true;msg.textContent="验证码发送中哦～";fetch(api()+"/api/auth/send-code",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email,purpose:"register"})}).then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})}).then(function(x){if(!x.ok){sendBtn.disabled=false;msg.textContent=(x.d&&x.d.detail)||"发送没成功，再试一次哦～";return}msg.textContent="验证码已发到邮箱啦，去收件箱看看，垃圾箱也瞅一眼哦～";cooling=true;var left=60;sendBtn.textContent=left+"秒后重发";var timer=setInterval(function(){left--;if(left<=0){clearInterval(timer);cooling=false;sendBtn.disabled=false;sendBtn.textContent="重新发送"}else sendBtn.textContent=left+"秒后重发"},1000);var ci=document.getElementById("authCode");if(ci)ci.focus()}).catch(function(){sendBtn.disabled=false;msg.textContent="网络开小差啦，稍后再试哦～"})};
 document.getElementById("authGo").onclick=function(){var email=document.getElementById("authEmail").value.trim(),pass=document.getElementById("authPass").value;
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent="邮箱好像填错啦，再检查一下哦～";return}
  if(pass.length<8){msg.textContent="密码至少 8 位哦，安全一点哒～";return}
+ var codeEl=document.getElementById("authCode"),code=codeEl?codeEl.value.trim():"";if(mode==="reg"&&!/^\d{6}$/.test(code)){msg.textContent="填一下邮箱里的 6 位验证码哦～";return}
  if(!api()){msg.textContent="账号服务开通中，先游客下单也可以哒～";return}
  msg.textContent="稍等一下下哦～";
- fetch(api()+(mode==="login"?"/api/auth/login":"/api/auth/register"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email,password:pass})})
+ fetch(api()+(mode==="login"?"/api/auth/login":"/api/auth/register"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(mode==="reg"?{email:email,password:pass,code:code}:{email:email,password:pass})})
  .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})})
  .then(function(x){if(!x.ok){msg.textContent=(x.d&&x.d.detail)||"没成功，再试一次哦～";return}
   localStorage.setItem("bk_token",x.d.token);localStorage.setItem("bk_user",JSON.stringify(x.d.user));mask.classList.remove("open");render()})
