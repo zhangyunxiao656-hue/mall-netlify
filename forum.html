@@ -175,6 +175,14 @@ footer{border-top:1px solid rgba(230,200,135,.16);margin-top:40px;padding-top:20
 <button class="pill" data-cat="求助" aria-selected="false" type="button">求助</button>
 <button class="pill" data-cat="活动" aria-selected="false" type="button">活动</button>
 <button class="pill" data-cat="闲聊" aria-selected="false" type="button">闲聊</button>
+<button class="pill" data-cat="考研保研" aria-selected="false" type="button">考研保研</button>
+<button class="pill" data-cat="就业实习" aria-selected="false" type="button">就业实习</button>
+<button class="pill" data-cat="二手" aria-selected="false" type="button">二手</button>
+<button class="pill" data-cat="失物招领" aria-selected="false" type="button">失物招领</button>
+<button class="pill" data-cat="拼车拼单" aria-selected="false" type="button">拼车拼单</button>
+<button class="pill" data-cat="社团" aria-selected="false" type="button">社团</button>
+<button class="pill" data-cat="树洞" aria-selected="false" type="button">树洞</button>
+<button class="pill" data-cat="课程" aria-selected="false" type="button">课程</button>
 </div>
 <div class="pills" id="sortPills" style="margin:4px 0 10px">
 <button class="pill" data-sort="new" aria-selected="true" type="button">最新</button>
@@ -188,10 +196,11 @@ footer{border-top:1px solid rgba(230,200,135,.16);margin-top:40px;padding-top:20
 <section class="card" style="margin-top:18px"><h2>发新帖</h2>
 <div class="row"><div><label for="pScope">发到哪个版块</label><select id="pScope">
 <option value="all">大论坛</option><option value="campus">校内</option></select></div>
-<div><label for="pCat">分类</label><select id="pCat"><option>交流</option><option>学习</option><option>校园</option><option>求助</option><option>活动</option><option>闲聊</option></select></div></div>
+<div><label for="pCat">分类</label><select id="pCat"><option>交流</option><option>学习</option><option>校园</option><option>求助</option><option>活动</option><option>闲聊</option><option>考研保研</option><option>就业实习</option><option>二手</option><option>失物招领</option><option>拼车拼单</option><option>社团</option><option>树洞</option><option>课程</option></select></div></div>
 <label for="pTitle">标题</label><input id="pTitle" maxlength="80" placeholder="标题">
 <label for="pTags">标签（可选，空格分隔，最多3个）</label><input id="pTags" maxlength="60" placeholder="例如 高数 考研 宿舍">
 <label for="pPoll">投票选项（可选，每行一个，2-6个）</label><textarea id="pPoll" maxlength="300" placeholder="例如：食堂&#10;外卖" style="min-height:52px"></textarea>
+<label style="display:flex;gap:8px;align-items:center"><input id="pAnon" type="checkbox" style="width:auto">匿名发（树洞/表白墙，前台不显示昵称）</label>
 <label for="pText">内容（@昵称 可提醒对方）</label><textarea id="pText" maxlength="3000" placeholder="内容"></textarea>
 <div id="postComposer"></div>
 <input id="pHp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
@@ -200,6 +209,7 @@ footer{border-top:1px solid rgba(230,200,135,.16);margin-top:40px;padding-top:20
 </div>
 <aside>
 <section class="card"><h2>学校榜<span class="more">点学校进版块</span></h2><div class="chips" id="schoolChips"><span class="mut">加载中…</span></div></section>
+<section class="card"><h2>今日十大</h2><div id="top10List"><span class="mut">加载中…</span></div></section>
 <section class="card"><h2>热帖榜</h2><div id="hotList"><span class="mut">加载中…</span></div></section>
 <section class="card"><h2>版规</h2><p class="mut" style="margin:0">友善交流，禁广告、代考、刷单。违规可举报。</p></section>
 </aside></div>
@@ -263,6 +273,7 @@ footer{border-top:1px solid rgba(230,200,135,.16);margin-top:40px;padding-top:20
 <button class="btn sm" id="checkinBtn" type="button" style="margin-top:12px">每日签到</button>
 <p class="msg" id="checkinMsg" role="status"></p></section>
 <section class="card" id="walletCard"><h2>积分 · 勋章 · 折扣</h2><div id="walletBox"><p class="mut">加载中…</p></div><div class="pills" id="redeemPills" style="margin-top:10px"><button class="pill" data-yuan="1" type="button">100分换1元券</button><button class="pill" data-yuan="3" type="button">300分换3元券</button><button class="pill" data-yuan="5" type="button">500分换5元券</button><button class="pill" data-yuan="10" type="button">1000分换10元券</button></div><p class="msg" id="walletMsg" role="status"></p></section>
+<section class="card" id="inviteCard"><h2>邀请同学 · 拉新有礼</h2><div id="inviteBox"><p class="mut">认证后生成你的邀请码，邀同学入驻双方得积分，同校翻倍。</p></div><div class="row"><div><label for="inviteCode">填同学的邀请码</label><input id="inviteCode" maxlength="20" placeholder="BQ-XXXXXX"></div><div style="display:flex;align-items:flex-end"><button class="btn sm" id="inviteRedeem" type="button">兑换积分</button></div></div><p class="msg" id="inviteMsg" role="status"></p></section>
 <section class="card"><h2>我的帖子</h2><div id="myPosts"><p class="mut">加载中…</p></div></section>
 <section class="card"><h2>我的收藏</h2><div id="myBookmarks"><p class="mut">加载中…</p></div></section>
 <section class="card"><h2>消息提醒</h2><div id="myNotices"><p class="mut">加载中…</p></div>
@@ -656,7 +667,7 @@ $('pBtn').onclick=function(){
  var body=msgBody($('pText').value,postComp);
  if(!body.text&&!body.sticker&&!body.sticker_img&&!body.voice_data){msg.textContent='写点内容，或发表情包/语音。';msg.className='msg err';return}
  body.poll_options=$('pPoll').value.split(/\n/).map(function(x){return x.trim()}).filter(Boolean).slice(0,6);
- body.title=title;body.scope=$('pScope').value;body.category=$('pCat').value;body.tags=$('pTags').value.trim().split(/\s+/).filter(Boolean).slice(0,3);
+ body.anonymous=$('pAnon').checked;body.title=title;body.scope=$('pScope').value;body.category=$('pCat').value;body.tags=$('pTags').value.trim().split(/\s+/).filter(Boolean).slice(0,3);
  this.disabled=true;msg.textContent='发布中…';msg.className='msg';
  api('POST','/api/forum/posts',body).then(function(v){
   $('pBtn').disabled=false;
@@ -953,6 +964,31 @@ document.querySelectorAll('#redeemPills [data-yuan]').forEach(function(b){b.oncl
  api('POST','/api/forum/redeem',{yuan:Number(b.dataset.yuan)}).then(function(v){
   $('walletMsg').textContent=v.ok?(v.d.detail+' 券码 '+v.d.coupon.code):(v.d.detail||'兑换失败');
   $('walletMsg').className='msg'+(v.ok?'':' err');if(v.ok)loadWallet();});}});
+
+/* ---------- 学校论坛: 今日十大/邀请拉新 ---------- */
+function loadTop10(){api('GET','/api/forum/top10').then(function(v){
+ if(!v.ok||!v.d.posts.length){$('top10List').innerHTML='<span class="mut">今日暂无。</span>';return}
+ $('top10List').innerHTML=v.d.posts.map(function(p,i){
+  return '<a class="hot-row" href="#" data-top="'+esc(p.post_id)+'"><span class="rank">'+(i+1)+'</span>'+esc(p.title)+
+   ' <span class="mut">'+esc(p.category||'')+' · '+p.reply_count+'回复</span></a>'}).join('');
+ $('top10List').querySelectorAll('[data-top]').forEach(function(a){a.onclick=function(e){
+  e.preventDefault();openThread(a.dataset.top,true)}});});}
+function loadInvite(){if(!verified())return;
+ api('GET','/api/forum/invite').then(function(v){if(!v.ok)return;
+  var link=location.origin+v.d.link;
+  $('inviteBox').innerHTML='<p>我的邀请码 <b>'+esc(v.d.invite_code)+'</b> · 已邀 '+v.d.invite_count+' 人</p>'+
+   '<p class="mut">'+esc(v.d.rule)+'</p><p class="mut" style="word-break:break-all">'+esc(link)+'</p>'+
+   '<button class="btn ghost sm" id="inviteCopy" type="button">复制邀请链接</button>';
+  $('inviteCopy').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(link);
+   $('inviteMsg').textContent='已复制，发给同学吧。';};});}
+$('inviteRedeem').onclick=function(){if(needVerify($('inviteMsg')))return;
+ api('POST','/api/forum/invite/redeem',{code:$('inviteCode').value.trim()}).then(function(v){
+  $('inviteMsg').textContent=v.ok?v.d.detail:(v.d.detail||'兑换失败');
+  $('inviteMsg').className='msg'+(v.ok?'':' err');if(v.ok){loadInvite();loadWallet();}});};
+(function(){var q=new URLSearchParams(location.search).get('invite');
+ if(q)$('inviteCode').value=q;loadTop10();
+ var iv=setInterval(function(){if(verified()){loadInvite();clearInterval(iv)}},1500);
+ setTimeout(function(){clearInterval(iv)},20000);})();
 
 })();
 </script></body></html>
