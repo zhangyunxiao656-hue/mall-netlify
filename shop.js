@@ -51,16 +51,16 @@ return raw(input,init).finally(function(){clearTimeout(timer)});};})();
 var SERVICES=[
  {name:"简历制作",cat:"文档",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/><path d='M14 2v6h6'/><circle cx='12' cy='13' r='3'/><path d='M7.5 20c.8-2 2.4-3 4.5-3s3.7 1 4.5 3'/></svg>",bg:"#e8f6ff",price:20,unit:"元起",desc:"按目标岗位制作成品简历，交付 Word + PDF。",tags:["Word+PDF","按岗位改"],hot:true},
  {name:"翻译",cat:"文档",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 8h7M8.5 5v3c0 4-2.2 7.2-5 9'/><path d='M6.5 10.5c1.6 3.2 4 5.6 7 7'/><path d='M12.5 21l4.5-10 4.5 10M14.2 17h5.6'/></svg>",bg:"#e9f9f1",price:20,unit:"元起",desc:"中英互译，保留原排版与术语一致。",tags:["保留排版"]},
- {name:"普通论文",cat:"文档",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5z'/><path d='M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5'/><path d='M9 7h7M9 11h5'/></svg>",bg:"#f3eaff",price:25,unit:"元 / 3000字",desc:"选题、提纲、成稿修改与排版，成品交付，格式对齐学校要求。",tags:["提纲+修改","格式对齐"]},
- {name:"PPT 排版",cat:"设计",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 4h18v12H3z'/><path d='M12 16v3M8.5 21h7'/><path d='M7 13V9.5M11 13V7M15 13v-4.5M19 13V8'/></svg>",bg:"#ffeef2",price:30,unit:"元起",desc:"模板套用加排版美化，汇报和答辩都能直接讲。",tags:["模板+精修"],hot:true},
+ {name:"论文成稿",cat:"文档",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5z'/><path d='M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5'/><path d='M9 7h7M9 11h5'/></svg>",bg:"#f3eaff",price:25,unit:"元 / 3000字",desc:"选题、提纲、成稿修改与排版，成品交付，格式对齐学校要求。",tags:["提纲+修改","格式对齐"]},
+ {name:"PPT 制作",cat:"设计",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 4h18v12H3z'/><path d='M12 16v3M8.5 21h7'/><path d='M7 13V9.5M11 13V7M15 13v-4.5M19 13V8'/></svg>",bg:"#ffeef2",price:30,unit:"元起",desc:"模板套用加排版美化，汇报和答辩都能直接讲。",tags:["模板+精修"],hot:true},
  {name:"平面设计",cat:"设计",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><circle cx='8' cy='10' r='1.1' fill='currentColor' stroke='none'/><circle cx='12' cy='7.5' r='1.1' fill='currentColor' stroke='none'/><circle cx='16' cy='10' r='1.1' fill='currentColor' stroke='none'/><path d='M12 21c-1.5 0-2.5-1-2.5-2.2 0-1.5 1.4-2.3 3.3-2.3H17a4 4 0 0 0 4-4'/></svg>",bg:"#fff6e0",price:30,unit:"元起",desc:"海报、封面、配图，审美第一关过稿。",tags:["海报","封面"]},
- {name:"CAD 绘图",cat:"工程",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 17L17 3l4 4L7 21H3z'/><path d='M13.5 6.5l4 4M10 10l2 2M7 13l2 2'/></svg>",bg:"#e8f6ff",price:60,unit:"元起",desc:"二维绘图与出图，标注规范。",tags:["出图"]},
- {name:"视频剪辑 / 动画",cat:"设计",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/><path d='M3.5 9L5 4h15l-1.5 5M8 4.5L6.5 9M13 4.5L11.5 9M18 4.5L16.5 9'/><path d='M10.5 12.5l4.5 2.5-4.5 2.5z'/></svg>",bg:"#f3eaff",price:60,unit:"元起",desc:"剪辑、字幕、简单动画，抽帧核验后交付。",tags:["字幕","动画"]},
- {name:"电路仿真 / PCB",cat:"工程",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='6' y='6' width='12' height='12' rx='2'/><rect x='10' y='10' width='4' height='4' rx='1'/><path d='M9 6V3M15 6V3M9 21v-3M15 21v-3M6 9H3M6 15H3M21 9h-3M21 15h-3'/></svg>",bg:"#e9f9f1",price:80,unit:"元起",desc:"仿真搭建与 PCB 绘制，结果可复现。",tags:["仿真","PCB"]},
- {name:"网站 / 小程序",cat:"开发",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='4' width='18' height='13' rx='2'/><path d='M3 8h18M6.5 6h.1M9.5 6h.1M8 21h8M12 17v4'/><path d='M9.5 11l-2 1.7 2 1.7M14.5 11l2 1.7-2 1.7'/></svg>",bg:"#e8f6ff",price:100,unit:"元起",desc:"页面搭建与部署，上线实测给你链接。",tags:["部署上线"]},
+ {name:"CAD 制图",cat:"工程",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 17L17 3l4 4L7 21H3z'/><path d='M13.5 6.5l4 4M10 10l2 2M7 13l2 2'/></svg>",bg:"#e8f6ff",price:60,unit:"元起",desc:"二维绘图与出图，标注规范。",tags:["出图"]},
+ {name:"视频制作",cat:"设计",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/><path d='M3.5 9L5 4h15l-1.5 5M8 4.5L6.5 9M13 4.5L11.5 9M18 4.5L16.5 9'/><path d='M10.5 12.5l4.5 2.5-4.5 2.5z'/></svg>",bg:"#f3eaff",price:60,unit:"元起",desc:"剪辑、字幕、简单动画，抽帧核验后交付。",tags:["字幕","动画"]},
+ {name:"电路 / PCB 制作",cat:"工程",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='6' y='6' width='12' height='12' rx='2'/><rect x='10' y='10' width='4' height='4' rx='1'/><path d='M9 6V3M15 6V3M9 21v-3M15 21v-3M6 9H3M6 15H3M21 9h-3M21 15h-3'/></svg>",bg:"#e9f9f1",price:80,unit:"元起",desc:"仿真搭建与 PCB 绘制，结果可复现。",tags:["仿真","PCB"]},
+ {name:"网站制作",cat:"开发",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='4' width='18' height='13' rx='2'/><path d='M3 8h18M6.5 6h.1M9.5 6h.1M8 21h8M12 17v4'/><path d='M9.5 11l-2 1.7 2 1.7M14.5 11l2 1.7-2 1.7'/></svg>",bg:"#e8f6ff",price:100,unit:"元起",desc:"页面搭建与部署，上线实测给你链接。",tags:["部署上线"]},
  {name:"3D 建模",cat:"设计",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 2.8l8.5 4.7v9L12 21.2l-8.5-4.7v-9z'/><path d='M3.5 7.5L12 12l8.5-4.5M12 12v9.2'/></svg>",bg:"#ffeef2",price:100,unit:"元起",desc:"建模与渲染出图，多角度预览。",tags:["渲染出图"]},
- {name:"Unity 开发",cat:"开发",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M7 7h10a5 5 0 0 1 5 5c0 2.8-2.2 5-4.8 4.2L14.5 15h-5L6.8 16.2C4.2 17 2 14.8 2 12a5 5 0 0 1 5-5z'/><path d='M7.5 10v4M5.5 12h4'/><circle cx='16' cy='10.8' r='.9' fill='currentColor' stroke='none'/><circle cx='18.2' cy='13' r='.9' fill='currentColor' stroke='none'/></svg>",bg:"#f3eaff",price:120,unit:"元起",desc:"场景与交互实现，可运行演示。",tags:["可演示"]},
- {name:"UE 开发",cat:"开发",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3l9 5-9 5-9-5z'/><path d='M3.5 12.5L12 17l8.5-4.5M3.5 17L12 21.5l8.5-4.5'/></svg>",bg:"#fff3e0",price:150,unit:"元起",desc:"场景搭建与蓝图逻辑，画面质感拉满。",tags:["蓝图"]}
+ {name:"Unity 制作",cat:"开发",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M7 7h10a5 5 0 0 1 5 5c0 2.8-2.2 5-4.8 4.2L14.5 15h-5L6.8 16.2C4.2 17 2 14.8 2 12a5 5 0 0 1 5-5z'/><path d='M7.5 10v4M5.5 12h4'/><circle cx='16' cy='10.8' r='.9' fill='currentColor' stroke='none'/><circle cx='18.2' cy='13' r='.9' fill='currentColor' stroke='none'/></svg>",bg:"#f3eaff",price:120,unit:"元起",desc:"场景与交互实现，可运行演示。",tags:["可演示"]},
+ {name:"UE 制作",cat:"开发",icon:"<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3l9 5-9 5-9-5z'/><path d='M3.5 12.5L12 17l8.5-4.5M3.5 17L12 21.5l8.5-4.5'/></svg>",bg:"#fff3e0",price:150,unit:"元起",desc:"场景搭建与蓝图逻辑，画面质感拉满。",tags:["蓝图"]}
 ];
 var DETAIL_PAGES=['service-resume', 'service-translation', 'service-paper', 'service-ppt', 'service-design', 'service-cad', 'service-video', 'service-circuit', 'service-website', 'service-model3d', 'service-unity', 'service-ue'];
 var CATS=["全部","文档","设计","工程","开发"];
@@ -150,11 +150,11 @@ var submitted={};
 /* 商城服务 -> orders_api 的 type/service_type（后端白名单，改名须同步 orders_api.py） */
 var API_MAP={
  "简历制作":["文科","简历/求职材料"],"翻译":["文科","翻译/英语"],
- "普通论文":["论文","普通论文写作与撰写"],"PPT 排版":["设计","PPT/视频"],
- "平面设计":["设计","平面设计"],"CAD 绘图":["理工","CAD 制图"],
- "视频剪辑 / 动画":["设计","视频剪辑/动画"],"电路仿真 / PCB":["理工","电路仿真/PCB"],
- "网站 / 小程序":["计算机","网站/小程序开发"],"3D 建模":["设计","3D 建模"],
- "Unity 开发":["计算机","Unity 游戏开发"],"UE 开发":["计算机","虚幻引擎 (UE) 制作"]
+ "论文成稿":["论文","论文成稿写作与撰写"],"PPT 制作":["设计","PPT/视频"],
+ "平面设计":["设计","平面设计"],"CAD 制图":["理工","CAD 制图"],
+ "视频制作":["设计","视频剪辑/动画"],"电路 / PCB 制作":["理工","电路仿真/PCB"],
+ "网站制作":["计算机","网站/小程序开发"],"3D 建模":["设计","3D 建模"],
+ "Unity 制作":["计算机","Unity 游戏开发"],"UE 制作":["计算机","虚幻引擎 (UE) 制作"]
 };
 var FMT_MAP={"Word 文档":"Word","PDF":"PDF","PPT 文件":"PPT","源文件 + PDF":"其他","图片":"设计图","其他（备注里写）":"其他"};
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -419,8 +419,8 @@ syncSummary();
       var name=a.getAttribute("data-consult");
       var subj=document.getElementById("subject"),req=document.getElementById("req");
       if(subj&&!subj.value.trim()){subj.value=name;subj.dispatchEvent(new Event("input"))}
-      if(req&&req.value.trim().length<20){req.value="我想咨询"+name+"，请先看样例后给我报价。我的具体需求是：";req.dispatchEvent(new Event("input"))}
-      try{sessionStorage.setItem("baoku-prefill",JSON.stringify({subject:name,req:"我想咨询"+name+"，请先看样例后给我报价。我的具体需求是："}))}catch(e){}
+      if(req&&req.value.trim().length<20){req.value="我想下单"+name+"，请先看样例后给我报价。我的具体需求是：";req.dispatchEvent(new Event("input"))}
+      try{sessionStorage.setItem("baoku-prefill",JSON.stringify({subject:name,req:"我想下单"+name+"，请先看样例后给我报价。我的具体需求是："}))}catch(e){}
     });
   });
   function copyText(t,okEl,okMsg){
@@ -630,8 +630,8 @@ var sel=document.getElementById("estSvc");
 if(sel&&typeof SERVICES!=="undefined"){SERVICES.forEach(function(v,i){var o=document.createElement("option");o.value=i;o.textContent=v.name+" ¥"+v.price+v.unit;sel.appendChild(o)})}
 function est(){if(!sel||typeof SERVICES==="undefined")return 0;var v=SERVICES[+sel.value||0];var q=Math.max(1,Math.min(100,+document.getElementById("estQty").value||1));var t=+document.getElementById("estTier").value||1;var n=Math.round(v.price*q*t);document.getElementById("estOut").textContent="估算起价：¥"+n+"（最终以报价单为准）";return n}
 ["estSvc","estTier","estQty"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("input",est)});est();
-var go=document.getElementById("estGo");if(go)go.onclick=function(){var v=SERVICES[+sel.value||0];var t="估价咨询："+v.name+"，估算起价¥"+est()+"，请核对需求后报价。";var r=document.getElementById("req");if(r&&!r.value)r.value=t;try{sessionStorage.setItem("baoku-prefill",JSON.stringify({svc:+sel.value,req:t}))}catch(e){}location.href="order"};
-document.querySelectorAll("[data-bundle]").forEach(function(a){a.addEventListener("click",function(){var t="组合咨询："+a.getAttribute("data-bundle")+"，请核对需求后报价。";var r=document.getElementById("req");if(r)r.value=t;try{sessionStorage.setItem("baoku-prefill",JSON.stringify({req:t}))}catch(e){}})})
+var go=document.getElementById("estGo");if(go)go.onclick=function(){var v=SERVICES[+sel.value||0];var t="估价下单："+v.name+"，估算起价¥"+est()+"，请核对需求后报价。";var r=document.getElementById("req");if(r&&!r.value)r.value=t;try{sessionStorage.setItem("baoku-prefill",JSON.stringify({svc:+sel.value,req:t}))}catch(e){}location.href="order"};
+document.querySelectorAll("[data-bundle]").forEach(function(a){a.addEventListener("click",function(){var t="组合下单："+a.getAttribute("data-bundle")+"，请核对需求后报价。";var r=document.getElementById("req");if(r)r.value=t;try{sessionStorage.setItem("baoku-prefill",JSON.stringify({req:t}))}catch(e){}})})
 function copy(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t);if(window.__island)window.__island(msg)}
 var cw=document.getElementById("copyWechat");if(cw&&cw.tagName==="BUTTON")cw.onclick=function(){location.href="chat"};
 var sh=document.getElementById("shareShop");if(sh)sh.onclick=function(){copy(location.origin+location.pathname,"商城链接已复制")};
@@ -646,10 +646,10 @@ var ex=document.getElementById("exportBrief");if(ex)ex.onclick=function(){var id
 (function(){
 var WX="";
 var KB=[
-{k:["价格","多少钱","收费","报价","费用"],a:"来啦来啦，价格都明码标着呢，不用担心被乱报价哦～(๑•̀ㅂ•́)و✧ 简历/翻译 ¥20 起，普通论文 ¥25/3000字，PPT/平面 ¥30 起，CAD/视频 ¥60 起，电路 ¥80 起，网站/3D ¥100 起，Unity ¥120 起，UE ¥150 起呀。需求复杂一点的话，我会先仔细核对再确认报价，你点头同意了才付款，放心好啦～"},
+{k:["价格","多少钱","收费","报价","费用"],a:"来啦来啦，价格都明码标着呢，不用担心被乱报价哦～(๑•̀ㅂ•́)و✧ 简历/翻译 ¥20 起，论文成稿 ¥25/3000字，PPT/平面 ¥30 起，CAD/视频 ¥60 起，电路 ¥80 起，网站/3D ¥100 起，Unity ¥120 起，UE ¥150 起呀。需求复杂一点的话，我会先仔细核对再确认报价，你点头同意了才付款，放心好啦～"},
 {k:["怎么下单","下单","流程","步骤"],a:"下单超简单的，我一步步陪你走哦～(｡･ω･｡)ﾉ♡ 第一步，选好服务点「立即下单」，把需求和想要的交付格式填清楚呀；第二步，我在网页里核对后给你确认报价；第三步，你确认啦就微信扫码付定金开工，先看带水印的预览，满意确认后再付尾款，最后在网页交付无水印源文件哒。哪里卡住了随时喊我哦～"},
 {k:["多久","交付","几天","加急","截止"],a:"这个要看具体内容和截止时间呢～你下单时把截止时间写清楚呀，我核对的时候会认真确认能不能赶上，赶不上一定提前告诉你，绝不耽误你的事哦 (´･ω･`)。如果是急单，记得在需求里大大地写明时间，我优先帮你盯着哒～"},
-{k:["付款","支付","扫码","定金","尾款","支付宝"],a:"付款顺序要记好哦：先报价、你确认了、再付款呀～(๑•̀ㅂ•́)و✧ 报价确认后，网页付款单会给出收款码，金额带小尾数、备注要写订单号，照着抄就好啦。定金建议是报价的50%哦，尾款等你验收确认满意了再付，退款会原路退回哒。还没报价的时候千万不要先付款哦，乖～"},
+{k:["付款","支付","扫码","定金","尾款","支付宝"],a:"付款顺序要记好哦：先报价、你确认了、再付款呀～(๑•̀ㅂ•́)و✧ 报价确认后，网页付款单会给出收款码，金额带小尾数、备注要写订单号，照着抄就好啦。定金是报价的50%哦，尾款等你验收确认满意了再付，退款会原路退回哒。还没报价的时候千万不要先付款哦，乖～"},
 {k:["退款","退钱","不满意"],a:"别担心，退款规则写得清清楚楚的呢～还没开始做的话全额退哦；看了预览不满意退70%、尾款也不用付啦；交付不合格就按比例退呀 (´･ω･`)。退款会原路退回付款账户，以订单号和流水为准，不会让你吃亏哒～"},
 {k:["修改","改几次","返工"],a:"可以改的呀，放心放心～基础档含1次修改、进阶档3次、精修档5次哦 (｡･ω･｡)ﾉ♡ 看预览的时候把意见一条一条写清楚，我改完会发新版给你再确认哒。要是需求大改、和原来完全不一样啦，那就另行报价哦，先说清再动手～"},
 {k:["验收","预览","水印","确认"],a:"验收是在线进行的哦，超方便哒～我先发带订单号水印的预览给你看，你慢慢看、仔细核对，确认没问题或者逐条提修改都可以呀 (๑•̀ㅂ•́)و✧。你确认后付尾款，到账我就发无水印源文件加PDF啦，还会保留7天，弄丢了可以重发哦～"},
@@ -658,7 +658,7 @@ var KB=[
 {k:["资料","文件","原件","上传","发给你"],a:"资料原件在网页提交就好啦，记得备注上订单号哦，这样我一眼就能对上是哪一单哒～(｡･ω･｡)ﾉ♡ 文件大或者格式特殊的话，先在需求里写一句告诉我，我好提前准备呀～"},
 {k:["论文","代写","降重","降ai","考试","代考"],a:"这个要先和你说清楚哦，乖～论文做排版、结构梳理与修改，成品交付和表达润色哒，不代写、不降重降AI、也不代考哦 (´･ω･`)。你把自己的稿子和学校格式要求发来，我按成品交付认真帮你改好、排漂亮，放心交给我呀～"},
 {k:["简历"],a:"简历制作 ¥20 起哦，一页版加 Word/PDF 都给你哒～(๑•̀ㅂ•́)و✧ 你把现有简历和目标岗位在网页下单时提交就好啦，我先核对报价，你确认了我再开工。岗位写得越具体，我帮你改得越贴合哦～"},
-{k:["ppt","课件","答辩"],a:"PPT排版 ¥30 起呀，封面加内页会统一成一套好看的风格哦～(｡･ω･｡)ﾉ♡ 你把内容大纲、页数和截止时间发来，我先报价，你点头我再做哒。有喜欢的配色或者模板感觉，也一起告诉我哦～"},
+{k:["ppt","课件","答辩"],a:"PPT制作 ¥30 起呀，封面加内页会统一成一套好看的风格哦～(｡･ω･｡)ﾉ♡ 你把内容大纲、页数和截止时间发来，我先报价，你点头我再做哒。有喜欢的配色或者模板感觉，也一起告诉我哦～"},
 {k:["cad","图纸","法兰"],a:"CAD绘图 ¥60 起哦，交工程图加DXF源文件哒～你把尺寸要求或者草图发来呀，我先仔细核对能不能做、怎么做，再给你报价哦 (๑•̀ㅂ•́)و✧。尺寸写得越全，画出来越准呢～"},
 {k:["视频","剪辑","动画"],a:"视频剪辑/动画 ¥60 起呀～你把素材发来，再告诉我想做多长、什么风格、要不要字幕哦 (｡･ω･｡)ﾉ♡。我先核对素材再报价，你确认了才开工哒。有参考视频的话也可以一起发我看看哦～"},
 {k:["网站","小程序","网页"],a:"网站/小程序 ¥100 起哦，交能直接打开的页面和源码说明哒～你说清想要什么功能、做几页呀，我先核对再报价哦 (๑•̀ㅂ•́)و✧。功能列得越细，我估得越准，不会中途乱加价哒～"},
@@ -670,7 +670,7 @@ var fab=document.getElementById("xmFab"),panel=document.getElementById("xmPanel"
 if(!panel||!msgs||!input||!chips){window.__xiaomo={open:function(){location.href="chat"}};return}
 var greeted=false;
 function add(text,me){var d=document.createElement("div");d.className="xm-msg "+(me?"me":"bot");d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;try{var h=JSON.parse(localStorage.getItem("xmChat")||"[]");h.push({t:text,me:!!me,at:Date.now()});localStorage.setItem("xmChat",JSON.stringify(h.slice(-30)))}catch(e){}}
-function answer(q){var s=q.toLowerCase();if(/格式|word|pdf|源文件/.test(s))return KB[8].a;var svc=[["简历","简历制作 ¥20 起哦，一页版加 Word/PDF 都给你哒～"],["翻译","翻译 ¥20 起呀，按字数和语种核对后确认哦～"],["论文","普通论文 ¥25/3000字哦，做排版润色成品交付哒～"],["ppt","PPT排版 ¥30 起呀，封面内页统一风格哦～"],["平面","平面设计 ¥30 起哦，海报封面都可以哒～"],["cad","CAD绘图 ¥60 起呀，交工程图加DXF源文件哦～"],["视频","视频剪辑/动画 ¥60 起哦，时长风格先告诉我呀～"],["电路","电路仿真/PCB ¥80 起呀，先核对需求再确认哦～"],["网站","网站/小程序 ¥100 起哦，功能页数说清更准哒～"],["3d","3D建模 ¥100 起呀，先看参考图再确认哦～"],["unity","Unity开发 ¥120 起哦，交脚本和接入说明哒～"],["ue","UE开发 ¥150 起呀，交源码和说明哦～"]];if(/代写|降重|降ai|代考/.test(s))return KB[10].a;if(/多少钱|价格|收费|报价|费用/.test(s)){for(var n=0;n<svc.length;n++){if(s.indexOf(svc[n][0])>-1)return svc[n][1]+"(｡･ω･｡)ﾉ♡ 复杂一点的需求我会先仔细核对，再确认报价，你点头才付款哦～"}}for(var i=0;i<KB.length;i++){for(var j=0;j<KB[i].k.length;j++){if(s.indexOf(KB[i].k[j])>-1)return KB[i].a}}return "唔，这个我怕答不准呢，不敢乱说哦 (´･ω･`)。你把需求在下单页填清楚一点呀，我核对后认真给你报价哒；也可以换个说法再问我，或者点下面的快捷问题试试哦～"}
+function answer(q){var s=q.toLowerCase();if(/格式|word|pdf|源文件/.test(s))return KB[8].a;var svc=[["简历","简历制作 ¥20 起哦，一页版加 Word/PDF 都给你哒～"],["翻译","翻译 ¥20 起呀，按字数和语种核对后确认哦～"],["论文","论文成稿 ¥25/3000字哦，做排版润色成品交付哒～"],["ppt","PPT制作 ¥30 起呀，封面内页统一风格哦～"],["平面","平面设计 ¥30 起哦，海报封面都可以哒～"],["cad","CAD绘图 ¥60 起呀，交工程图加DXF源文件哦～"],["视频","视频剪辑/动画 ¥60 起哦，时长风格先告诉我呀～"],["电路","电路仿真/PCB ¥80 起呀，先核对需求再确认哦～"],["网站","网站/小程序 ¥100 起哦，功能页数说清更准哒～"],["3d","3D建模 ¥100 起呀，先看参考图再确认哦～"],["unity","Unity开发 ¥120 起哦，交脚本和接入说明哒～"],["ue","UE开发 ¥150 起呀，交源码和说明哦～"]];if(/代写|降重|降ai|代考/.test(s))return KB[10].a;if(/多少钱|价格|收费|报价|费用/.test(s)){for(var n=0;n<svc.length;n++){if(s.indexOf(svc[n][0])>-1)return svc[n][1]+"(｡･ω･｡)ﾉ♡ 复杂一点的需求我会先仔细核对，再确认报价，你点头才付款哦～"}}for(var i=0;i<KB.length;i++){for(var j=0;j<KB[i].k.length;j++){if(s.indexOf(KB[i].k[j])>-1)return KB[i].a}}return "唔，这个我怕答不准呢，不敢乱说哦 (´･ω･`)。你把需求在下单页填清楚一点呀，我核对后认真给你报价哒；也可以换个说法再问我，或者点下面的快捷问题试试哦～"}
 function send(q){q=(q||input.value).trim();if(!q)return;add(q,true);input.value="";setTimeout(function(){add(answer(q),false)},350)}
 CHIPS.forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=function(){send(c)};chips.appendChild(b)});
 function toggle(open){panel.classList.toggle("open",open);fab.setAttribute("aria-expanded",open?"true":"false");if(open){if(!greeted){greeted=true;try{var h=JSON.parse(localStorage.getItem("xmChat")||"[]").filter(function(m){return Date.now()-m.at<7*864e5});if(h.length){h.forEach(function(m){var d=document.createElement("div");d.className="xm-msg "+(m.me?"me":"bot");d.textContent=m.t;msgs.appendChild(d)});msgs.scrollTop=msgs.scrollHeight}else add("你好呀，我是小墨，见到你好开心～(｡･ω･｡)ﾉ♡ 价格、流程、交付、退款都可以问我哦，点下面的快捷问题也超方便哒，慢慢来不着急呀～",false)}catch(e){add("你好呀，我是小墨，见到你好开心～(｡･ω･｡)ﾉ♡ 价格、流程、交付、退款都可以问我哦，点下面的快捷问题也超方便哒，慢慢来不着急呀～",false)}}setTimeout(function(){input.focus()},60)}}
