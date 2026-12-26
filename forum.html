@@ -134,6 +134,7 @@ footer{border-top:1px solid rgba(230,200,135,.16);margin-top:40px;padding-top:20
  .mtab{padding:9px 13px;font-size:14.5px}
  .reply-n{flex-basis:46px;height:46px}
 }
+.sticker-img{max-width:160px;max-height:160px;border-radius:12px;display:block;margin:6px 0}.poll{display:grid;gap:8px;margin:10px 0}.poll-opt{position:relative;display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid rgba(212,175,55,.35);border-radius:12px;background:rgba(255,255,255,.04);color:inherit;font:inherit;cursor:pointer;overflow:hidden;text-align:left}.poll-opt i{position:absolute;left:0;top:0;bottom:0;background:rgba(212,175,55,.18);z-index:0}.poll-opt span{position:relative;z-index:1}
 </style>
 <link rel="canonical" href="https://baoku.cc.cd/forum">
 </head>
@@ -154,7 +155,7 @@ footer{border-top:1px solid rgba(230,200,135,.16);margin-top:40px;padding-top:20
 <button class="mtab" data-view="hall" aria-selected="true" type="button">帖子大厅</button>
 <button class="mtab" data-view="groups" aria-selected="false" type="button">群聊</button>
 <button class="mtab" data-view="dm" aria-selected="false" type="button">私聊<span class="dot" id="dmDot" hidden>0</span></button>
-<button class="mtab" data-view="mine" aria-selected="false" type="button">我的</button>
+<button class="mtab" data-view="mine" aria-selected="false" type="button">我的<span class="dot" id="noticeDot" hidden>0</span></button>
 <button class="mtab" data-view="verify" aria-selected="false" type="button">学校认证</button>
 </div>
 
@@ -188,7 +189,8 @@ footer{border-top:1px solid rgba(230,200,135,.16);margin-top:40px;padding-top:20
 <div><label for="pCat">分类</label><select id="pCat"><option>交流</option><option>学习</option><option>校园</option><option>求助</option><option>活动</option><option>闲聊</option></select></div></div>
 <label for="pTitle">标题</label><input id="pTitle" maxlength="80" placeholder="标题">
 <label for="pTags">标签（可选，空格分隔，最多3个）</label><input id="pTags" maxlength="60" placeholder="例如 高数 考研 宿舍">
-<label for="pText">内容</label><textarea id="pText" maxlength="3000" placeholder="内容"></textarea>
+<label for="pPoll">投票选项（可选，每行一个，2-6个）</label><textarea id="pPoll" maxlength="300" placeholder="例如：食堂&#10;外卖" style="min-height:52px"></textarea>
+<label for="pText">内容（@昵称 可提醒对方）</label><textarea id="pText" maxlength="3000" placeholder="内容"></textarea>
 <div id="postComposer"></div>
 <input id="pHp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
 <button class="btn" id="pBtn" type="button" style="margin-top:14px">发布帖子</button>
@@ -239,6 +241,12 @@ footer{border-top:1px solid rgba(230,200,135,.16);margin-top:40px;padding-top:20
 <p class="msg" id="checkinMsg" role="status"></p></section>
 <section class="card"><h2>我的帖子</h2><div id="myPosts"><p class="mut">加载中…</p></div></section>
 <section class="card"><h2>我的收藏</h2><div id="myBookmarks"><p class="mut">加载中…</p></div></section>
+<section class="card"><h2>消息提醒</h2><div id="myNotices"><p class="mut">加载中…</p></div>
+<button class="btn ghost sm" id="noticesRead" type="button" style="margin-top:10px">全部已读</button></section>
+<section class="card"><h2>我关注的学校</h2><div id="myFollows"><p class="mut">暂无，在学校榜点「关注」。</p></div></section>
+<section class="card"><h2>我的表情包</h2><div id="myStickers"><p class="mut">加载中…</p></div>
+<label for="stickerFile">添加表情包图片</label><input id="stickerFile" type="file" accept="image/png,image/jpeg,image/gif,image/webp">
+<p class="msg" id="stickerMsg" role="status"></p></section>
 </section>
 
 <section class="panel" id="view-verify" hidden>
@@ -302,13 +310,14 @@ function badge(p){
 function contentHtml(p){
  var h='';
  if(p.text)h+='<p>'+esc(p.text)+'</p>';
+ if(p.sticker_img)h+='<img class="sticker-img" src="'+esc(p.sticker_img)+'" alt="表情包">';
  if(p.sticker&&STICKERS[p.sticker])h+='<span class="sticker-big" title="'+esc(STICKERS[p.sticker][1])+'">'+STICKERS[p.sticker][0]+'</span>';
  if(p.voice_data)h+='<audio class="voice" controls preload="none" src="'+esc(p.voice_data)+'"></audio><span class="mut">语音 '+(p.voice_dur||'')+' 秒</span>';
  return h||'<p class="mut">（无内容）</p>';
 }
 /* ---------- composer: emoji + sticker pack + voice ---------- */
 function makeComposer(mount,textarea){
- var state={sticker:null,voice_data:null,voice_dur:null};
+ var state={sticker:null,sticker_img:null,voice_data:null,voice_dur:null};
  mount.innerHTML='<div class="toolbar">'+
   '<button class="tool" data-t="emoji" type="button">😀 表情</button>'+
   '<button class="tool" data-t="sticker" type="button">🎭 表情包</button>'+
@@ -317,16 +326,20 @@ function makeComposer(mount,textarea){
   '<div class="picker" data-p="emoji"><div class="emoji-grid">'+
    EMOJIS.map(function(e){return '<button type="button" data-emoji="'+e+'">'+e+'</button>'}).join('')+'</div></div>'+
   '<div class="picker" data-p="sticker"><div class="sticker-grid">'+
-   Object.keys(STICKERS).map(function(k){return '<button type="button" data-sticker="'+k+'"><span>'+STICKERS[k][0]+'</span>'+STICKERS[k][1]+'</button>'}).join('')+'</div></div>'+
+   Object.keys(STICKERS).map(function(k){return '<button type="button" data-sticker="'+k+'"><span>'+STICKERS[k][0]+'</span>'+STICKERS[k][1]+'</button>'}).join('')+
+   '<div data-role="my-stickers" style="grid-column:1/-1"></div>'+
+   '<label class="tool" style="cursor:pointer">＋ 添加我的表情包<input type="file" accept="image/png,image/jpeg,image/gif,image/webp" data-role="sticker-file" hidden></label></div></div>'+
   '<div class="attach" data-role="attach"></div>';
  var hint=mount.querySelector('[data-role="hint"]'),attach=mount.querySelector('[data-role="attach"]');
  function renderAttach(){
   var parts=[];
   if(state.sticker)parts.push('<span class="chip">表情包 '+STICKERS[state.sticker][0]+' '+STICKERS[state.sticker][1]+'<button type="button" data-clear="sticker" aria-label="去掉表情包">✕</button></span>');
+  if(state.sticker_img)parts.push('<span class="chip">我的表情包 <img src="'+state.sticker_img+'" style="height:28px;vertical-align:middle;border-radius:6px"><button type="button" data-clear="sticker_img" aria-label="去掉表情包">✕</button></span>');
   if(state.voice_data)parts.push('<span class="chip">语音 '+state.voice_dur+' 秒<button type="button" data-clear="voice" aria-label="去掉语音">✕</button></span>');
   attach.innerHTML=parts.join('');attach.className='attach'+(parts.length?' show':'');
   attach.querySelectorAll('[data-clear]').forEach(function(b){b.onclick=function(){
-   if(b.dataset.clear==='sticker'){state.sticker=null;mount.querySelectorAll('[data-sticker]').forEach(function(x){x.classList.remove('sel')})}
+   if(b.dataset.clear==='sticker_img'){state.sticker_img=null}
+   else if(b.dataset.clear==='sticker'){state.sticker=null;mount.querySelectorAll('[data-sticker]').forEach(function(x){x.classList.remove('sel')})}
    else{state.voice_data=null;state.voice_dur=null}
    renderAttach();}});
  }
@@ -366,7 +379,19 @@ function makeComposer(mount,textarea){
    tick();recTimer=setInterval(tick,500);
   }).catch(function(){hint.textContent='没拿到麦克风权限，允许后再录。'});
  }
- return {state:state,reset:function(){state.sticker=null;state.voice_data=null;state.voice_dur=null;
+ var sf=mount.querySelector('[data-role="sticker-file"]');
+ if(sf)sf.onchange=function(){var file=sf.files[0];if(!file)return;
+  if(file.size>500000){hint.textContent='表情包图片太大，换一张小一点的。';return}
+  var rd=new FileReader();rd.onload=function(){state.sticker_img=String(rd.result);renderAttach();
+   if(verified())api('POST','/api/forum/stickers',{name:file.name.slice(0,20),image_data:state.sticker_img}).then(loadMyStickers)};
+  rd.readAsDataURL(file);sf.value='';};
+ function loadMyStickers(){var box=mount.querySelector('[data-role="my-stickers"]');if(!box||!verified())return;
+  api('GET','/api/forum/stickers').then(function(v){if(!v.ok||!v.d.stickers.length)return;
+   box.innerHTML='<div class="mut" style="margin:6px 0">我的表情包</div><div class="sticker-grid">'+
+    v.d.stickers.map(function(x){return '<button type="button" data-my-sticker="'+esc(x.sticker_id)+'"><img src="'+esc(x.image_data)+'" style="max-width:64px;max-height:64px;border-radius:8px">'+esc(x.name)+'</button>'}).join('')+'</div>';
+   box.querySelectorAll('[data-my-sticker]').forEach(function(b,i){b.onclick=function(){state.sticker_img=v.d.stickers[i].image_data;renderAttach()}});});}
+ loadMyStickers();
+ return {state:state,reset:function(){state.sticker=null;state.sticker_img=null;state.voice_data=null;state.voice_dur=null;
   mount.querySelectorAll('[data-sticker]').forEach(function(x){x.classList.remove('sel')});renderAttach()}};
 }
 var postComp=makeComposer($('postComposer'),$('pText'));
@@ -374,6 +399,7 @@ var groupComp=makeComposer($('groupComposer'),$('gmText'));
 var dmComp=makeComposer($('dmComposer'),$('dmText'));
 function msgBody(text,comp){var b={text:text.trim()};
  if(comp.state.sticker)b.sticker=comp.state.sticker;
+ if(comp.state.sticker_img)b.sticker_img=comp.state.sticker_img;
  if(comp.state.voice_data){b.voice_data=comp.state.voice_data;b.voice_dur=comp.state.voice_dur}
  return b}
 function needVerify(msgEl){
@@ -516,15 +542,21 @@ function renderHot(posts){
  $('hotList').querySelectorAll('[data-hot]').forEach(function(a){a.onclick=function(e){
   e.preventDefault();openThread(a.dataset.hot,true)}});
 }
-function floorHtml(p,floorNo,isOp){
+function pollHtml(p){if(!p.poll)return '';
+ return '<div class="poll" data-poll="'+esc(p.post_id)+'">'+p.poll.options.map(function(o,i){
+  var pct=p.poll.total?Math.round(o.votes/p.poll.total*100):0;
+  return '<button type="button" class="poll-opt" data-vote="'+i+'"><span>'+esc(o.text)+'</span><span>'+o.votes+' 票 · '+pct+'%</span><i style="width:'+pct+'%"></i></button>'}).join('')+
+  '<div class="mut">共 '+p.poll.total+' 票，点选项投票，再点取消</div></div>'}
+function floorHtml(p,floorNo,isOp,bestId,postAuthorId){
  return '<div class="floor"><div class="f-author"><div class="avatar">'+esc((p.nickname||'?')[0])+'</div>'+
   '<div><div class="nm">'+esc(p.nickname)+'</div><div style="margin-top:4px">'+badge(p)+'</div>'+
   '<div class="lv">'+(isOp?'楼主':'吧友')+(p.verified?' · 已认证':'')+'</div></div></div>'+
-  '<div class="f-body">'+contentHtml(p)+
+  '<div class="f-body">'+(bestId&&p.review_id===bestId?'<span class="tag top">最佳回复</span>':'')+contentHtml(p)+(isOp?pollHtml(p):'')+
   '<div class="f-foot"><span>'+floorNo+' 楼</span><span>'+when(p.createdAt)+'</span>'+
   '<a href="#" data-like="'+esc(p.review_id||p.post_id||'')+'">👍 '+(p.likes||0)+'</a>'+
   (isOp?'<a href="#" data-bookmark="'+esc(p.post_id)+'">收藏</a>':'')+
   (verified()?'<a href="#" data-report="'+esc(p.post_id)+'">举报</a>':'')+
+  (!isOp&&verified()&&identity.verify_id===postAuthorId?'<a href="#" data-best="'+esc(p.review_id)+'">采纳最佳</a>':'')+
   (p.author_id&&verified()&&identity.verify_id!==p.author_id?'<a href="#" data-dm="'+esc(p.author_id)+'" data-nick="'+esc(p.nickname)+'">私聊他</a>':'')+
   '</div></div></div>';
 }
@@ -537,7 +569,7 @@ function openThread(id,scroll){
  api('GET','/api/forum/posts/'+encodeURIComponent(id)).then(function(v){
   if(!v.ok){box.innerHTML='<p class="mut">'+esc(v.d.detail||'打不开')+'</p>';return}
   box.dataset.open='1';
-  var floors=[floorHtml(v.d.post,1,true)].concat(v.d.replies.map(function(r,i){return floorHtml(r,i+2,false)}));
+  var floors=[floorHtml(v.d.post,1,true,v.d.post.best_reply_id,v.d.post.author_id)].concat(v.d.replies.map(function(r,i){return floorHtml(r,i+2,false,v.d.post.best_reply_id,v.d.post.author_id)}));
   box.innerHTML='<div class="toolbar"><button class="tool" data-act="onlyop" type="button">只看楼主</button></div><div class="floors">'+floors.join('')+'</div>'+
    '<div class="card" style="margin-top:12px"><h2>回复盖楼</h2>'+
    '<textarea maxlength="2000" placeholder="回复" style="min-height:64px"></textarea>'+
@@ -564,11 +596,18 @@ function openThread(id,scroll){
   box.querySelectorAll('[data-like]').forEach(function(a){a.onclick=function(e){e.preventDefault();e.stopPropagation();act('like',a.dataset.like,a)}});
   box.querySelectorAll('[data-bookmark]').forEach(function(a){a.onclick=function(e){e.preventDefault();e.stopPropagation();act('bookmark',a.dataset.bookmark,a)}});
   box.querySelectorAll('[data-report]').forEach(function(a){a.onclick=function(e){e.preventDefault();e.stopPropagation();act('report',a.dataset.report,a)}});
+  box.querySelectorAll('[data-vote]').forEach(function(b){b.onclick=function(){
+   if(!verified()){switchView('verify');return}
+   api('POST','/api/forum/posts/'+encodeURIComponent(id)+'/vote',{option:Number(b.dataset.vote)}).then(function(r){
+    if(r.ok){box.dataset.open='';openThread(id)}else alert(r.d.detail||'投票没成功')});};});
+  box.querySelectorAll('[data-best]').forEach(function(a){a.onclick=function(e){e.preventDefault();
+   api('POST','/api/forum/posts/'+encodeURIComponent(id)+'/best',{reply_id:a.dataset.best}).then(function(r){
+    if(r.ok){box.dataset.open='';openThread(id)}else alert(r.d.detail||'采纳没成功')});};});
   box.querySelector('[data-act="reply"]').onclick=function(){
    var msg=box.querySelector('.msg');
    if(needVerify(msg))return;
    var body=msgBody(ta.value,comp);
-   if(!body.text&&!body.sticker&&!body.voice_data){msg.textContent='写点内容，或发表情包/语音。';msg.className='msg err';return}
+   if(!body.text&&!body.sticker&&!body.sticker_img&&!body.voice_data){msg.textContent='写点内容，或发表情包/语音。';msg.className='msg err';return}
    this.disabled=true;msg.textContent='发送中…';msg.className='msg';
    api('POST','/api/forum/posts/'+encodeURIComponent(id)+'/replies',body).then(function(r){
     if(r.ok){box.dataset.open='';openThread(id);loadPostsKeep(id)}
@@ -589,13 +628,14 @@ $('pBtn').onclick=function(){
  var title=$('pTitle').value.trim();
  if(title.length<2){msg.textContent='标题至少 2 个字。';msg.className='msg err';return}
  var body=msgBody($('pText').value,postComp);
- if(!body.text&&!body.sticker&&!body.voice_data){msg.textContent='写点内容，或发表情包/语音。';msg.className='msg err';return}
+ if(!body.text&&!body.sticker&&!body.sticker_img&&!body.voice_data){msg.textContent='写点内容，或发表情包/语音。';msg.className='msg err';return}
+ body.poll_options=$('pPoll').value.split(/\n/).map(function(x){return x.trim()}).filter(Boolean).slice(0,6);
  body.title=title;body.scope=$('pScope').value;body.category=$('pCat').value;body.tags=$('pTags').value.trim().split(/\s+/).filter(Boolean).slice(0,3);
  this.disabled=true;msg.textContent='发布中…';msg.className='msg';
  api('POST','/api/forum/posts',body).then(function(v){
   $('pBtn').disabled=false;
   if(v.ok){msg.textContent='已发布，挂着 '+identity.school+'。';
-   $('pTitle').value='';$('pText').value='';$('pTags').value='';postComp.reset();
+   $('pTitle').value='';$('pText').value='';$('pPoll').value='';$('pTags').value='';postComp.reset();
    if(body.scope==='campus')viewSchool=identity.school;
    setScope(body.scope);loadSchools();loadStats();}
   else{msg.textContent=v.d.detail||'发布没成功';msg.className='msg err';
@@ -606,7 +646,11 @@ function loadSchools(){
   var box=$('schoolChips');
   if(!v.ok||!v.d.schools.length){box.innerHTML='<span class="mut">还没有学校入驻，认证发帖后你的学校会出现在这里。</span>';return}
   box.innerHTML=v.d.schools.map(function(s,i){
-   return '<button class="school-row" data-school="'+esc(s.school)+'" type="button"><span><span class="rank">'+(i+1)+'</span>'+esc(s.school)+'</span><span class="n">'+s.posts+' 帖 · '+s.users+' 人</span></button>'}).join('');
+   return '<div class="school-row"><button data-school="'+esc(s.school)+'" type="button" style="background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:left"><span class="rank">'+(i+1)+'</span>'+esc(s.school)+'</button><span class="n">'+s.posts+' 帖 · '+s.users+' 人 <a href="#" data-follow="'+esc(s.school)+'">关注</a></span></div>'}).join('');
+  box.querySelectorAll('[data-follow]').forEach(function(a){a.onclick=function(e){e.preventDefault();
+   if(!verified()){switchView('verify');return}
+   api('POST','/api/forum/follow-school',{school:a.dataset.follow}).then(function(r){
+    a.textContent=r.ok?(r.d.following?'已关注':'关注'):'关注';});};});
   box.querySelectorAll('[data-school]').forEach(function(c){c.onclick=function(){
    viewSchool=c.dataset.school;setScope('campus');window.scrollTo({top:0,behavior:'smooth'})}});
  }).catch(function(){});
@@ -630,6 +674,22 @@ function loadMine(){
   $('myPosts').innerHTML=v.ok&&v.d.posts.length?v.d.posts.map(mineRow).join(''):'<p class="mut">暂无。</p>'});
  api('GET','/api/forum/bookmarks').then(function(v){
   $('myBookmarks').innerHTML=v.ok&&v.d.posts.length?v.d.posts.map(mineRow).join(''):'<p class="mut">暂无。</p>'});
+ api('GET','/api/forum/notices').then(function(v){
+  var dot=$('noticeDot');if(dot){dot.hidden=!v.ok||!v.d.unread;dot.textContent=v.ok?v.d.unread:0}
+  var kind={mention:'@了你',reply:'回复了你',best:'采纳了你的回复'};
+  $('myNotices').innerHTML=v.ok&&v.d.notices.length?v.d.notices.map(function(n){
+   return '<div class="list-row"><div class="grow"><b>'+esc(n.nickname)+'</b> '+badge(n)+' '+(kind[n.kind]||'提醒你')+
+   '<div class="meta"><span>'+when(n.createdAt)+'</span>'+(n.read?'':'<span class="tag hot">未读</span>')+'</div>'+
+   '<p class="tr-ex">'+esc(n.text||'')+'</p></div></div>'}).join(''):'<p class="mut">暂无提醒。发帖回复里 @昵称 就能提醒对方。</p>';});
+ api('GET','/api/forum/me').then(function(v){if(v.ok)$('myFollows').innerHTML=(v.d.follow_schools||[]).length?
+  v.d.follow_schools.map(function(s){return '<span class="chip">'+esc(s)+'</span>'}).join(' '):'<p class="mut">暂无，在学校榜点「关注」。</p>'});
+ api('GET','/api/forum/stickers').then(function(v){
+  $('myStickers').innerHTML=v.ok&&v.d.stickers.length?v.d.stickers.map(function(x){
+   return '<span class="chip"><img src="'+esc(x.image_data)+'" style="height:36px;border-radius:6px;vertical-align:middle"> '+esc(x.name)+
+   '<button type="button" data-del-sticker="'+esc(x.sticker_id)+'">删</button></span>'}).join(' '):'<p class="mut">暂无，添加一张自己的表情包。</p>';
+  $('myStickers').querySelectorAll('[data-del-sticker]').forEach(function(b){b.onclick=function(){
+   api('POST','/api/forum/stickers/'+encodeURIComponent(b.dataset.delSticker)+'/delete',{}).then(loadMine)};});});
+
 }
 $('checkinBtn').onclick=function(){this.disabled=true;
  api('POST','/api/forum/checkin',{}).then(function(v){
@@ -648,12 +708,35 @@ function loadMine(){
   $('myPosts').innerHTML=v.ok&&v.d.posts.length?v.d.posts.map(mineRow).join(''):'<p class="mut">暂无。</p>'});
  api('GET','/api/forum/bookmarks').then(function(v){
   $('myBookmarks').innerHTML=v.ok&&v.d.posts.length?v.d.posts.map(mineRow).join(''):'<p class="mut">暂无。</p>'});
+ api('GET','/api/forum/notices').then(function(v){
+  var dot=$('noticeDot');if(dot){dot.hidden=!v.ok||!v.d.unread;dot.textContent=v.ok?v.d.unread:0}
+  var kind={mention:'@了你',reply:'回复了你',best:'采纳了你的回复'};
+  $('myNotices').innerHTML=v.ok&&v.d.notices.length?v.d.notices.map(function(n){
+   return '<div class="list-row"><div class="grow"><b>'+esc(n.nickname)+'</b> '+badge(n)+' '+(kind[n.kind]||'提醒你')+
+   '<div class="meta"><span>'+when(n.createdAt)+'</span>'+(n.read?'':'<span class="tag hot">未读</span>')+'</div>'+
+   '<p class="tr-ex">'+esc(n.text||'')+'</p></div></div>'}).join(''):'<p class="mut">暂无提醒。发帖回复里 @昵称 就能提醒对方。</p>';});
+ api('GET','/api/forum/me').then(function(v){if(v.ok)$('myFollows').innerHTML=(v.d.follow_schools||[]).length?
+  v.d.follow_schools.map(function(s){return '<span class="chip">'+esc(s)+'</span>'}).join(' '):'<p class="mut">暂无，在学校榜点「关注」。</p>'});
+ api('GET','/api/forum/stickers').then(function(v){
+  $('myStickers').innerHTML=v.ok&&v.d.stickers.length?v.d.stickers.map(function(x){
+   return '<span class="chip"><img src="'+esc(x.image_data)+'" style="height:36px;border-radius:6px;vertical-align:middle"> '+esc(x.name)+
+   '<button type="button" data-del-sticker="'+esc(x.sticker_id)+'">删</button></span>'}).join(' '):'<p class="mut">暂无，添加一张自己的表情包。</p>';
+  $('myStickers').querySelectorAll('[data-del-sticker]').forEach(function(b){b.onclick=function(){
+   api('POST','/api/forum/stickers/'+encodeURIComponent(b.dataset.delSticker)+'/delete',{}).then(loadMine)};});});
+
 }
 $('checkinBtn').onclick=function(){this.disabled=true;
  api('POST','/api/forum/checkin',{}).then(function(v){
   $('checkinMsg').textContent=v.ok?(v.d.already?'今日已签到。':'签到成功，连续 '+v.d.streak+' 天，+2 分。'):(v.d.detail||'签到失败');
   $('checkinMsg').className='msg'+(v.ok?'':' err');loadMine();
  }).catch(function(){$('checkinMsg').textContent='网络不通。';$('checkinMsg').className='msg err'});};
+$('noticesRead').onclick=function(){api('POST','/api/forum/notices/read',{}).then(loadMine)};
+$('stickerFile').onchange=function(){var file=this.files[0];if(!file)return;
+ if(file.size>500000){$('stickerMsg').textContent='图片太大，换一张小一点的。';return}
+ var rd=new FileReader();rd.onload=function(){
+  api('POST','/api/forum/stickers',{name:file.name.slice(0,20),image_data:String(rd.result)}).then(function(v){
+   $('stickerMsg').textContent=v.ok?'已添加。':(v.d.detail||'添加失败');loadMine()})};
+ rd.readAsDataURL(file);this.value='';};
 /* ---------- groups ---------- */
 function bubbleHtml(m,mine){
  return '<div class="bubble-row'+(mine?' mine':'')+'"><div class="mini-av">'+esc((m.nickname||'?')[0])+'</div>'+
@@ -713,7 +796,7 @@ $('gmSend').onclick=function(){
  if(!curGroup){msg.textContent='先选一个群。';msg.className='msg err';return}
  if(needVerify(msg))return;
  var body=msgBody($('gmText').value,groupComp);
- if(!body.text&&!body.sticker&&!body.voice_data){msg.textContent='写点内容，或发表情包/语音。';msg.className='msg err';return}
+ if(!body.text&&!body.sticker&&!body.sticker_img&&!body.voice_data){msg.textContent='写点内容，或发表情包/语音。';msg.className='msg err';return}
  this.disabled=true;msg.textContent='发送中…';msg.className='msg';
  api('POST','/api/forum/groups/'+encodeURIComponent(curGroup)+'/messages',body).then(function(v){
   $('gmSend').disabled=false;
@@ -770,7 +853,7 @@ $('dmSend').onclick=function(){
  if(!curPeer){msg.textContent='先选一个人。';msg.className='msg err';return}
  if(needVerify(msg))return;
  var body=msgBody($('dmText').value,dmComp);body.to_id=curPeer;
- if(!body.text&&!body.sticker&&!body.voice_data){msg.textContent='写点内容，或发表情包/语音。';msg.className='msg err';return}
+ if(!body.text&&!body.sticker&&!body.sticker_img&&!body.voice_data){msg.textContent='写点内容，或发表情包/语音。';msg.className='msg err';return}
  this.disabled=true;msg.textContent='发送中…';msg.className='msg';
  api('POST','/api/forum/dm',body).then(function(v){
   $('dmSend').disabled=false;
