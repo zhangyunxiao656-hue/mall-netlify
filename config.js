@@ -1,7 +1,7 @@
 window.SHOP_CONFIG = {
   API_BASE: "https://thorough-victory-production.up.railway.app",
-  WECHAT_QR_URL: "pay-wechat-merchant.svg?v=20261226home1",
-  ALIPAY_QR_URL: "pay-alipay-merchant.svg?v=20261226home1"
+  WECHAT_QR_URL: "pay-wechat-merchant.svg?v=20261226space1",
+  ALIPAY_QR_URL: "pay-alipay-merchant.svg?v=20261226space1"
 };
 /* bk-api-failover 2026-12-26: Railway unreachable/slow -> Eurobase backup, same DB */
 (function(){

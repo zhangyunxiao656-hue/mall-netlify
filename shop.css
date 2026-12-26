@@ -1517,3 +1517,15 @@ input::placeholder,textarea::placeholder{color:#9a917f!important;opacity:1}
  #xmFab{bottom:calc(10px + env(safe-area-inset-bottom))!important}
  footer{padding-bottom:34px!important}
 }
+
+/* spacing-breathing-20261226 全站间距统一 */
+:root{--bk-gap:16px;--bk-gap-lg:24px;--bk-pad:20px}
+.grid,.samples,.bundle-grid{gap:var(--bk-gap)!important}
+.card,.sample,.panel{padding:var(--bk-pad)}
+section{scroll-margin-top:96px}
+.fusion-grid,.static-services ul{gap:12px!important}
+footer{line-height:1.9}
+@media(max-width:720px){
+ :root{--bk-gap:12px;--bk-pad:16px}
+ .card,.sample{padding:16px}
+}
