@@ -1086,9 +1086,9 @@ else fetch(api+'/api/track',{method:'POST',headers:{'Content-Type':'application/
 /* merge14-ui: font size, PWA install hint, local favorites */
 (function(){try{var fs=localStorage.getItem('bk-font');if(fs)document.documentElement.style.fontSize=fs+'px';
 var b=document.createElement('button');b.textContent='字号';b.setAttribute('aria-label','切换字号');
-b.style.cssText='position:fixed;left:12px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:60;font-size:12px;opacity:.92;background:#14121d;color:#e6c887;border:1px solid rgba(230,200,135,.4);border-radius:999px;padding:6px 12px';
+b.className='bk-font-btn';b.textContent='A';
 b.onclick=function(){var cur=parseInt(document.documentElement.style.fontSize||'16');var nxt=cur>=20?16:cur+2;
-document.documentElement.style.fontSize=nxt+'px';localStorage.setItem('bk-font',nxt)};document.body.appendChild(b);
+document.documentElement.style.fontSize=nxt+'px';localStorage.setItem('bk-font',nxt)};var bar=document.querySelector('.sticky-cta,.sticky');if(bar){bar.insertBefore(b,bar.lastElementChild)}else{var f=document.querySelector('footer');if(f)f.appendChild(b)}
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();
 var p=document.createElement('button');p.textContent='安装宝库到桌面';
 p.style.cssText='position:fixed;right:12px;bottom:76px;z-index:60;background:#e6c887;color:#14121d;border:0;border-radius:999px;padding:8px 14px;font-weight:700';

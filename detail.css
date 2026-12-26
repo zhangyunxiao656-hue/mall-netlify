@@ -189,3 +189,28 @@ main:focus,main:focus-visible,section:focus,section:focus-visible,article:focus,
  #toTop{left:8px}
  #xmFab{right:8px}
 }
+
+/* detail-dock-fix2-20261226: 底部留白避dock,浮钮合并缩小,卡片紧凑 */
+.bk-font-btn{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid rgba(230,200,135,.45);background:transparent;color:#e6c887;font-size:13px;font-weight:700;cursor:pointer;padding:0}
+@media(max-width:720px){
+ body{padding-bottom:calc(190px + env(safe-area-inset-bottom))!important}
+ footer{padding-bottom:calc(170px + env(safe-area-inset-bottom))!important}
+ .static-services{margin-bottom:calc(150px + env(safe-area-inset-bottom))!important}
+ .static-services ul{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}
+ .static-services li a{display:flex!important;align-items:center;justify-content:center;min-height:44px;text-align:center}
+ .bundle-grid{grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:14px!important}
+ .bundle{padding:12px 14px!important;border-radius:14px!important;height:auto!important}
+ .bundle h3{font-size:15px!important;margin:0 0 4px!important}
+ .bundle p{font-size:13px!important;line-height:1.55!important;margin:0!important}
+ .est{gap:10px!important;padding:14px!important}
+ .a11y-bar{margin-top:12px!important}
+ #toTop{width:40px!important;height:40px!important}
+ #xmFab{width:42px!important;height:42px!important;min-height:42px!important}
+ .sticky-cta,.sticky{gap:6px!important}
+}
+@media(max-width:360px){
+ .bundle-grid{grid-template-columns:1fr!important}
+ .static-services ul{grid-template-columns:1fr 1fr}
+}
+/* xm-single-entry-20261226: 客服只留底部dock圆钮 */
+.a11y-bar,#shareShop{display:none!important}
