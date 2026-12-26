@@ -1,6 +1,6 @@
 /* 宝库商城离线缓存 perf-stability-20261226：弱网先给缓存，API/下载永不缓存。 */
-const CACHE = 'baoku-v20261226-freeweek1';
-const CORE = ['./', 'services', 'samples', 'flow', 'order', 'forum', 'chat', 'help', 'complaint', 'changelog', 'shop.css?v=20261226authcode1', 'shop.js?v=20261226authcode1', 'detail.css?v=20261226dockfix1', 'detail.js?v=20261226dockfix1'];
+const CACHE = 'baoku-v20261226-stylefix1';
+const CORE = ['./', 'services', 'samples', 'flow', 'order', 'forum', 'chat', 'help', 'complaint', 'changelog', '/shop.css?v=20261226stylefix1', '/shop.js?v=20261226stylefix1', 'detail.css?v=20261226dockfix1', 'detail.js?v=20261226dockfix1'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(CORE.map(u => c.add(u)))).then(() => self.skipWaiting()));
 });
@@ -36,7 +36,9 @@ self.addEventListener('fetch', e => {
   }
   const isCode = /\.(css|js)$/.test(url.pathname);
   if (isCode) {
-    e.respondWith(withTimeout(fetch(req,{cache:'no-store'}),3500).then(r=>cachePut(req,r)).catch(()=>caches.match(req,{ignoreSearch:true})));
+    // 样式/脚本永不因超时丢弃：网络优先，失败回缓存，再失败重试网络
+    e.respondWith(fetch(req,{cache:'no-store'}).then(r=>cachePut(req,r))
+      .catch(()=>caches.match(req,{ignoreSearch:true}).then(hit=>hit||fetch(req))));
     return;
   }
   e.respondWith(caches.match(req).then(hit => {

@@ -1311,3 +1311,5 @@ html.hicontrast{--mut:#d8cdb2!important;--muted:#d8cdb2!important}
  #toTop{left:8px!important}
  #xmFab{right:8px!important}
 }
+
+.auth-code-row{display:flex;gap:10px}.auth-code-row input{flex:1;min-width:0}.auth-code-row button{flex:none;padding:0 16px;border-radius:14px;border:1px solid rgba(230,200,135,.55);background:rgba(230,200,135,.14);color:#e6c887;font-size:15px;cursor:pointer;white-space:nowrap}.auth-code-row button:disabled{opacity:.55;cursor:default}
