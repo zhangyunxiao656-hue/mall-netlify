@@ -154,3 +154,5 @@ footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:18p
 #xmInput{flex:1;min-height:44px;border-radius:999px;border:1px solid rgba(230,200,135,.35);background:#0f0d16;color:#f5efe4;padding:0 14px;font:inherit;font-size:16px;min-width:0}
 #xmSend{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#e6c887;color:#141118;font:inherit;font-weight:800;cursor:pointer;flex:none}
 @media (prefers-reduced-motion:reduce){#xmFab:active{transform:none}}
+/* detail-no-focus-frame-20261226 */
+main:focus,main:focus-visible,section:focus,section:focus-visible,article:focus,article:focus-visible,div:focus,div:focus-visible,h1:focus,h2:focus{outline:none!important;box-shadow:none!important}
