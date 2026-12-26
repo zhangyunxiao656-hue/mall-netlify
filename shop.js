@@ -152,7 +152,7 @@ var submitted={};
 /* 商城服务 -> orders_api 的 type/service_type（后端白名单，改名须同步 orders_api.py） */
 var API_MAP={
  "简历制作":["文科","简历/求职材料"],"翻译":["文科","翻译/英语"],
- "论文辅导与排版":["论文","论文辅导与排版修改与排版"],"PPT 制作":["设计","PPT/视频"],
+ "论文辅导与排版":["论文","论文辅导与排版"],"PPT 制作":["设计","PPT/视频"],
  "平面设计":["设计","平面设计"],"CAD 制图":["理工","CAD 制图"],
  "视频制作":["设计","视频制作"],"电路 / PCB 制作":["理工","电路/PCB制作"],
  "网站制作":["计算机","网站制作"],"3D 建模":["设计","3D 建模"],
@@ -202,7 +202,7 @@ document.getElementById("orderBtn").onclick=function(){
     if(!x.ok||!x.d.order_id){warn("提交失败："+(x.d.detail||"服务暂不可用")+"。未生成订单号，请重试。");return}
     submitted[key]=x.d.order_id;try{localStorage.setItem("bk_last_order",x.d.order_id)}catch(e){}try{localStorage.removeItem("baoku-draft");localStorage.removeItem("baoku-draft2")}catch(e){}
     box.style.background="#0e2a1e";box.style.color="#b9f2d4";box.style.borderColor="#12b981";
-    var _po=x.d.order||{};var _pay=_po.pay_amount?Number(_po.pay_amount).toFixed(2):dep.deposit.toFixed(2);box.innerHTML="<b>已提交，订单号 "+esc(x.d.order_id)+"</b><br>报价 ¥"+dep.quote.toFixed(2)+"，定金应付 <b>¥"+_pay+"</b>（尾数认单，照抄）。扫码付，备注订单号。"+"<div class='bk-pay-here' id='bkPayHere'></div>";if(window.__bkStartPay)window.__bkStartPay(x.d.order_id,contact);
+    var _po=x.d.order||{};var _pay=_po.pay_amount?Number(_po.pay_amount).toFixed(2):dep.deposit.toFixed(2);box.innerHTML="<b>已提交，订单号 "+esc(x.d.order_id)+"</b><br>报价 ¥"+dep.quote.toFixed(2)+"，定金应付 <b>¥"+_pay+"</b>（尾数认单，照抄）。扫码付，备注订单号。"+"<div class='bk-pay-here' id='bkPayHere'></div>";if(window.__bkStartPay)window.__bkStartPay(x.d.order_id,contact,x.d.order);
   })
   .catch(function(){warn("网络不通，未提交。请重试。")})
   .finally(function(){btn.disabled=false;btn.removeAttribute("aria-busy");btn.textContent="提交并付款"});
@@ -799,7 +799,7 @@ function renderOrder(o,files,box){
     "<div class='pay-qrs'><figure><img src='/pay-wechat-merchant.svg?v=20261226content1' alt='微信经营码 夏念晚冬 经营' loading='lazy'><figcaption>微信 · 夏念晚冬（经营）</figcaption></figure>"+
     "<figure><img src='/pay-alipay-merchant.svg?v=20261226content1' alt='支付宝经营码 宝库 经营' loading='lazy'><figcaption>支付宝 · 宝库（经营）</figcaption></figure></div>"+
     "<p class='hint'>多付少付认不了，以到账为准。对不上别付，问小墨。</p></div>";}
-  else if(o.status==="pending_clarify"){html+="<div class='pay-block'><b>付款码生成中</b><p>几秒后本页出码，不用刷新，先别付。</p></div>";}
+  else if(o.status==="pending_clarify"){html+="<div class='pay-block'><b>付款码生成中</b><p>正在自动报价出码，本页每2秒自动重试，不用刷新，先别付。</p><button class='btn btn-s' type='button' id='bkPayRefresh'>立即重试出码</button></div>";}
   if(o.events&&o.events.length)html+="<p class='hint'>"+o.events.map(function(e){return esc(e.note||e.type)}).join(" → ")+"</p>";
   var st=o.status;
   if(window.__bkSetStep)window.__bkSetStep(st==="preview"?4:(["accepted","balance_paid","unlocked","delivered"].indexOf(st)>-1?4:(["deposit_paid","in_progress","revising"].indexOf(st)>-1?3:2)));
@@ -848,8 +848,8 @@ function renderOrder(o,files,box){
   };});
   box.appendChild(div);
 }
-function showOrder(id,target){
-  var box=target||document.getElementById("myList");box.innerHTML="查询中…";
+function showOrder(id,target,keep){
+  var box=target||document.getElementById("myList");if(!keep||!box.textContent.trim())box.innerHTML="查询中…";
   var q=contactOf()?"?contact="+encodeURIComponent(contactOf()):"";
   call("GET","/api/orders/"+encodeURIComponent(id)+q).then(function(x){
     box.innerHTML="";
@@ -857,7 +857,7 @@ function showOrder(id,target){
     if(x.d.order)renderOrder(x.d.order,x.d.files,box);
     else box.textContent="订单 "+x.d.order_id+"："+x.d.status_label+"（填联系方式看详情）";
   }).catch(function(){box.textContent="网络不通，请重试。"});}
-window.__bkShowOrder=showOrder;
+window.__bkShowOrder=showOrder;window.__bkRenderOrder=renderOrder;
 document.getElementById("qGo").onclick=function(){
   var id=document.getElementById("qOrder").value.trim();
   if(id)showOrder(id);};
@@ -1189,26 +1189,31 @@ p.onclick=function(){e.prompt();p.remove()};document.body.appendChild(p);setTime
     try{depositCalc()}catch(_){}
   }
   var pollTimer=null,pollLeft=0;
-  window.__bkStartPay=function(orderId,contact){
+  window.__bkStartPay=function(orderId,contact,orderObj){
     window.__bkSetStep(2);
     var qo=document.getElementById("qOrder"),qc=document.getElementById("qContact");
     if(qo)qo.value=orderId;if(qc&&contact)qc.value=contact;
     var form=panel;if(form)form.querySelectorAll(":scope > *:not(#result)").forEach(function(el){el.style.display="none"});
     var res=document.getElementById("result");if(res)res.scrollIntoView({behavior:"smooth",block:"start"});
-    function render(){
+    function render(keep){
       var box=document.getElementById("bkPayHere");
-      if(box&&window.__bkShowOrder)window.__bkShowOrder(orderId,box);
+      if(box&&window.__bkShowOrder)window.__bkShowOrder(orderId,box,keep);
     }
-    render();
+    /* 建单响应已带 quoted+pay_amount 时立即出码, 不再二次查询卡查询中 */
+    var _box0=document.getElementById("bkPayHere");
+    if(orderObj&&orderObj.status==="quoted"&&orderObj.pay_amount&&_box0&&window.__bkRenderOrder){
+      _box0.innerHTML="";window.__bkRenderOrder(orderObj,[],_box0);
+    }else render();
     if(pollTimer)clearInterval(pollTimer);
-    pollLeft=60;
+    pollLeft=90;
     pollTimer=setInterval(function(){
       var box=document.getElementById("bkPayHere");
       if(!box||--pollLeft<=0){clearInterval(pollTimer);pollTimer=null;return}
-      /* 只在还没出收款码时轮询, 出码后停, 不打断付款/上传 */
-      if(box.textContent.indexOf("还没报价")>-1||box.textContent.indexOf("待问清")>-1||box.textContent.indexOf("生成中")>-1)render();
-      else{clearInterval(pollTimer);pollTimer=null;}
-    },3000);
+      var t=box.textContent;
+      /* 出码或终态才停; 查询中/生成中/待问清/网络不通都继续轮询, 绝不误停 */
+      if(t.indexOf("扫码付款")>-1||t.indexOf("已付定金")>-1||t.indexOf("制作中")>-1||t.indexOf("已取消")>-1){clearInterval(pollTimer);pollTimer=null;return}
+      render(true);
+    },2000);
     document.addEventListener("click",function(ev){
       if(ev.target&&ev.target.id==="bkPayRefresh")render();
     });
