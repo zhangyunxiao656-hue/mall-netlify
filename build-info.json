@@ -1,6 +1,6 @@
 {
- "files": 137,
- "bytes": 31447087,
+ "files": 161,
+ "bytes": 31461922,
  "list": [
   {
    "path": ".nojekyll",
@@ -161,6 +161,126 @@
    "path": "privacy.html",
    "bytes": 12966,
    "sha256": "e323068ce730901d"
+  },
+  {
+   "path": "resources/baoyan-guide.md",
+   "bytes": 678,
+   "sha256": "576650a38de534a6"
+  },
+  {
+   "path": "resources/cad-annotation.md",
+   "bytes": 737,
+   "sha256": "c80df4f32dba1cdd"
+  },
+  {
+   "path": "resources/cet-vocab.md",
+   "bytes": 692,
+   "sha256": "441a844295109e5e"
+  },
+  {
+   "path": "resources/contest-guide.md",
+   "bytes": 480,
+   "sha256": "a712dd5b68d08f6e"
+  },
+  {
+   "path": "resources/course-selection.md",
+   "bytes": 562,
+   "sha256": "156e6157ba6c8961"
+  },
+  {
+   "path": "resources/data-analysis.md",
+   "bytes": 483,
+   "sha256": "ffc569b06d42aabe"
+  },
+  {
+   "path": "resources/dorm-life.md",
+   "bytes": 521,
+   "sha256": "6d73b05422423f63"
+  },
+  {
+   "path": "resources/english-speaking.md",
+   "bytes": 500,
+   "sha256": "6fc8b2cc99c16877"
+  },
+  {
+   "path": "resources/excel-functions.md",
+   "bytes": 598,
+   "sha256": "5f86c0a6aec7349d"
+  },
+  {
+   "path": "resources/final-review.md",
+   "bytes": 657,
+   "sha256": "99dcd68a3e1f026b"
+  },
+  {
+   "path": "resources/gaoshu-outline.md",
+   "bytes": 600,
+   "sha256": "4a99494de3682c02"
+  },
+  {
+   "path": "resources/interview-qa.md",
+   "bytes": 538,
+   "sha256": "6a2dc5571de43320"
+  },
+  {
+   "path": "resources/job-guide.md",
+   "bytes": 605,
+   "sha256": "ba1ca349b75fd2f2"
+  },
+  {
+   "path": "resources/kaoyan-politics.md",
+   "bytes": 683,
+   "sha256": "c19983803b1dc05a"
+  },
+  {
+   "path": "resources/linear-algebra.md",
+   "bytes": 516,
+   "sha256": "faf8cf30aa0d0b9c"
+  },
+  {
+   "path": "resources/paper-format.md",
+   "bytes": 825,
+   "sha256": "eb8b69d2d152de7a"
+  },
+  {
+   "path": "resources/pcb-checklist.md",
+   "bytes": 652,
+   "sha256": "bcb95861a562276c"
+  },
+  {
+   "path": "resources/ppt-defense.md",
+   "bytes": 864,
+   "sha256": "a6405a1dcb44f100"
+  },
+  {
+   "path": "resources/probability.md",
+   "bytes": 446,
+   "sha256": "713cbd4f7c7165f0"
+  },
+  {
+   "path": "resources/python-start.md",
+   "bytes": 517,
+   "sha256": "b22bead221200652"
+  },
+  {
+   "path": "resources/research-start.md",
+   "bytes": 523,
+   "sha256": "ea023ab14f9be38d"
+  },
+  {
+   "path": "resources/resume-template.md",
+   "bytes": 1123,
+   "sha256": "781cac81c2405b24"
+  },
+  {
+   "path": "resources/scholarship.md",
+   "bytes": 545,
+   "sha256": "828dec98c7364670"
+  },
+  {
+   "path": "resources/word-thesis.md",
+   "bytes": 490,
+   "sha256": "cc3b83aa44285ba0"
   },
   {
    "path": "robots.txt",
