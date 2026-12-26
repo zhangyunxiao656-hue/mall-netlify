@@ -1,6 +1,6 @@
 /* 宝库弱网优化 netopt-20261226: 缓存优先秒开, 后台静默更新, 永不裸奔。 */
-const CACHE = 'baoku-v20261226-netopt1';
-const CORE = ['./', '/shop.css?v=20261226netopt1', '/shop.js?v=20261226netopt1'];
+const CACHE = 'baoku-v20261226campus1';
+const CORE = ['./', '/shop.css?v=20261226campus1', '/shop.js?v=20261226campus1', '/detail.css?v=20261226campus1', '/detail.js?v=20261226campus1'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(CORE.map(u => c.add(u)))).then(() => self.skipWaiting()));
 });
@@ -24,7 +24,7 @@ self.addEventListener('fetch', e => {
   if (url.pathname.includes('/api/') || url.pathname.endsWith('/config.js')) return;
   if (/\.(pdf|docx|pptx|xlsx|mp4|dxf|obj|stl|csv|md|py|srt|cs|cpp|h|cir|gbr)$/i.test(url.pathname)) return;
   if (req.mode === 'navigate') {
-    // 弱网: 缓存与网络竞速, 1.8秒网络没回来先给缓存, 后台更新下次新版
+    // 弱网: 缓存与网络竞速, 0.9秒网络没回来先给缓存(校园网跨境高延迟), 后台更新下次新版
     e.respondWith((async () => {
       const hit = await caches.match(req, {ignoreSearch: true}) || await caches.match('./');
       const net = fetch(req).then(r => cachePut(req, r));
@@ -35,7 +35,7 @@ self.addEventListener('fetch', e => {
       e.waitUntil(net.catch(() => {}));
       const fast = await Promise.race([
         net.catch(() => null),
-        new Promise(r => setTimeout(() => r(null), 1800))
+        new Promise(r => setTimeout(() => r(null), 900))
       ]);
       return fast || hit;
     })());
@@ -50,6 +50,18 @@ self.addEventListener('fetch', e => {
     catch (_) {
       if (/\.(css|js)$/.test(url.pathname)) return new Response('', {headers: {'Content-Type': url.pathname.endsWith('.css') ? 'text/css' : 'text/javascript'}});
       return new Response('', {status: 504});
+    }
+  })());
+});
+
+// 校园网空闲预热: 首屏后空闲时顺序缓存常用页, 下次秒开, 不抢首屏
+self.addEventListener('message', e => {
+  if (!e.data || e.data.type !== 'bk-warm') return;
+  const pages = ['/forum', '/services', '/order', '/samples', '/flow', '/changelog'];
+  e.waitUntil((async () => {
+    const c = await caches.open(CACHE);
+    for (const u of pages) {
+      try { if (!(await c.match(u, {ignoreSearch: true}))) await c.add(u); } catch (_) {}
     }
   })());
 });

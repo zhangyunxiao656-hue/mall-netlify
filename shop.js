@@ -1059,3 +1059,19 @@ if(req&&d.req&&req.value.trim().length<20)req.value=d.req;
  var c=document.querySelector('a[aria-label="投诉与售后"]');
  if(bar&&c&&!bar.contains(c)){c.classList.add("dock-complaint");c.removeAttribute("style");bar.insertBefore(c,bar.firstChild);}
 })();
+
+/* campus-speed-20261226: 空闲预热常用页 + 弱网降级 */
+(function(){
+  try{
+    var c=navigator.connection||{};
+    if(c.saveData||/2g/.test(c.effectiveType||''))document.documentElement.classList.add('bk-lite');
+    else if(/3g/.test(c.effectiveType||''))document.documentElement.classList.add('bk-lite');
+    var warm=function(){
+      if(c.saveData||/2g/.test(c.effectiveType||''))return;
+      if(navigator.serviceWorker&&navigator.serviceWorker.controller)
+        navigator.serviceWorker.controller.postMessage({type:'bk-warm'});
+    };
+    if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:8000});
+    else setTimeout(warm,4000);
+  }catch(e){}
+})();
