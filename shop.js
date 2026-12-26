@@ -636,7 +636,6 @@ var go=document.getElementById("estGo");if(go)go.onclick=function(){var v=SERVIC
 document.querySelectorAll("[data-bundle]").forEach(function(a){a.addEventListener("click",function(){var t="组合下单："+a.getAttribute("data-bundle")+"，请核对需求后报价。";var r=document.getElementById("req");if(r)r.value=t;try{sessionStorage.setItem("baoku-prefill",JSON.stringify({req:t}))}catch(e){}})})
 function copy(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t);if(window.__island)window.__island(msg)}
 var cw=document.getElementById("copyWechat");if(cw&&cw.tagName==="BUTTON")cw.onclick=function(){location.href="chat"};
-var sh=document.getElementById("shareShop");if(sh)sh.onclick=function(){copy(location.origin+location.pathname,"商城链接已复制")};
 function tog(id,cls,key){var b=document.getElementById(id);if(!b)return;if(localStorage.getItem(key)==="1"){document.documentElement.classList.add(cls);b.setAttribute("aria-pressed","true")}b.onclick=function(){var on=document.documentElement.classList.toggle(cls);b.setAttribute("aria-pressed",on);try{localStorage.setItem(key,on?"1":"0")}catch(e){}}}
 var ex=document.getElementById("exportBrief");if(ex)ex.onclick=function(){var ids=["svc","fmt","audience","scene","tier","subject","deadline","contact","school","req"];var lines=["宝库接单需求简报（先报价后付款）"];ids.forEach(function(id){var e=document.getElementById(id);if(e)lines.push(id+": "+e.value)});var b=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="baoku-brief.txt";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)};
 }catch(e){}})();
@@ -676,8 +675,8 @@ function answer(q){var s=q.toLowerCase();if(/格式|word|pdf|源文件/.test(s))
 
 /* xm-order-query-v1 客服真查订单 */
 function xmApi(){return (window.SHOP_CONFIG&&SHOP_CONFIG.API_BASE)||"https://thorough-victory-production.up.railway.app"}
-function xmOrderId(q){var m=String(q||"").toUpperCase().match(/BK[A-Z0-9]{10,}/);if(m)return m[0];
- if(/查.*订单|订单.*(状态|进度|到哪|查)|我的订单/.test(q)){try{return localStorage.getItem("bk_last_order")||""}catch(e){}}return ""}
+function xmOrderId(q){var s=String(q||"").toUpperCase().replace(/BK[\s\-]/g,"BK");var m=s.match(/BK[A-Z0-9]{10,17}/);if(m)return m[0].slice(0,17);if(/查.*订单|订单.*(状态|进度|到哪|查)|我的订单|查一下进度|我的单到哪|好了吗/.test(q)){try{return localStorage.getItem("bk_last_order")||""}catch(e){}}return ""}
+function xmWantOrder(q){return /查.*订单|订单.*(状态|进度|到哪|查)|我的订单|查一下进度|我的单到哪/.test(q)}
 function xmContact(){try{var u=JSON.parse(localStorage.getItem("bk_user")||"null");if(u&&u.email)return u.email;
  var d=JSON.parse(localStorage.getItem("baoku-draft2")||"null");if(d&&d.contact)return d.contact}catch(e){}return ""}
 function xmMoney(v){return v==null?"未报价":"¥"+Number(v).toFixed(2)}
@@ -723,7 +722,7 @@ function xmQueryOrder(id){var tk="";try{tk=localStorage.getItem("bk_token")||""}
   if(x.d&&x.d.detail)return "唔，我真查了后台，这个订单号查不到哦 (´･ω･`)："+x.d.detail+"。你核对一下订单号有没有抄错，订单号是BK开头那串哦～";
   return "唔，我真查了后台没查到这单哦 (´･ω･`)，核对一下订单号有没有抄错呀～"})
  .catch(function(){return "唔，我刚真查后台时网络没通，没查到就不乱说哦 (´･ω･`)。你稍后再发一次订单号，我马上再查呀～"})}
-function send(q){q=(q||input.value).trim();if(!q)return;add(q,true);input.value="";var oid=xmOrderId(q);if(oid){add("收到订单号啦，我现在就去后台真查，稍等我一下下哦～",false);xmQueryOrder(oid).then(function(t){add(t,false)});return}setTimeout(function(){add(answer(q),false)},350)}
+function send(q){q=(q||input.value).trim();if(!q)return;add(q,true);input.value="";var oid=xmOrderId(q);if(oid){add("收到订单号啦，我现在就去后台真查，稍等我一下下哦～",false);xmQueryOrder(oid).then(function(t){add(t,false)});return}if(xmWantOrder(q)){add("把 BK 开头的订单号发我呀，我马上真查状态、报价和付款进度哦～",false);return}setTimeout(function(){add(answer(q),false)},350)}
 CHIPS.forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=function(){send(c)};chips.appendChild(b)});
 function toggle(open){panel.classList.toggle("open",open);fab.setAttribute("aria-expanded",open?"true":"false");if(open){if(!greeted){greeted=true;try{var h=JSON.parse(localStorage.getItem("xmChat")||"[]").filter(function(m){return Date.now()-m.at<7*864e5});if(h.length){h.forEach(function(m){var d=document.createElement("div");d.className="xm-msg "+(m.me?"me":"bot");d.textContent=m.t;msgs.appendChild(d)});msgs.scrollTop=msgs.scrollHeight}else add("你好呀，我是小墨，见到你好开心～(｡･ω･｡)ﾉ♡ 价格、流程、交付、退款都可以问我哦，点下面的快捷问题也超方便哒，慢慢来不着急呀～",false)}catch(e){add("你好呀，我是小墨，见到你好开心～(｡･ω･｡)ﾉ♡ 价格、流程、交付、退款都可以问我哦，点下面的快捷问题也超方便哒，慢慢来不着急呀～",false)}}setTimeout(function(){input.focus()},60)}}
 fab.onclick=function(){if(window.__xmSuppress){window.__xmSuppress=false;return}toggle(!panel.classList.contains("open"))};

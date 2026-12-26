@@ -213,3 +213,9 @@ main:focus,main:focus-visible,section:focus,section:focus-visible,article:focus,
 }
 /* xm-single-entry-20261226: 客服只留底部dock圆钮 */
 .a11y-bar,#shareShop{display:none!important}
+
+/* audit-fix-20261226 */
+@media(max-width:360px){
+ .sticky-cta,.dock{gap:6px!important;padding-left:10px!important;padding-right:10px!important}
+ .sticky-cta .price,.dock .price{font-size:17px!important}
+}
