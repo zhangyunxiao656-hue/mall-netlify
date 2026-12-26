@@ -198,6 +198,42 @@ footer{margin-top:24px;padding-top:14px;font-size:12.5px}
  .floor .f-author{padding:8px 10px}.avatar{width:34px;height:34px;flex-basis:34px;font-size:15px}
  .f-body{padding:10px 12px}
 }
+
+/* forum-detail2-20261226 细节:对标贴吧/最右紧凑帖子流 */
+nav{background:#0a0910;z-index:40}
+.nav-in{gap:11px;padding:2px 12px}
+.brand{font-size:15px}
+nav a{font-size:12.5px;min-height:32px}
+@media(max-width:640px){.nav-in a[href="./"]:not(.brand){display:none}}
+.wrap{padding:0 10px 84px}
+.ba-head{padding:10px 2px 8px}
+.ba-logo{width:40px;height:40px;flex-basis:40px;border-radius:11px;font-size:19px}
+.ba-head h1{font-size:18px}
+.ba-stats{font-size:11.5px}
+.id-banner{padding:7px 10px;font-size:12.5px}
+.mtabs{margin:0 0 8px}
+.mtab{padding:5px 12px;font-size:13px;min-height:32px}
+.panel{padding:8px 10px;border-radius:12px}
+.pill{padding:3px 11px;font-size:12.5px;min-height:28px}
+.searchbar{margin:2px 0 4px}
+.searchbar input{height:36px;padding:6px 13px;font-size:13.5px}
+.searchbar .btn{min-height:36px;padding:5px 16px}
+.thread-row{gap:9px;padding:11px 1px;align-items:flex-start}
+.reply-n{flex:0 0 40px;width:40px;height:44px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;overflow:hidden}
+.reply-n b{font-size:14px;line-height:1}
+.reply-n span{font-size:9.5px;line-height:1}
+.tr-title{font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{font-size:10px;padding:1px 5px;line-height:1.55;border-radius:4px;margin-right:4px;vertical-align:1px}
+.tag.cat{background:rgba(127,216,180,.1)}
+.tr-ex{font-size:12.5px;color:#a99e86;margin:2px 0 3px}
+.meta{font-size:11.5px;gap:6px;flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+.meta>*{flex:0 0 auto}
+.meta .tag.cat{background:none;border:0;color:#7fb8a4;padding:0;margin:0;font-weight:600}
+.badge{padding:0 6px;font-size:10.5px;line-height:1.65}
+.fab{width:44px;height:44px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));font-size:22px;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+details.fold>summary{padding:9px 0;font-size:13.5px}
+.card{padding:11px}
+@media(max-width:640px){.panel{padding:7px 9px}.reply-n{flex-basis:38px;width:38px;height:42px}}
 </style>
 <link rel="canonical" href="https://baoku.cc.cd/forum">
 </head>
@@ -525,7 +561,7 @@ function renderIdentity(){
  if(verified())t.innerHTML='<b>'+esc(identity.nickname)+'</b> <span class="badge">✓ '+esc(identity.school)+'</span> <span class="mut">已认证，发帖自动挂校名</span>';
  else if(identity&&identity.status==='pending')t.innerHTML='<b>'+esc(identity.nickname)+'</b> <span class="mut">学校认证审核中（'+esc(identity.school)+'），通过后才能发帖</span>';
  else if(identity&&identity.status==='rejected')t.innerHTML='<span class="mut">学校认证未通过，请重新提交。</span>';
- else t.innerHTML='<b>还没认证学校</b> <span class="mut">随便写学校名用不了，先认证才能发帖、建群、私聊</span>';
+ else t.innerHTML='<b>还没认证学校</b> <span class="mut">认证后才能发帖、建群、私聊</span>';
  $('vStatus').textContent=verified()?('当前身份：'+identity.nickname+' · '+identity.school+'（已认证）')
   :identity&&identity.status==='pending'?'当前状态：审核中，通过后这里自动更新。':'';
  $('vStatus').className='msg';
@@ -638,12 +674,12 @@ function loadPosts(append){
   $('moreBtn').hidden=!(v.d.total>pageOffset+PAGE);
   var rowsHtml=v.d.posts.map(function(p){
    return '<article class="thread-row" data-id="'+esc(p.post_id)+'">'+
-    '<div class="reply-n"><div><b>'+p.reply_count+'</b><br><span>回复</span></div></div>'+
+    '<div class="reply-n"><b>'+p.reply_count+'</b><span>回复</span></div>'+
     '<div class="tr-main"><p class="tr-title">'+(p.pinned?'<span class="tag top">置顶</span>':'')+(p.essence?'<span class="tag top">精华</span>':'')+(p.hot?'<span class="tag hot">热</span>':'')+
      '<span class="tag cat">'+esc(p.category||'交流')+'</span>'+esc(p.title)+'</p>'+
     '<p class="tr-ex">'+esc(excerpt(p))+'</p>'+
-    '<div class="meta"><span class="who">'+esc(p.nickname)+'</span>'+badge(p)+
-     '<span>'+when(p.last_reply_at||p.createdAt)+'</span><span>👁 '+(p.views||0)+'</span><span>👍 '+(p.likes||0)+'</span>'+((p.tags||[]).map(function(t){return '<span class="tag cat">#'+esc(t)+'</span>'}).join(''))+'</div></div></article>'+
+    '<div class="meta"><span class="who">'+esc(p.nickname)+'</span>'+(p.school&&p.school!==p.nickname?badge(p):'')+
+     '<span>'+when(p.last_reply_at||p.createdAt)+'</span><span>浏览 '+(p.views||0)+'</span><span>赞 '+(p.likes||0)+'</span>'+((p.tags||[]).map(function(t){return '<span class="tag cat">#'+esc(t)+'</span>'}).join(''))+'</div></div></article>'+
     '<div class="thread-box" data-box="'+esc(p.post_id)+'"></div>'}).join('');
   if(append)list.insertAdjacentHTML('beforeend',rowsHtml);else list.innerHTML=rowsHtml;
  }).catch(function(){if(!append)list.innerHTML='<p class="mut">网络不通。</p>'});
