@@ -800,7 +800,7 @@ function renderOrder(o,files,box){
   var html="<h3>"+esc(o.order_id)+" · "+esc(o.status_label||o.status)+"</h3>"+
     "<p>"+esc(o.service_type||"")+" "+esc(o.subject||"")+"</p>"+_fiveHtml;
   if(o.pay_amount&&o.status==="quoted"){var _exp=o.pay_expires_at?Date.parse(o.pay_expires_at):0;var _left=_exp?Math.max(0,Math.round((_exp-Date.now())/1000)):0;
-    html+="<div class='pay-block bk-paycard'><div class='bk-pay-head'><span class='bk-pay-brand'>宝库收款</span><span class='bk-pay-state'>待付款</span></div>"+
+    html+="<div class='pay-block bk-paycard'><div class='bk-pay-head'><span class='bk-pay-brand'><svg viewBox='0 0 100 100' width='26' height='26' aria-hidden='true'><defs><linearGradient id='bkPayLogoG' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#f2d9a0'/><stop offset='1' stop-color='#a97f3d'/></linearGradient></defs><path d='M18 82V42a32 32 0 0 1 64 0v40H68V42a18 18 0 0 0-36 0v40Z' fill='url(#bkPayLogoG)'/><path d='M50 38l11 14-11 14-11-14Z' fill='#fff7e6'/></svg>宝库接单 · 收款</span><span class='bk-pay-state'>待付款</span></div>"+
     "<p class='pay-big'><small>应付</small> ¥"+Number(o.pay_amount).toFixed(2)+"</p>"+
     "<ol class='bk-pay-steps'><li><i>1</i>扫码</li><li><i>2</i>金额照抄带尾数</li><li><i>3</i>备注订单号</li></ol>"+
     "<div class='bk-pay-remark'><span>备注</span><code>"+esc(o.order_id)+"</code><button type='button' class='bk-copy-remark' data-copy-remark='"+esc(o.order_id)+"'>复制</button></div>"+

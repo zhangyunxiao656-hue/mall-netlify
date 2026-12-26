@@ -1630,3 +1630,8 @@ footer{padding-bottom:calc(128px + env(safe-area-inset-bottom))!important}
 .bk-qr figcaption{display:none}
 .bk-qr img{padding:14px;border-radius:18px;aspect-ratio:auto;object-fit:contain}
 .bk-qr p{color:#d8cdb4!important;font-size:14px;padding:9px 4px 0}
+
+/* bk-paylogo-20261227 恢复宝库logo样式收款卡(26号pay-qr-baoku黑金样式) */
+.bk-pay-brand{display:inline-flex;align-items:center;gap:8px;font-size:17px}
+.bk-pay-brand::before{content:none}
+.bk-pay-brand svg{flex:none;filter:drop-shadow(0 2px 6px rgba(230,200,135,.35))}
