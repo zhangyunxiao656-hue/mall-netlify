@@ -200,7 +200,7 @@ document.getElementById("orderBtn").onclick=function(){
   .then(function(r){return r.json().catch(function(){return {}}).then(function(d){return {ok:r.ok,d:d}})})
   .then(function(x){
     if(!x.ok||!x.d.order_id){warn("提交失败："+(x.d.detail||"服务暂不可用")+"。未生成订单号，请重试。");return}
-    submitted[key]=x.d.order_id;try{localStorage.setItem("bk_last_order",x.d.order_id)}catch(e){}try{localStorage.removeItem("baoku-draft");localStorage.removeItem("baoku-draft2")}catch(e){}
+    submitted[key]=x.d.order_id;try{localStorage.setItem("bk_last_order",x.d.order_id);localStorage.setItem("bk_last_contact",contact)}catch(e){}try{localStorage.removeItem("baoku-draft");localStorage.removeItem("baoku-draft2")}catch(e){}
     box.style.background="#0e2a1e";box.style.color="#b9f2d4";box.style.borderColor="#12b981";
     var _po=x.d.order||{};var _pay=_po.pay_amount?Number(_po.pay_amount).toFixed(2):dep.deposit.toFixed(2);box.innerHTML="<b>已提交，订单号 "+esc(x.d.order_id)+"</b><br>报价 ¥"+dep.quote.toFixed(2)+"，定金应付 <b>¥"+_pay+"</b>（尾数认单，照抄）。扫码付，备注订单号。"+"<div class='bk-pay-here' id='bkPayHere'></div>";if(window.__bkStartPay)window.__bkStartPay(x.d.order_id,contact,x.d.order);
   })
@@ -684,7 +684,7 @@ function xmApi(){return (window.SHOP_CONFIG&&SHOP_CONFIG.API_BASE)||"https://tho
 function xmOrderId(q){var s=String(q||"").toUpperCase().replace(/BK[\s\-]/g,"BK");var m=s.match(/BK[A-Z0-9]{10,17}/);if(m)return m[0].slice(0,17);if(/查.*订单|订单.*(状态|进度|到哪|查)|我的订单|查一下进度|我的单到哪|好了吗/.test(q)){try{return localStorage.getItem("bk_last_order")||""}catch(e){}}return ""}
 function xmWantOrder(q){return /查.*订单|订单.*(状态|进度|到哪|查)|我的订单|查一下进度|我的单到哪/.test(q)}
 function xmContact(){try{var u=JSON.parse(localStorage.getItem("bk_user")||"null");if(u&&u.email)return u.email;
- var d=JSON.parse(localStorage.getItem("baoku-draft2")||"null");if(d&&d.contact)return d.contact}catch(e){}return ""}
+ var d=JSON.parse(localStorage.getItem("baoku-draft2")||"null");if(d&&d.contact)return d.contact;var lc=localStorage.getItem("bk_last_contact");if(lc)return lc}catch(e){}return ""}
 function xmMoney(v){return v==null?"未报价":"¥"+Number(v).toFixed(2)}
 function xmNext(o){var m={pending_clarify:"下一步：先问清要求再报价，未报价别付哦～",
  quoted:"下一步：本页扫码付，尾数照抄、备注订单号，10分钟内付，过期别付哦～",
@@ -806,8 +806,8 @@ function renderOrder(o,files,box){
     "<div class='bk-pay-remark'><span>备注</span><code>"+esc(o.order_id)+"</code><button type='button' class='bk-copy-remark' data-copy-remark='"+esc(o.order_id)+"'>复制</button></div>"+
     (_exp?("<p class='bk-pay-exp'>"+(_left>0?("剩余约 "+Math.ceil(_left/60)+" 分钟内付款，过期别付，找小墨重报价"):"已过期，别付，找小墨重报价")+"</p>"):"")+
     "<div class='pay-qrs'>"+
-    "<figure class='bk-qr bk-qr-wx'><img src='/pay-wechat-merchant.svg?v=20261227baokuqr3' alt='微信支付' loading='lazy'></figure>"+
-    "<figure class='bk-qr bk-qr-ali'><img src='/pay-alipay-merchant.svg?v=20261227baokuqr3' alt='支付宝支付' loading='lazy'></figure></div>"+
+    "<figure class='bk-qr bk-qr-wx'><img src='/pay-wechat-merchant.svg?v=20261227baokuqr4' alt='微信支付' loading='lazy'></figure>"+
+    "<figure class='bk-qr bk-qr-ali'><img src='/pay-alipay-merchant.svg?v=20261227baokuqr4' alt='支付宝支付' loading='lazy'></figure></div>"+
     "</div>";}
   else if(o.status==="pending_clarify"){html+="<div class='pay-block'><b>付款码生成中</b><p>正在自动报价出码，本页每2秒自动重试，不用刷新，先别付。</p><button class='btn btn-s' type='button' id='bkPayRefresh'>立即重试出码</button></div>";}
   if(o.events&&o.events.length)html+="<p class='hint'>"+o.events.map(function(e){return esc(e.note||e.type)}).join(" → ")+"</p>";

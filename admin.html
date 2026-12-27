@@ -54,7 +54,7 @@ table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:to
 
 <section class="card" id="loginBox"><h2>管理员登录</h2>
 <p class="hint" id="sessMsg">已登录管理员账号将自动进入后台，不用填令牌。</p>
-<div class="row"><a href="/me"><button class="pri" type="button">去登录宝库账号</button></a></div>
+<div class="row"><a href="/"><button class="pri" type="button">去首页登录宝库账号</button></a></div>
 <details style="margin-top:10px"><summary class="hint">备用通道：令牌登录</summary>
 <div class="row"><input id="token" type="password" placeholder="后台令牌" autocomplete="off" style="flex:2">
 <button class="pri" id="loginBtn" type="button">登录</button></div>
@@ -290,7 +290,7 @@ $("fvLoad").onclick=function(){call("GET","/api/admin/forum/verifications").then
    .then(function(y){if(y.ok)$("fvLoad").click();else{b.disabled=false;alert(y.d.detail||"审核失败")}})}});
   $("fvs").appendChild(d)});})};
 if(token)$("token").value=token;
-if(sessTok()||token){$("sessMsg").textContent="正在用登录账号进入后台…";load()}else{$("sessMsg").innerHTML="未登录：请先<a href=\"/me\" style=\"color:#e6c887\">登录宝库管理员账号</a>，登录后自动进入；也可展开备用令牌登录。"}
+if(sessTok()||token){$("sessMsg").textContent="正在用登录账号进入后台…";load()}else{$("sessMsg").innerHTML="未登录：请先<a href=\"/\" style=\"color:#e6c887\">在首页登录宝库管理员账号</a>，登录后回来自动进入；也可展开备用令牌登录。"}
 
 $("frLoad").onclick=function(){call("GET","/api/admin/forum/reports").then(function(y){
  if(!y.ok){$("frs").innerHTML="<p class='hint'>加载失败。</p>";return}
