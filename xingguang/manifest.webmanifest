@@ -1,0 +1,1 @@
+{"background_color": "#10142e", "description": "ZYX 自己的离线独立智能，聊天、记忆、计算与语音朗读。", "display": "standalone", "icons": [{"purpose": "any maskable", "sizes": "any", "src": "icon.svg", "type": "image/svg+xml"}], "lang": "zh-CN", "name": "星光", "orientation": "portrait", "scope": "./", "short_name": "星光", "start_url": "./index.html", "theme_color": "#10142e"}

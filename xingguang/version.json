@@ -1,0 +1,73 @@
+{
+  "app": "xingguang",
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-27T15:07:50+08:00",
+  "latest": {
+    "version": "0.3.0",
+    "versionCode": 3,
+    "minCompatibleVersion": "0.2.0",
+    "force": false,
+    "notes": "v0.3：自主更新检查（启动/手动、下载校验SHA256、系统安装确认），纳入T1军考/T2逻辑/T3记忆/T4规划技能包74条。",
+    "apk": {
+      "url": "https://baoku.cc.cd/xingguang/xingguang-v0.3-debug.apk",
+      "sha256": "80640b0e6cb28cdc1d58b81b162760fc7d449c7ca7503adc44372e0b0fbd444b",
+      "sizeBytes": 967956,
+      "downloadPage": "https://baoku.cc.cd/xingguang/download.html"
+    },
+    "pwa": {
+      "url": "https://baoku.cc.cd/xingguang/",
+      "zip": {
+        "url": "https://baoku.cc.cd/xingguang/xingguang-v0.3-pwa.zip",
+        "sha256": "e0d13a6dd03f8376a3859e2d9941a3a9fe5839bc4f0d660895dceb1796586391",
+        "sizeBytes": 867720
+      }
+    },
+    "skillPack": {
+      "url": "https://baoku.cc.cd/xingguang/skill-pack-0.3.0.json",
+      "sha256": "ae41da65f99557953edac29fffdadb6981e6fce7a414899c91b2e827f670c06f",
+      "sizeBytes": 26233
+    }
+  },
+  "rollback": {
+    "version": "0.2.0",
+    "versionCode": 2,
+    "minCompatibleVersion": "0.2.0",
+    "force": false,
+    "notes": "v0.3异常时回滚v0.2；核心记忆与聊天保留本机。",
+    "apk": {
+      "url": "https://baoku.cc.cd/xingguang/xingguang-v0.2-debug.apk",
+      "sha256": "e5426da8f2014a6c0ba139c7ca101771cfe36e5574b09d353a87ccdb63259e61",
+      "sizeBytes": 943250
+    },
+    "pwa": {
+      "url": "https://baoku.cc.cd/xingguang/v0.2/",
+      "zip": {
+        "url": "https://baoku.cc.cd/xingguang/xingguang-v0.2-pwa.zip",
+        "sha256": "7760c7007fe8bead0b3cd75d0e869504f0a2e5dfa4f06d99a4d23fd045619355",
+        "sizeBytes": 851379
+      }
+    },
+    "skillPack": {
+      "url": null,
+      "sha256": null,
+      "sizeBytes": null
+    }
+  },
+  "policy": {
+    "normal": {
+      "autoCheck": true,
+      "autoDownloadApk": false,
+      "autoDownloadSkillPack": true,
+      "installRequiresSystemConfirm": true
+    },
+    "open": {
+      "autoCheck": true,
+      "autoDownloadApk": true,
+      "autoDownloadSkillPack": true,
+      "installRequiresSystemConfirm": true
+    },
+    "unlimitedRequiresZyxAuthorization": true,
+    "paidOrCardAuto": false
+  },
+  "hostingNote": "PWA/version/skill-pack hosted at baoku.cc.cd/xingguang/; APK direct binary pending upload, use downloadPage reassembled download meanwhile."
+}
