@@ -1647,3 +1647,5 @@ footer{padding-bottom:calc(128px + env(safe-area-inset-bottom))!important}
 .bk-paycard .pay-qrs figure,.bk-qr{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
 .bk-paycard .pay-qrs img,.bk-qr img{background:transparent!important;border:0!important;padding:0!important;display:block;width:100%!important;border-radius:18px}
 .bk-qr figcaption,.bk-qr p{display:none!important}
+
+/*bk-auditfix1*/.footer-links a,.buy,button,a.btn{min-height:44px}.footer-links a{display:inline-flex;align-items:center;padding:6px 4px}@media(max-width:360px){.flow p,details p{overflow-wrap:anywhere}}
