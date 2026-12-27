@@ -806,8 +806,8 @@ function renderOrder(o,files,box){
     "<div class='bk-pay-remark'><span>备注</span><code>"+esc(o.order_id)+"</code><button type='button' class='bk-copy-remark' data-copy-remark='"+esc(o.order_id)+"'>复制</button></div>"+
     (_exp?("<p class='bk-pay-exp'>"+(_left>0?("剩余约 "+Math.ceil(_left/60)+" 分钟内付款，过期别付，找小墨重报价"):"已过期，别付，找小墨重报价")+"</p>"):"")+
     "<div class='pay-qrs'>"+
-    "<figure class='bk-qr bk-qr-wx'><img src='/pay-wechat-merchant.svg?v=20261227baokuqr4' alt='微信支付' loading='lazy'></figure>"+
-    "<figure class='bk-qr bk-qr-ali'><img src='/pay-alipay-merchant.svg?v=20261227baokuqr4' alt='支付宝支付' loading='lazy'></figure></div>"+
+    "<figure class='bk-qr bk-qr-wx'><img src='/pay-wechat-merchant.svg?v=20261227baokuqr5' alt='微信支付' loading='lazy'></figure>"+
+    "<figure class='bk-qr bk-qr-ali'><img src='/pay-alipay-merchant.svg?v=20261227baokuqr5' alt='支付宝支付' loading='lazy'></figure></div>"+
     "</div>";}
   else if(o.status==="pending_clarify"){html+="<div class='pay-block'><b>付款码生成中</b><p>正在自动报价出码，本页每2秒自动重试，不用刷新，先别付。</p><button class='btn btn-s' type='button' id='bkPayRefresh'>立即重试出码</button></div>";}
   if(o.events&&o.events.length)html+="<p class='hint'>"+o.events.map(function(e){return esc(e.note||e.type)}).join(" → ")+"</p>";

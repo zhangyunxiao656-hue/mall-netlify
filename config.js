@@ -1,7 +1,7 @@
 window.SHOP_CONFIG = {
   API_BASE: "https://thorough-victory-production.up.railway.app",
-  WECHAT_QR_URL: "pay-wechat-merchant.svg?v=20261227baokuqr4",
-  ALIPAY_QR_URL: "pay-alipay-merchant.svg?v=20261227baokuqr4"
+  WECHAT_QR_URL: "pay-wechat-merchant.svg?v=20261227baokuqr5",
+  ALIPAY_QR_URL: "pay-alipay-merchant.svg?v=20261227baokuqr5"
 };
 /* bk-api-failover bk-failover-v2 2026-12-26: GET失败切Eurobase备; POST仅502-504切, 超时不切防重复提交 */
 (function(){

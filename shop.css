@@ -1643,3 +1643,7 @@ footer{padding-bottom:calc(128px + env(safe-area-inset-bottom))!important}
 /* bk-nwborder-20261227 收款码去大白边 */
 .bk-paycard .bk-qr{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
 .bk-paycard .bk-qr img{padding:0!important;background:transparent!important;border:0!important;display:block;width:100%!important}
+/* bk-nwborder2-20261227 收款码白边删净 */
+.bk-paycard .pay-qrs figure,.bk-qr{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+.bk-paycard .pay-qrs img,.bk-qr img{background:transparent!important;border:0!important;padding:0!important;display:block;width:100%!important;border-radius:18px}
+.bk-qr figcaption,.bk-qr p{display:none!important}
