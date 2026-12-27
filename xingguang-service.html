@@ -17,7 +17,7 @@ header b{font-size:18px}header small{display:block;color:#cbbd9d;font-size:13px}
 .foot input{flex:1;min-height:50px;border-radius:999px;border:1px solid rgba(230,200,135,.4);background:#0a0910;color:#f3ead6;padding:0 18px;font-size:16px;outline:none;min-width:0}
 .foot button{min-height:50px;padding:0 24px;border:0;border-radius:999px;background:#e6c887;color:#141118;font-weight:700;font-size:16px;cursor:pointer}</style></head>
 <body><header><a href="/" aria-label="返回首页">‹</a><div class="ava" aria-hidden="true">✦</div>
-<div><b>星光AI助手</b><small>导购 · 价格样例 · 查订单 · 论坛资料</small></div></header>
+<div><b>星光AI助手</b><small>导购 · 价格样例 · 查订单 · 学校周边</small></div></header>
 <main id="msgs" aria-live="polite"></main>
 <div id="chips"></div>
 <form class="foot" id="form"><input id="input" placeholder="问价格、流程，或发订单号" autocomplete="off"><button type="submit">发送</button></form>
@@ -57,7 +57,18 @@ function answer(q){
 function send(q){q=(q||input.value).trim();if(!q)return;add(q.replace(/</g,'&lt;'),true);input.value='';
  var r=answer(q);if(r&&r.then)r.then(function(t){add(t)});else setTimeout(function(){add(r)},250)}
 document.getElementById('form').onsubmit=function(e){e.preventDefault();send()};
-['全部服务价格','简历制作多少钱？','定金多少？','怎么验收？','退款规则','样例有哪些？','论坛有什么？','查订单'].forEach(function(c){
+['全部服务价格','简历制作多少钱？','定金多少？','怎么验收？','退款规则','样例有哪些？','论坛有什么？','查订单','学校周边'].forEach(function(c){
  var b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=function(){send(c)};document.getElementById('chips').appendChild(b)});
-add('你好，我是星光AI助手 ✦\n导购、价格、样例、订单、论坛资料都可以问我，价格和状态以页面为准。');
+
+var GEO={city:'',region:'',country:'',org:''},SCHOOL='';try{SCHOOL=localStorage.getItem('xg_school')||''}catch(e){}
+function esc(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function greet(){var h=new Date().getHours(),w=h<6?'夜深了':h<9?'早上好':h<12?'上午好':h<14?'中午好':h<18?'下午好':'晚上好';
+ var place=GEO.city?('你在'+esc(GEO.city)+(GEO.region&&GEO.region!==GEO.city?' · '+esc(GEO.region):'')+'一带，'):'';
+ var sch=SCHOOL?('记得你是'+esc(SCHOOL)+'的，'):'告诉我你的学校，我能按学校周边帮你推荐学习和生活。';
+ add(w+'，我是星光AI助手 ✦\n'+place+sch+'\n导购、价格、样例、订单都可以问我。位置只粗到城市，不精确追踪。')}
+function wiki(name){if(!name)return Promise.resolve('');return fetch('https://zh.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(name)).then(function(r){return r.ok?r.json():null}).then(function(d){return d&&d.extract?d.extract.slice(0,180):''}).catch(function(){return ''})}
+function around(name){var n=name||SCHOOL||GEO.city;if(!n)return '先告诉我你的学校或城市，例如：我是某某大学的。';
+ return wiki(n).then(function(x){return (x?esc(n)+'：'+esc(x)+'\n':'')+'按'+esc(n)+'周边给你推荐：\n学习：图书馆/自习室先占座，资料库领笔记模板，答辩季看论文辅导与PPT样例。\n生活：食堂、打印、快递、校医院和地铁公交以学校官方地图为准，我不编具体店铺。\n赚钱成长：论坛校内版块、校园大使、邀请好友得积分。\n告诉我专业和年级，我再细化到课程、就业和周边学习路线。'})}
+fetch('https://ipwho.is/',{signal:AbortSignal.timeout?AbortSignal.timeout(3500):undefined}).then(function(r){return r.json()}).then(function(d){if(d&&d.success){GEO={city:d.city||'',region:d.region||'',country:d.country||'',org:(d.connection&&d.connection.org)||''}}greet()}).catch(greet);
+
 </script></body></html>
