@@ -1,0 +1,2 @@
+/api/*  https://thorough-victory-production.up.railway.app/api/:splat  200!
+/health  https://thorough-victory-production.up.railway.app/health  200!
