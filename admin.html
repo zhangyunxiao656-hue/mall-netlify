@@ -112,6 +112,7 @@ if(!d.ok){document.getElementById("dashMsg").textContent="加载失败："+(d.de
 dashData=d;var o=d.orders,f=d.forum,fu=d.funnel;
 document.getElementById("dash").innerHTML=
 "<p>注册总数 <b>"+esc2(d.registered_users)+"</b> · 今日 "+d.registered_today+" · 已认证 "+d.verified+" · 待审 "+d.pending_verify+" · 认证率 "+esc2(d.verify_rate_pct)+"%</p>"+
+"<p>最近注册用户（注册IP / 最近登录IP / 历史IP数）：</p>"+(d.recent_users||[]).map(function(u){return "<p>"+esc2(u.email)+" · 注册 "+esc2(u.register_ip||"未记录")+" · 最近 "+esc2(u.last_login_ip||"未记录")+" · 历史 "+(u.ip_count||0)+" 个IP"+((u.ip_history||[]).length?"<br><span class=hint>"+u.ip_history.map(function(h){return esc2(h.at)+" "+esc2(h.kind)+" "+esc2(h.ip||"")}).join("；")+"</span>":"")+"</p>"}).join("")+
 "<p>身份分布："+kv(d.identity_dist)+"</p><p>学校分布："+kv(d.school_dist)+"</p>"+
 "<p>流量总访问(聚合) "+d.traffic.total+"</p>"+
 "<p>论坛：发帖 "+f.posts+" · 回复 "+f.replies+" · 签到 "+f.checkins+" · 资料下载 "+f.resource_downloads+" · 邀请 "+f.invites+" · 大使 "+f.ambassadors+"</p>"+
