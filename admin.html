@@ -2,7 +2,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://thorough-victory-production.up.railway.app https://baoku-order-api.eurobase.dev; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="only dark">
-<title>宝库管理台</title><link rel="icon" href="icon-192.png">
+<title>宝库管理台</title><link rel="icon" href="/icon-192.png">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0a0910;color:#f5efe4;font:15px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
 .wrap{max-width:1080px;margin:0 auto;padding:18px 14px 90px}
@@ -91,9 +91,9 @@ table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:to
 <div class="row"><button id="revLoad" type="button">加载评价</button></div>
 <div id="revs"><p class="hint">点加载评价查看待审与已审。</p></div></section>
 </div>
-<p class="hint"><a href="./" style="color:#e6c887">回商城</a></p>
+<p class="hint"><a href="/" style="color:#e6c887">回商城</a></p>
 </div>
-<script src="config.js">
+<script src="/config.js">
 function esc2(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function kv(o){return Object.keys(o||{}).map(function(k){return esc2(k)+":"+esc2(o[k])}).join(" · ")||"无"}
 var dashData=null;
