@@ -20,12 +20,13 @@
     return raw(url, init2).finally(function(){ clearTimeout(t); });
   }
   function direct(path, init, method, ms){
-    return attempt(MAIN + path, init, ms).then(function(r){
-      if(r.status >= 502 && r.status <= 504) return attempt(BACK + path, init, ms + 6000);
+    /* bk-eurobase-first 2026-12-27: Netlify额度暂停同源代理未上线, 国内直连Railway易重置;
+       先走Eurobase备API(国内可达,health200), 失败/5xx再切Railway主API; POST发码同样兜底 */
+    return attempt(BACK + path, init, ms).then(function(r){
+      if(r.status >= 502 && r.status <= 504) return attempt(MAIN + path, init, ms + 6000);
       return r;
     }).catch(function(e){
-      if(method !== "GET" && method !== "HEAD") throw e;
-      return attempt(BACK + path, init, ms + 6000);
+      return attempt(MAIN + path, init, ms + 6000);
     });
   }
   window.fetch = function(input, init){
