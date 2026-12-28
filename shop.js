@@ -763,7 +763,7 @@ document.getElementById("authGo").onclick=function(){var email=document.getEleme
  fetch(api()+(mode==="login"?"/api/auth/login":"/api/auth/register"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(mode==="reg"?{email:email,password:pass,code:code}:{email:email,password:pass})})
  .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})})
  .then(function(x){if(!x.ok){msg.textContent=(x.d&&x.d.detail)||"没成功，再试哦～";return}
-  localStorage.setItem("bk_token",x.d.token);localStorage.setItem("bk_user",JSON.stringify(x.d.user));mask.classList.remove("open");render()})
+  localStorage.setItem("bk_token",x.d.token);localStorage.setItem("bk_user",JSON.stringify(x.d.user));mask.classList.remove("open");render();if(mode==="reg"){location.href="/me#verify"}})
  .catch(function(){msg.textContent="网络不通，稍后再试哦～"})};
 render()})();
 

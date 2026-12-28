@@ -86,6 +86,18 @@ table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:to
 <label for="pAvatar">上传头像（自动压缩）</label><input id="pAvatar" type="file" accept="image/*,.heic,.heif,.jpg,.jpeg,.png,.gif,.webp,.bmp,.avif">
 <button class="btn" id="saveProfile" type="button">保存资料</button>
 <div class="msg" id="pMsg" role="status"></div></details></section>
+<section class="card" id="verifyCard"><h2 style="margin-top:0">学校认证</h2>
+<p class="muted" id="vStatus">正在确认认证状态并识别当前网络…</p>
+<div id="vForm">
+<label for="vNick">昵称</label><input id="vNick" maxlength="24" placeholder="论坛里显示的名字">
+<label for="vSchool">学校全称</label><input id="vSchool" maxlength="60" list="vSchoolList" placeholder="打简称也行，如清华/北大"><datalist id="vSchoolList"></datalist>
+<button class="btn" id="vQuick" type="button" hidden>校园网一键确认认证</button>
+<label for="vEmail">校园邮箱</label><input id="vEmail" type="email" maxlength="200" placeholder="例如 xiaoming@xx.edu.cn">
+<label for="vCode">验证码</label><input id="vCode" inputmode="numeric" maxlength="8" placeholder="邮箱里的 6 位码">
+<div><button class="btn ghost" id="vSend" type="button">发送验证码</button>
+<button class="btn" id="vConfirm" type="button">验码认证</button></div>
+<p class="muted">没有校园邮箱？<a href="/forum?view=verify">去论坛用学生证审核认证</a>。认证后免费一星期、送5元券。</p>
+</div><div class="msg" id="vMsg" role="status"></div></section>
 <section class="card" id="orders"><h2 style="margin-top:0">我的订单</h2>
 <div class="chips" id="orderChips"></div><div id="orderList"><p class="muted">正在读取订单…</p></div>
 <a class="btn ghost" href="/order">去下单 / 传资料验收</a></section>
@@ -302,5 +314,61 @@ $("logout").onclick=function(){
 })();
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})})}</script>
+<script>
+/* bk-verify-me 2026-12-28: 学校认证上个人首页,注册后直达#verify,自动探针交叉核验 */
+(function(){
+var api=((window.SHOP_CONFIG||{}).API_BASE||"").replace(/\/$/,"");
+function $(id){return document.getElementById(id)}
+function say(t){$("vMsg").textContent=t||""}
+function identity(){try{return JSON.parse(localStorage.getItem("bk_forum_identity")||"null")}catch(e){return null}}
+function saveId(d){try{localStorage.setItem("bk_forum_identity",JSON.stringify(d))}catch(e){}}
+function call(method,path,body,headers){return fetch(api+path,{method:method,headers:Object.assign({"Content-Type":"application/json"},headers||{}),body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,d:d}})})}
+var u=null;try{u=JSON.parse(localStorage.getItem("bk_user")||"null")}catch(e){}
+if(u){$("vNick").value=u.nickname||(u.email||"").split("@")[0]||"";
+ if(/\.edu\.cn$/i.test(u.email||""))$("vEmail").value=u.email;}
+function done(school,nick){$("vStatus").textContent="✓ 已认证："+(school||"")+" · "+(nick||"")+"，免费一星期与5元券按规则到账。";$("vForm").hidden=true}
+var idn=identity();
+if(idn&&idn.token&&idn.school){done(idn.school,idn.nickname)}
+else if(idn&&idn.token){$("vStatus").textContent="当前是访客身份，还没挂学校。填下面完成学校认证："}
+if(api)call("GET","/api/forum/verify/probe").then(function(x){
+ if(!x.ok)return;var d=x.d;
+ if(!(idn&&idn.school))$("vStatus").textContent=d.detail+(d.org?"（当前网络："+d.org+(d.city?" · "+d.city:"")+"）":"");
+ if(d.suggested_school&&d.edu_network)$("vSchool").value=d.suggested_school;
+ $("vQuick").hidden=!(d.next_step==="one_tap");
+}).catch(function(){if(!(idn&&idn.school))$("vStatus").textContent="填学校全称，用校园邮箱验码即可。"});
+var timer=null;
+$("vSchool").addEventListener("input",function(){clearTimeout(timer);var q=this.value.trim();if(!q||!api)return;
+ timer=setTimeout(function(){call("GET","/api/forum/verify/schools?q="+encodeURIComponent(q)).then(function(x){
+  if(!x.ok)return;var dl=$("vSchoolList");dl.innerHTML="";
+  (x.d.schools||[]).forEach(function(n){var o=document.createElement("option");o.value=n;dl.appendChild(o)});}).catch(function(){})},250)});
+$("vQuick").onclick=function(){var nick=$("vNick").value.trim();
+ if(!nick){say("先填昵称。");$("vNick").focus();return}
+ this.disabled=true;say("认证中…");
+ call("POST","/api/forum/verify/quick",{nickname:nick,school:$("vSchool").value.trim()}).then(function(x){
+  $("vQuick").disabled=false;
+  if(x.ok){saveId({token:x.d.verify_token,verify_id:x.d.verify_id,nickname:x.d.nickname,school:x.d.school,status:"approved"});say(x.d.detail);done(x.d.school,x.d.nickname)}
+  else say(x.d.detail||"认证失败")}).catch(function(){$("vQuick").disabled=false;say("网络不通，认证失败。")})};
+$("vSend").onclick=function(){var nick=$("vNick").value.trim(),email=$("vEmail").value.trim();
+ if(!nick||!email){say("填昵称和校园邮箱，学校名自动识别。");return}
+ this.disabled=true;say("发送中…");
+ call("POST","/api/forum/verify/start",{nickname:nick,school:$("vSchool").value.trim(),edu_email:email}).then(function(x){
+  if(x.d.school)$("vSchool").value=x.d.school;
+  say(x.d.detail||(x.ok?"验证码已发送，没到看垃圾箱":"发送失败"));
+  var left=30,btn=$("vSend");btn.textContent=left+"秒后重发";
+  var iv=setInterval(function(){left--;if(left<=0){clearInterval(iv);btn.disabled=false;btn.textContent="发送验证码"}else btn.textContent=left+"秒后重发"},1000);
+ }).catch(function(){$("vSend").disabled=false;say("网络不通，发送失败。")})};
+function deviceHash(){var s=navigator.userAgent+"|"+screen.width+"x"+screen.height+"|"+(navigator.language||"");var h1=0,h2=0;for(var i=0;i<s.length;i++){h1=(h1*31+s.charCodeAt(i))>>>0;h2=(h2*17+s.charCodeAt(i))>>>0}return("00000000"+h1.toString(16)).slice(-8)+("00000000"+h2.toString(16)).slice(-8)}
+$("vConfirm").onclick=function(){var nick=$("vNick").value.trim(),email=$("vEmail").value.trim(),code=$("vCode").value.trim();
+ if(!nick||!email||!code){say("把昵称、校园邮箱、验证码填上。");return}
+ this.disabled=true;say("认证中…");
+ call("POST","/api/forum/verify/confirm",{nickname:nick,school:$("vSchool").value.trim(),edu_email:email,code:code,identity_type:"student_undergrad",device_hash:deviceHash()}).then(function(x){
+  $("vConfirm").disabled=false;
+  if(x.ok){saveId({token:x.d.verify_token,verify_id:x.d.verify_id,nickname:x.d.nickname,school:x.d.school,status:"approved"});say(x.d.detail);done(x.d.school,x.d.nickname)}
+  else say(x.d.detail||"认证失败")}).catch(function(){$("vConfirm").disabled=false;say("网络不通，认证失败。")})};
+$("vCode").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,6);
+ if(this.value.length===6&&$("vEmail").value.trim()&&$("vNick").value.trim())$("vConfirm").click()});
+if(location.hash==="#verify")setTimeout(function(){$("verifyCard").scrollIntoView({behavior:"smooth"})},300);
+})();
+</script>
 </body>
 </html>

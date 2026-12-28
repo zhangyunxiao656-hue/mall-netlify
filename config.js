@@ -20,13 +20,12 @@
     return raw(url, init2).finally(function(){ clearTimeout(t); });
   }
   function direct(path, init, method, ms){
-    /* bk-eurobase-first 2026-12-27: Netlify额度暂停同源代理未上线, 国内直连Railway易重置;
-       先走Eurobase备API(国内可达,health200), 失败/5xx再切Railway主API; POST发码同样兜底 */
-    return attempt(BACK + path, init, ms).then(function(r){
-      if(r.status >= 502 && r.status <= 504) return attempt(MAIN + path, init, ms + 6000);
+    return attempt(MAIN + path, init, ms).then(function(r){
+      if(r.status >= 502 && r.status <= 504) return attempt(BACK + path, init, ms + 6000);
       return r;
     }).catch(function(e){
-      return attempt(MAIN + path, init, ms + 6000);
+      if(method !== "GET" && method !== "HEAD") throw e;
+      return attempt(BACK + path, init, ms + 6000);
     });
   }
   window.fetch = function(input, init){
@@ -37,6 +36,9 @@
     else return raw(input, init);
     var method = ((init && init.method) || "GET").toUpperCase();
     var ms = method === "GET" ? 9000 : 16000;
+    /* bk-ip-direct 2026-12-28: 认证探针/注册登录绕同源代理直连主API看真实IP,
+       经Netlify/Eurobase代理只看到代理出口IP,校园网识别不出;主API失败才切备 */
+    if(path.indexOf("/api/forum/verify/")===0 || path.indexOf("/api/auth/")===0) return direct(path, init, method, ms + 6000);
     if(!ORIGIN) return direct(path, init, method, ms);
     return attempt(ORIGIN + path, init, method === "GET" ? 9000 : 14000).then(function(r){
       if(r.status === 404 || r.status === 405 || r.status === 501 || (r.status >= 502 && r.status <= 504)) return direct(path, init, method, ms);
