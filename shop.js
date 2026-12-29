@@ -122,9 +122,9 @@ var DRAFT_FIELDS=["svc","fmt","audience","scene","tier","quoteAmt","subject","de
 var matItems=[];
 function fmtSize(n){if(n<1024)return n+" B";if(n<1048576)return (n/1024).toFixed(1)+" KB";if(n<1073741824)return (n/1048576).toFixed(2)+" MB";return (n/1073741824).toFixed(2)+" GB"}
 function matBrief(){if(!matItems.length)return "无（未选文件，原件在网页提交）";return matItems.map(function(m,i){return (i+1)+". "+m.name+"（"+fmtSize(m.size)+"）"}).join("；")}
-function renderMats(){var ul=document.getElementById("matList");ul.innerHTML="";matItems.forEach(function(m){var li=document.createElement("li");li.textContent=m.name+" · "+fmtSize(m.size);ul.appendChild(li)});var tot=matItems.reduce(function(a,m){return a+m.size},0);document.getElementById("matMeta").textContent=matItems.length?("共 "+matItems.length+" 个，合计 "+fmtSize(tot)+"。原件下单后在订单里传。"):"未选文件。"}
+function renderMats(){var ul=document.getElementById("matList");if(!ul)return;ul.innerHTML="";matItems.forEach(function(m,i){var li=document.createElement("li");li.className="mat-item";var sp=document.createElement("span");sp.className="mat-name";sp.textContent=m.name+" · "+fmtSize(m.size);var b=document.createElement("button");b.type="button";b.className="mat-del";b.textContent="取消";b.setAttribute("aria-label","取消文件 "+m.name);b.onclick=function(){matItems.splice(i,1);var inp=document.getElementById("matFiles");if(inp)inp.value="";renderMats()};li.appendChild(sp);li.appendChild(b);ul.appendChild(li)});var tot=matItems.reduce(function(a,m){return a+m.size},0);var meta=document.getElementById("matMeta");if(meta)meta.textContent=matItems.length?("共 "+matItems.length+" 个，合计 "+fmtSize(tot)+"。点「取消」可去掉选错的文件；原件下单后在订单里传。"):"未选文件。";var cm=document.getElementById("clearMats");if(cm)cm.hidden=!matItems.length}
 function depositCalc(){if(FREE_WEEK){var q0=document.getElementById("quoteAmt");if(q0)q0.value=0;var out0=document.getElementById("depositOut");if(out0)out0.innerHTML="全部免费一星期：本单 <b>¥0</b>，不用付款，提交后直接制作。";return {quote:0,deposit:0,rest:0}}var s=SERVICES[sel.selectedIndex];var tier=document.getElementById("tier").value;var mult=tier.indexOf("×2")>-1?2:(tier.indexOf("×1.5")>-1?1.5:1);var v=Math.round(s.price*mult*100)/100;var q=document.getElementById("quoteAmt");if(q)q.value=v;var d=Math.round(v*50)/100;var rest=Math.round((v-d)*100)/100;var out=document.getElementById("depositOut");if(out)out.innerHTML="报价 <b>¥"+v.toFixed(2)+"</b>（"+s.name+" ¥"+s.price+s.unit+" × 档位）· 定金 <b>¥"+d.toFixed(2)+"</b> · 尾款 <b>¥"+rest.toFixed(2)+"</b>。提交后本页扫码付。";return {quote:v,deposit:d,rest:rest}}
-function saveDraft(){try{var d={};DRAFT_FIELDS.forEach(function(id){d[id]=document.getElementById(id).value});d._mats=matItems;d._ts=Date.now();localStorage.setItem("baoku-draft2",JSON.stringify(d))}catch(e){}}
+var __draftOff=false;function saveDraft(){if(__draftOff)return;try{var d={};DRAFT_FIELDS.forEach(function(id){d[id]=document.getElementById(id).value});d._mats=[];d._ts=Date.now();localStorage.setItem("baoku-draft2",JSON.stringify(d))}catch(e){}}
 function updProgress(){
   var done=0;
   if(document.getElementById("subject").value.trim())done++;
@@ -139,15 +139,16 @@ function updCount(){document.getElementById("reqCount").textContent=reqEl.value.
 try{
   var draft2=JSON.parse(localStorage.getItem("baoku-draft2")||"null");
   if(draft2&&draft2._ts&&Date.now()-draft2._ts>7*864e5){localStorage.removeItem("baoku-draft2");draft2=null}
-  if(draft2){DRAFT_FIELDS.forEach(function(id){if(draft2[id])document.getElementById(id).value=draft2[id]});if(Array.isArray(draft2._mats))matItems=draft2._mats.filter(function(m){return m&&typeof m.name==="string"&&typeof m.size==="number"});}
+  if(draft2){DRAFT_FIELDS.forEach(function(id){if(draft2[id])document.getElementById(id).value=draft2[id]});matItems=[];}
   else{var draft=localStorage.getItem("baoku-draft");if(draft)reqEl.value=draft;}
 }catch(e){}
-var __draftT=0;function saveDraftSoon(){clearTimeout(__draftT);__draftT=setTimeout(saveDraft,250)}DRAFT_FIELDS.forEach(function(id){document.getElementById(id).addEventListener("input",function(){saveDraftSoon();updProgress()});document.getElementById(id).addEventListener("change",function(){saveDraft();updProgress()})});addEventListener("pagehide",saveDraft);document.addEventListener("visibilitychange",function(){if(document.hidden)saveDraft()});
+var __draftT=0;function saveDraftSoon(){clearTimeout(__draftT);__draftT=setTimeout(saveDraft,250)}DRAFT_FIELDS.forEach(function(id){document.getElementById(id).addEventListener("input",function(){__draftOff=false;saveDraftSoon();updProgress()});document.getElementById(id).addEventListener("change",function(){__draftOff=false;saveDraft();updProgress()})});addEventListener("pagehide",saveDraft);document.addEventListener("visibilitychange",function(){if(document.hidden)saveDraft()});
 reqEl.addEventListener("input",updCount);updCount();
 renderMats();depositCalc();
-document.getElementById("matFiles").addEventListener("change",function(){matItems=Array.prototype.map.call(this.files,function(f){return {name:f.name,size:f.size}});renderMats();saveDraft()});
+document.getElementById("matFiles").addEventListener("change",function(){Array.prototype.forEach.call(this.files,function(f){var dup=matItems.some(function(m){return m.name===f.name&&m.size===f.size});if(!dup)matItems.push({name:f.name,size:f.size})});this.value="";renderMats()});
+var __cm=document.getElementById("clearMats");if(__cm)__cm.addEventListener("click",function(){matItems=[];var inp=document.getElementById("matFiles");if(inp)inp.value="";renderMats()});
 document.getElementById("quoteAmt").addEventListener("input",depositCalc);
-document.getElementById("clearDraft").addEventListener("click",function(){matItems=[];document.getElementById("matFiles").value="";document.getElementById("tier").selectedIndex=0;document.getElementById("quoteAmt").value="";renderMats();depositCalc()});
+document.getElementById("clearDraft").addEventListener("click",function(){__draftOff=true;clearTimeout(__draftT);matItems=[];var inp=document.getElementById("matFiles");if(inp)inp.value="";["subject","deadline","contact","school","scene","req"].forEach(function(id){var el=document.getElementById(id);if(el)el.value=""});document.getElementById("tier").selectedIndex=0;document.getElementById("quoteAmt").value="";try{localStorage.removeItem("baoku-draft");localStorage.removeItem("baoku-draft2")}catch(e){}renderMats();updCount();depositCalc()});
 var dl=document.getElementById("deadline");dl.min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
 var STEPS=[["已下单","提交需求"],["自动报价","起步价×档位"],["本页付款","扫码认单"],["制作中","状态可查"],["预览验收","逐条修改"],["交付核验","逐项检查"],["确认收货","满意收官"]];
 var flow=document.getElementById("flowSteps");
@@ -204,7 +205,7 @@ document.getElementById("orderBtn").onclick=function(){
   .then(function(r){return r.json().catch(function(){return {}}).then(function(d){return {ok:r.ok,d:d}})})
   .then(function(x){
     if(!x.ok||!x.d.order_id){warn("提交失败："+(x.d.detail||"服务暂不可用")+"。未生成订单号，请重试。");return}
-    submitted[key]=x.d.order_id;try{localStorage.setItem("bk_last_order",x.d.order_id);localStorage.setItem("bk_last_contact",contact)}catch(e){}try{localStorage.removeItem("baoku-draft");localStorage.removeItem("baoku-draft2")}catch(e){}
+    submitted[key]=x.d.order_id;try{localStorage.setItem("bk_last_order",x.d.order_id);localStorage.setItem("bk_last_contact",contact)}catch(e){}try{localStorage.removeItem("baoku-draft");localStorage.removeItem("baoku-draft2")}catch(e){}__draftOff=true;clearTimeout(__draftT);matItems=[];var __mi=document.getElementById("matFiles");if(__mi)__mi.value="";renderMats();
     box.style.background="#0e2a1e";box.style.color="#b9f2d4";box.style.borderColor="#12b981";
     var _po=x.d.order||{};var _pay=_po.pay_amount?Number(_po.pay_amount).toFixed(2):dep.deposit.toFixed(2);if(FREE_WEEK||_pay==="0.00"){box.innerHTML="<b>已提交，订单号 "+esc(x.d.order_id)+"</b><br>全部免费一星期，本单 ¥0，不用付款，直接制作。";}else{box.innerHTML="<b>已提交，订单号 "+esc(x.d.order_id)+"</b><br>报价 ¥"+dep.quote.toFixed(2)+"，定金应付 <b>¥"+_pay+"</b>（尾数认单，照抄）。扫码付，备注订单号。"+"<div class='bk-pay-here' id='bkPayHere'></div>";if(window.__bkStartPay)window.__bkStartPay(x.d.order_id,contact,x.d.order);}
   })
@@ -339,9 +340,7 @@ syncSummary();
   else if(t.tagName==="SUMMARY")track("faq_open");
   else if((t.getAttribute("href")||"").indexOf("#order")===0)track("order_click");});
  window.addEventListener("hashchange",function(){if(location.hash.indexOf("#order")===0)track("order_view")});
- var cd=document.getElementById("clearDraft");if(cd)cd.onclick=function(){try{localStorage.removeItem("baoku-draft");localStorage.removeItem("baoku-draft2")}catch(e){}
-  ["subject","deadline","contact","school","scene","req"].forEach(function(id){var el=document.getElementById(id);if(el){el.value="";el.dispatchEvent(new Event("input"))}});try{localStorage.removeItem("baoku-draft");localStorage.removeItem("baoku-draft2")}catch(e){}
-  var res=document.getElementById("result");if(res)res.style.display="none";track("draft_clear")};
+ var cd=document.getElementById("clearDraft");if(cd)cd.addEventListener("click",function(){var res=document.getElementById("result");if(res)res.style.display="none";track("draft_clear")});
 }catch(e){}})();
 
 ;
@@ -844,12 +843,18 @@ function renderOrder(o,files,box){
     b.textContent=({delivery:"交付文件",preview:"预览文件",material:"资料文件"}[f.kind]||"文件")+"："+f.name;
     b.onclick=function(){download(f.file_id,f.name,o.order_id)};links.appendChild(b);});
   var _up=div.querySelector(".upMat");if(_up)_up.onchange=function(){
-    var file=this.files[0];if(!file)return;msg.textContent="上传中…";
-    fileToB64(file).then(function(b64){
-      return call("POST","/api/orders/"+encodeURIComponent(o.order_id)+"/files",
-        {kind:"material",name:file.name,mime:file.type,data_base64:b64,contact:contactOf()});
-    }).then(function(x){msg.textContent=x.ok?"资料已传。":(x.d.detail||"上传失败")})
-      .catch(function(e){msg.textContent=e.message||"上传失败"});};
+    var file=this.files[0];this.value="";if(!file)return;
+    msg.innerHTML="";var _t=document.createElement("span");_t.textContent="已选："+file.name+"（"+Math.max(1,Math.round(file.size/1024))+" KB），还没上传。";
+    var _ok=document.createElement("button");_ok.type="button";_ok.className="btn btn-p mat-up-ok";_ok.textContent="确认上传";
+    var _no=document.createElement("button");_no.type="button";_no.className="btn btn-s mat-up-no";_no.textContent="取消";
+    _no.onclick=function(){msg.textContent="已取消，未上传。"};
+    _ok.onclick=function(){_ok.disabled=true;_no.disabled=true;msg.textContent="上传中…";
+      fileToB64(file).then(function(b64){
+        return call("POST","/api/orders/"+encodeURIComponent(o.order_id)+"/files",
+          {kind:"material",name:file.name,mime:file.type,data_base64:b64,contact:contactOf()});
+      }).then(function(x){msg.textContent=x.ok?"资料已传。":(x.d.detail||"上传失败，可重新选择")})
+        .catch(function(e){msg.textContent=e.message||"上传失败，可重新选择"});};
+    msg.appendChild(_t);msg.appendChild(_ok);msg.appendChild(_no);};
   div.querySelectorAll("[data-act]").forEach(function(b){b.onclick=function(){
     var act=b.getAttribute("data-act");
     if(act==="review"){

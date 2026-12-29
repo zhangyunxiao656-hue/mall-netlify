@@ -456,6 +456,13 @@ footer{padding:68px 24px 52px;font-size:14px;line-height:2.05;letter-spacing:.08
 .gapfill-box .hint{margin:0}
 .mat-list{margin:10px 0 0;padding-left:20px;font-size:14px;line-height:1.8;word-break:break-all}
 .mat-list:empty{display:none}
+
+.mat-list{padding-left:0;list-style:none}
+.mat-item{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid rgba(230,200,135,.14)}
+.mat-name{flex:1;min-width:0;word-break:break-all}
+.mat-del{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,150,130,.55);background:rgba(255,120,100,.10);color:#ffb4a2;font-weight:700;cursor:pointer}
+#clearMats{min-height:44px;margin-left:8px}
+.mat-up-ok,.mat-up-no{min-height:44px;margin:8px 8px 0 0}
 .deposit-out{margin-top:10px;font-size:15px;line-height:1.8;font-variant-numeric:tabular-nums}
 .deposit-out b{color:var(--gold)}
 .brief-box{white-space:pre-wrap;word-break:break-word;text-align:left;font-size:13.5px;line-height:1.75;margin-top:10px;padding:14px;border:1px solid var(--hair);border-radius:var(--r-sm);background:rgba(0,0,0,.18)}
