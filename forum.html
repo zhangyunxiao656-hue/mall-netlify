@@ -500,7 +500,6 @@ nav a{font-size:13.5px!important;min-height:42px!important;white-space:nowrap}
 <details class="fold"><summary>本周活动</summary><div class="fold-body"><div id="activityList"><span class="mut">加载中…</span></div></div></details>
 <details class="fold"><summary>今日十大</summary><div class="fold-body"><div id="top10List"><span class="mut">加载中…</span></div></div></details>
 <details class="fold"><summary>热帖榜</summary><div class="fold-body"><div id="hotList"><span class="mut">加载中…</span></div></div></details>
-<details class="fold"><summary>版规</summary><div class="fold-body"><p class="mut" style="margin:0">禁广告、代考、刷单；违规可举报。</p></div></details>
 </aside></div>
 </section>
 
@@ -638,16 +637,12 @@ nav a{font-size:13.5px!important;min-height:42px!important;white-space:nowrap}
 <option value="freshman">准新生（录取通知书）</option><option value="teacher">教师</option>
 <option value="staff">教职工</option><option value="alumni">校友</option><option value="parent">家长</option>
 <option value="highschool">高中/中职生</option><option value="merchant">商家/机构</option>
-<option value="visitor">社会访客（不用审核）</option></select>
 <button class="btn sm ghost" id="vVisitor" type="button" style="margin-top:8px">访客直接进</button></div>
 <div class="step"><b>先填学校</b><p class="mut" id="vProbe">填学校全称，校园邮箱验码；识别到校园网可一键确认。</p><button class="btn sm" id="vQuick" type="button" hidden>一键确认认证</button></div>
-<div class="step"><b>校园邮箱</b><p class="mut">教育邮箱收验证码；邮箱域名、校园网、自填三路核对，不符纠正或拒绝。</p></div>
-<div class="step"><b>凭证审核</b><p class="mut">无校园邮箱/校园网也可认证：传学生证等任一证明，人工审核。证件号、人脸可打码；审后删图。</p></div>
 </div>
 <p class="msg" id="vStatus" role="status"></p>
 <div class="pills" id="vMethodPills">
 <button class="pill" data-method="edu" aria-selected="true" type="button">校园邮箱验证码</button>
-<button class="pill" data-method="card" aria-selected="false" type="button">凭证人工审核</button>
 </div>
 <div id="vEdu">
 <div class="row"><div><label for="vNick1">昵称</label><input id="vNick1" maxlength="24" placeholder="论坛里显示的名字"></div>
@@ -664,9 +659,7 @@ nav a{font-size:13.5px!important;min-height:42px!important;white-space:nowrap}
 <label for="vProofType">凭证类型（按身份选）</label><select id="vProofType"><option>学生证</option><option>校园卡</option><option>录取通知书</option><option>在读证明</option><option>学籍证明截图</option><option>教务或一卡通截图</option><option>图书馆证</option><option>教职工工牌</option><option>在职证明</option><option>毕业证</option><option>学位证</option><option>营业执照</option></select>
 <label for="vProofFile">凭证图片（自动压缩去定位；证件号/人脸可打码）</label><input id="vProofFile" type="file" accept="image/png,image/jpeg,image/webp">
 <p class="msg" id="vProofMsg" role="status"></p>
-<label for="vSponsor">同校担保人ID（可选，仅供审核）</label><input id="vSponsor" maxlength="60" placeholder="可选，不填也能审核">
 <label for="vNote">补充说明（可选）</label><input id="vNote" maxlength="300" placeholder="例如 2024级计算机学院">
-<button class="btn sm" id="vApply" type="button" style="margin-top:14px">提交凭证审核</button>
 </div>
 <p class="msg" id="vMsg" role="status"></p>
 </section>
@@ -690,7 +683,6 @@ document.getElementById('ambMe').onclick=function(){
   if(!v.ok){p.textContent=v.d.detail||'先认证';return}
   var e=v.d.earnings||{};
   p.innerHTML='<p>大使：'+(v.d.ambassador?'是':'否')+'｜徽章 '+esc(v.d.badge||'')+
-   '<br>邀请链接 '+(v.d.invite_link||'审核通过后开通')+
    '<br>积分 累计'+(e.total_points||0)+'分 待确认'+(e.pending_points||0)+' 可用'+(e.available_points||0)+
    '<br>'+esc(e.rule||'')+'</p>'+
    (v.d.materials?'<p>邀请文字（可复制）：'+esc(v.d.materials.script)+'</p>':'');});};
@@ -821,18 +813,15 @@ function msgBody(text,comp){var b={text:text.trim()};
  return b}
 function needVerify(msgEl){
  if(verified())return false;
- msgEl.textContent=identity&&identity.status==='pending'?'学校认证审核中，通过后才能发。':'先完成学校认证才能发，点上面「学校认证」。';
  msgEl.className='msg err';switchView('verify');return true;
 }
 /* ---------- identity / verification ---------- */
 function renderIdentity(){
  var t=$('idText');
  if(verified())t.innerHTML='<b>'+esc(identity.nickname)+'</b> <span class="badge">✓ '+esc(identity.school)+'</span> <span class="mut">已认证，发帖自动挂校名</span>';
- else if(identity&&identity.status==='pending')t.innerHTML='<b>'+esc(identity.nickname)+'</b> <span class="mut">学校认证审核中（'+esc(identity.school)+'），通过后才能发帖</span>';
  else if(identity&&identity.status==='rejected')t.innerHTML='<span class="mut">学校认证未通过，请重新提交。</span>';
  else t.innerHTML='<b>还没认证学校</b> <span class="mut">认证后可发帖</span>';
  $('vStatus').textContent=verified()?('当前身份：'+identity.nickname+' · '+identity.school+'（已认证）')
-  :identity&&identity.status==='pending'?'当前状态：审核中，通过后这里自动更新。':'';
  $('vStatus').className='msg';
 }
 function refreshIdentity(){
@@ -863,7 +852,6 @@ $('vQuick').onclick=function(){var nick=$('vNick1').value.trim()||$('vNick2').va
  this.disabled=true;vSay('认证中…');
  api('POST','/api/forum/verify/quick',{nickname:nick,school:($('vSchool1').value.trim()||$('vSchool2').value.trim())}).then(function(v){$('vQuick').disabled=false;
   if(v.ok){saveIdentity({token:v.d.verify_token,verify_id:v.d.verify_id,nickname:v.d.nickname,school:v.d.school,status:'approved'});vSay(v.d.detail);loadPosts();loadSchools()}
-  else vSay(v.d.detail||'一键认证没通过，填校园邮箱验码。',1);
  }).catch(function(){$('vQuick').disabled=false;vSay('网络不通，认证失败。',1)});};
 function vSay(t,err){$('vMsg').textContent=t;$('vMsg').className='msg'+(err?' err':'')}
 $('vSendCode').onclick=function(){
@@ -919,7 +907,6 @@ $('vApply').onclick=function(){
   proof_type:$('vProofType').value,proof_image:proofData,proof_phash:proofPhash,device_hash:deviceHash(),identity_type:$('vIdentity').value,sponsor_ids:$('vSponsor').value.split(/[,，\s]+/).filter(Boolean)}).then(function(v){
   $('vApply').disabled=false;
   if(v.ok){saveIdentity({token:v.d.verify_token,verify_id:v.d.verify_id,nickname:v.d.nickname,school:v.d.school,status:'pending'});
-   vSay(v.d.detail+' 审核通过后刷新本页即可发帖。');}
   else vSay(v.d.detail||'提交失败',1);
  }).catch(function(){$('vApply').disabled=false;vSay('网络不通，提交失败。',1)});};
 
@@ -1056,7 +1043,6 @@ function openThread(id,scroll){
    e.preventDefault();openDm(a.dataset.dm,a.dataset.nick)}});
   function act(kind,targetId,el){
    if(!verified()){switchView('verify');return}
-   var body=kind==='report'?{reason:prompt('举报原因：广告 / 违规 / 冒充学校 / 其他','违规内容')||''}:{};
    if(kind==='report'&&!body.reason)return;
    api('POST','/api/forum/posts/'+encodeURIComponent(targetId)+'/'+kind,body).then(function(r){
     if(!r.ok){alert(r.d.detail||'操作没成功');return}
@@ -1336,7 +1322,6 @@ function relBtn(u){
  if(u.relation==='self')return '<span class="mut">这是我</span>';
  if(u.relation==='friend')return '<span class="rel-friend">✓ 已是好友</span> <button class="btn sm" data-dm-open="'+esc(u.user_id)+'" data-nick="'+esc(u.nickname)+'" type="button">私聊</button>';
  if(u.relation==='outgoing')return '<span class="rel-pending">申请已发送</span>';
- if(u.relation==='incoming')return '<button class="btn sm" data-respond="accept" data-from="'+esc(u.user_id)+'" type="button">通过申请</button> <button class="btn ghost sm" data-respond="reject" data-from="'+esc(u.user_id)+'" type="button">拒绝</button>';
  if(u.relation==='blocked')return '<button class="btn ghost sm" data-block="'+esc(u.user_id)+'" type="button">解除拉黑</button>';
  return '<button class="btn sm" data-addfriend="'+esc(u.user_id)+'" data-nick="'+esc(u.nickname)+'" type="button">＋ 加好友</button>';
 }
@@ -1396,7 +1381,6 @@ function loadFriends(){
    :'<p class="mut">还没有好友，去「发现同学」加第一个同校好友。</p>';
   $('incomingList').innerHTML=v.d.incoming.length?v.d.incoming.map(function(u){
    return personRow(u,'<button class="btn sm" data-respond="accept" data-from="'+esc(u.user_id)+'" type="button">通过</button>'+
-    '<button class="btn ghost sm" data-respond="reject" data-from="'+esc(u.user_id)+'" type="button">拒绝</button>')}).join('')
    :'<p class="mut">暂无收到的好友申请。</p>';
   $('outgoingList').innerHTML=v.d.outgoing.length?v.d.outgoing.map(function(u){
    return personRow(u,'<span class="rel-pending">等待通过</span> <button class="btn ghost sm" data-remove-friend="'+esc(u.user_id)+'" type="button">撤回</button>')}).join('')
@@ -1499,7 +1483,6 @@ document.addEventListener('click',function(e){
   api('POST','/api/forum/follow',{user_id:t.dataset.followUser}).then(function(v){
    if(!v.ok)alert(v.d.detail||'操作失败');refreshSocial();});
  }else if(t.dataset.block){
-  if(!confirm('拉黑后对方不能再加你好友或私聊你，确定？'))return;
   api('POST','/api/forum/friends/block',{user_id:t.dataset.block}).then(function(v){
    alert(v.d.detail||(v.ok?'已处理':'操作失败'));refreshSocial();});
  }else if(t.dataset.momentLike){
