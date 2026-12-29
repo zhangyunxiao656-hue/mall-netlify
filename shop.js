@@ -826,7 +826,7 @@ function renderOrder(o,files,box){
       +"<button class='btn btn-p' type='button' data-act='accept'>确认验收</button>"
       +"<button class='btn btn-s' type='button' data-act='revise'>提修改</button></div>";
   }else if(st==="accepted"){
-    html+="<p class='hint'>已验收，付尾款后在此解锁下载。</p>";
+    html+="<p class='hint'>"+(o.free_week||o.pay_status==="free_week"||Number(o.pay_amount)===0?"已验收，免费单直接点交付文件下载。":"已验收，付尾款后在此解锁下载。")+"</p>";
   }else if(["balance_paid","unlocked","delivered"].indexOf(st)>-1){
     html+="<p class='hint'>交付文件在上面，点开下载。</p>"
       +"<details class='bk-eval-fold'><summary>评价这一单（选填）</summary><div class='pay-row'>"
