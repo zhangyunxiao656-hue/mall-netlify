@@ -1,3 +1,7 @@
+/* free-week-all-v1 2026-12-29 ZYX定: 商城全部免费一星期至2027-01-05 */
+var FREE_WEEK_END=Date.parse("2027-01-05T08:32:53+08:00");
+var FREE_WEEK=Date.now()<FREE_WEEK_END;
+if(FREE_WEEK){document.addEventListener("DOMContentLoaded",function(){var b=document.createElement("div");b.id="bkFreeWeek";b.style.cssText="position:sticky;top:0;z-index:999;background:#16a34a;color:#fff;text-align:center;padding:10px 12px;font-weight:700;font-size:15px";b.textContent="商城全部免费一星期 · 全部服务和资料库全免费 · 不用认证不用付款 · 至1月5日";document.body.prepend(b);});}
 /* netopt-20261226 弱网/省流量检测 */
 (function(){try{var c=navigator.connection||{};if(c.saveData||/(^|-)2g$/.test(c.effectiveType||''))document.documentElement.classList.add('bk-slow-net');}catch(e){}})();
 /* perf-stability-20261226: API 请求超时，避免弱网无限转圈；幂等键防重复下单 */
@@ -82,7 +86,7 @@ function render(cat){
     var tags=s.tags.map(function(t){return "<span>"+t+"</span>"}).join("");
     d.innerHTML="<div class='top'><div class='icon' style='background:"+s.bg+"'>"+s.icon+"</div>"+(s.hot?"<span class='hot'>主推</span>":"")+"</div>"+
       "<h3>"+s.name+"</h3><p class='desc'>"+s.desc+"</p><div class='meta'>"+tags+"</div>"+
-      "<div class='price-row'><div class='price'>¥"+s.price+" <small>"+s.unit+"</small></div></div>";
+      "<div class='price-row'><div class='price'>"+(FREE_WEEK?"免费 <small>原¥"+s.price+s.unit+"</small>":"¥"+s.price+" <small>"+s.unit+"</small>")+"</div></div>";
     var b=document.createElement("button");b.className="buy";b.textContent=s.auto?"立即购买":"下单";b.setAttribute("aria-label","下单"+s.name);
     b.onclick=function(ev){ev.stopPropagation();goOrder(i)};
     d.setAttribute("role","button");d.setAttribute("tabindex","0");d.setAttribute("aria-label","查看详情"+s.name+"，¥"+s.price+s.unit);
@@ -108,7 +112,7 @@ CATS.forEach(function(c,i){
   filters.appendChild(b);
 });
 
-SERVICES.forEach(function(s){var o=document.createElement("option");o.textContent=s.name+"（¥"+s.price+s.unit+"）";sel.appendChild(o)});
+SERVICES.forEach(function(s){var o=document.createElement("option");o.textContent=s.name+(FREE_WEEK?"（免费，原¥"+s.price+s.unit+"）":"（¥"+s.price+s.unit+"）");sel.appendChild(o)});
 render("全部");
 var __searchT=0;document.getElementById("search").addEventListener("input",function(){clearTimeout(__searchT);__searchT=setTimeout(function(){render(curCat)},80)});
 document.getElementById("sortSel").addEventListener("change",function(){curSort=this.value;render(curCat)});
@@ -119,7 +123,7 @@ var matItems=[];
 function fmtSize(n){if(n<1024)return n+" B";if(n<1048576)return (n/1024).toFixed(1)+" KB";if(n<1073741824)return (n/1048576).toFixed(2)+" MB";return (n/1073741824).toFixed(2)+" GB"}
 function matBrief(){if(!matItems.length)return "无（未选文件，原件在网页提交）";return matItems.map(function(m,i){return (i+1)+". "+m.name+"（"+fmtSize(m.size)+"）"}).join("；")}
 function renderMats(){var ul=document.getElementById("matList");ul.innerHTML="";matItems.forEach(function(m){var li=document.createElement("li");li.textContent=m.name+" · "+fmtSize(m.size);ul.appendChild(li)});var tot=matItems.reduce(function(a,m){return a+m.size},0);document.getElementById("matMeta").textContent=matItems.length?("共 "+matItems.length+" 个，合计 "+fmtSize(tot)+"。原件下单后在订单里传。"):"未选文件。"}
-function depositCalc(){var s=SERVICES[sel.selectedIndex];var tier=document.getElementById("tier").value;var mult=tier.indexOf("×2")>-1?2:(tier.indexOf("×1.5")>-1?1.5:1);var v=Math.round(s.price*mult*100)/100;var q=document.getElementById("quoteAmt");if(q)q.value=v;var d=Math.round(v*50)/100;var rest=Math.round((v-d)*100)/100;var out=document.getElementById("depositOut");if(out)out.innerHTML="报价 <b>¥"+v.toFixed(2)+"</b>（"+s.name+" ¥"+s.price+s.unit+" × 档位）· 定金 <b>¥"+d.toFixed(2)+"</b> · 尾款 <b>¥"+rest.toFixed(2)+"</b>。提交后本页扫码付。";return {quote:v,deposit:d,rest:rest}}
+function depositCalc(){if(FREE_WEEK){var q0=document.getElementById("quoteAmt");if(q0)q0.value=0;var out0=document.getElementById("depositOut");if(out0)out0.innerHTML="全部免费一星期：本单 <b>¥0</b>，不用付款，提交后直接制作。";return {quote:0,deposit:0,rest:0}}var s=SERVICES[sel.selectedIndex];var tier=document.getElementById("tier").value;var mult=tier.indexOf("×2")>-1?2:(tier.indexOf("×1.5")>-1?1.5:1);var v=Math.round(s.price*mult*100)/100;var q=document.getElementById("quoteAmt");if(q)q.value=v;var d=Math.round(v*50)/100;var rest=Math.round((v-d)*100)/100;var out=document.getElementById("depositOut");if(out)out.innerHTML="报价 <b>¥"+v.toFixed(2)+"</b>（"+s.name+" ¥"+s.price+s.unit+" × 档位）· 定金 <b>¥"+d.toFixed(2)+"</b> · 尾款 <b>¥"+rest.toFixed(2)+"</b>。提交后本页扫码付。";return {quote:v,deposit:d,rest:rest}}
 function saveDraft(){try{var d={};DRAFT_FIELDS.forEach(function(id){d[id]=document.getElementById(id).value});d._mats=matItems;d._ts=Date.now();localStorage.setItem("baoku-draft2",JSON.stringify(d))}catch(e){}}
 function updProgress(){
   var done=0;
@@ -202,7 +206,7 @@ document.getElementById("orderBtn").onclick=function(){
     if(!x.ok||!x.d.order_id){warn("提交失败："+(x.d.detail||"服务暂不可用")+"。未生成订单号，请重试。");return}
     submitted[key]=x.d.order_id;try{localStorage.setItem("bk_last_order",x.d.order_id);localStorage.setItem("bk_last_contact",contact)}catch(e){}try{localStorage.removeItem("baoku-draft");localStorage.removeItem("baoku-draft2")}catch(e){}
     box.style.background="#0e2a1e";box.style.color="#b9f2d4";box.style.borderColor="#12b981";
-    var _po=x.d.order||{};var _pay=_po.pay_amount?Number(_po.pay_amount).toFixed(2):dep.deposit.toFixed(2);box.innerHTML="<b>已提交，订单号 "+esc(x.d.order_id)+"</b><br>报价 ¥"+dep.quote.toFixed(2)+"，定金应付 <b>¥"+_pay+"</b>（尾数认单，照抄）。扫码付，备注订单号。"+"<div class='bk-pay-here' id='bkPayHere'></div>";if(window.__bkStartPay)window.__bkStartPay(x.d.order_id,contact,x.d.order);
+    var _po=x.d.order||{};var _pay=_po.pay_amount?Number(_po.pay_amount).toFixed(2):dep.deposit.toFixed(2);if(FREE_WEEK||_pay==="0.00"){box.innerHTML="<b>已提交，订单号 "+esc(x.d.order_id)+"</b><br>全部免费一星期，本单 ¥0，不用付款，直接制作。";}else{box.innerHTML="<b>已提交，订单号 "+esc(x.d.order_id)+"</b><br>报价 ¥"+dep.quote.toFixed(2)+"，定金应付 <b>¥"+_pay+"</b>（尾数认单，照抄）。扫码付，备注订单号。"+"<div class='bk-pay-here' id='bkPayHere'></div>";if(window.__bkStartPay)window.__bkStartPay(x.d.order_id,contact,x.d.order);}
   })
   .catch(function(){warn("网络不通，未提交。请重试。")})
   .finally(function(){btn.disabled=false;btn.removeAttribute("aria-busy");btn.textContent="提交并付款"});
