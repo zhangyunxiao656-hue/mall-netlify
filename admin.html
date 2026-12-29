@@ -121,7 +121,8 @@ document.getElementById("dash").innerHTML=
 "<p>转化率%："+kv(fu.rates_pct)+"</p>"+
 "<p>异常：待审 "+d.alerts.pending_verify+" · 举报 "+d.alerts.reports+" · 投诉 "+d.alerts.complaints+" · 冻结 "+d.alerts.frozen+" · 登录失败账号 "+d.alerts.login_fail_accounts+"</p>"+
 "<p class=hint>"+esc2(d.note)+"</p>";
-drawChart()}).catch(function(e){document.getElementById("dashMsg").textContent="加载失败"})});
+drawChart()}).catch(function(e){document.getElementById("dashMsg").textContent="加载失败："+e.message})});
+if(token||sessTok())document.getElementById("dashLoad").click();
 </script>
 <script>
 var API=(window.SHOP_CONFIG&&SHOP_CONFIG.API_BASE||"").replace(/\/$/,"");
