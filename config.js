@@ -1,7 +1,7 @@
 /* bk-api-proxy 2026-12-27: 国内直连 Railway 易被重置, cn/Netlify/正式域先走同源代理(_redirects), 失败自动重试直连 */
 (function(){
-  var MAIN = "https://thorough-victory-production.up.railway.app";
-  var BACK = "https://baoku-order-api.eurobase.dev";
+  var BACK = "https://thorough-victory-production.up.railway.app";
+  var MAIN = "https://baoku-order-api.eurobase.dev";
   var host = (window.location && location.hostname) || "";
   var sameOrigin = host === "cn.baoku.cc.cd" || host === "baoku.cc.cd" || host === "www.baoku.cc.cd" || /\.netlify\.app$/.test(host);
   var ORIGIN = sameOrigin ? location.origin : "";
