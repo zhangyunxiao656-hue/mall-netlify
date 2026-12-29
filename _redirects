@@ -1,2 +1,2 @@
-/api/*  https://thorough-victory-production.up.railway.app/api/:splat  200!
-/health  https://thorough-victory-production.up.railway.app/health  200!
+/api/*  https://baoku-order-api.eurobase.dev/api/:splat  200!
+/health  https://baoku-order-api.eurobase.dev/health  200!
