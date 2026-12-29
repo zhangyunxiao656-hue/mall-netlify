@@ -96,7 +96,7 @@ table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:to
 <label for="vCode">验证码</label><input id="vCode" inputmode="numeric" maxlength="8" placeholder="邮箱里的 6 位码">
 <div><button class="btn ghost" id="vSend" type="button">发送验证码</button>
 <button class="btn" id="vConfirm" type="button">验码认证</button></div>
-<p class="muted">没有校园邮箱？<a href="/forum?view=verify">去论坛用学生证审核认证</a>。认证后免费一星期、送5元券。</p>
+<p class="muted">没有校园邮箱？<a href="/forum?view=verify">去论坛用学生证审核认证</a>。全部免费一星期不用认证不用付款（至1月5日）；学校认证自愿，认证后送5元券、发帖挂校名。</p>
 </div><div class="msg" id="vMsg" role="status"></div></section>
 <section class="card" id="orders"><h2 style="margin-top:0">我的订单</h2>
 <div class="chips" id="orderChips"></div><div id="orderList"><p class="muted">正在读取订单…</p></div>
@@ -326,7 +326,7 @@ function call(method,path,body,headers){return fetch(api+path,{method:method,hea
 var u=null;try{u=JSON.parse(localStorage.getItem("bk_user")||"null")}catch(e){}
 if(u){$("vNick").value=u.nickname||(u.email||"").split("@")[0]||"";
  if(/\.edu\.cn$/i.test(u.email||""))$("vEmail").value=u.email;}
-function done(school,nick){$("vStatus").textContent="✓ 已认证："+(school||"")+" · "+(nick||"")+"，免费一星期与5元券按规则到账。";$("vForm").hidden=true}
+function done(school,nick){$("vStatus").textContent="✓ 已认证："+(school||"")+" · "+(nick||"")+"。全部免费一星期不用认证不用付款，5元券按规则到账。";$("vForm").hidden=true}
 var idn=identity();
 if(idn&&idn.token&&idn.school){done(idn.school,idn.nickname)}
 else if(idn&&idn.token){$("vStatus").textContent="当前是访客身份，还没挂学校。填下面完成学校认证："}
@@ -370,5 +370,5 @@ $("vCode").addEventListener("input",function(){this.value=this.value.replace(/\D
 if(location.hash==="#verify")setTimeout(function(){$("verifyCard").scrollIntoView({behavior:"smooth"})},300);
 })();
 </script>
-</body>
+<script>/* free-week-banner-a */(function(){if(Date.now()<Date.parse("2027-01-05T08:32:53+08:00")){var b=document.createElement("div");b.id="freeWeekBanner";b.style.cssText="position:sticky;top:0;z-index:999;background:#16a34a;color:#fff;text-align:center;padding:10px 12px;font-weight:700;font-size:15px";b.textContent="商城全部免费一星期 · 全部服务和资料库全免费 · 不用认证不用付款 · 至1月5日";document.body.prepend(b);}})();</script></body>
 </html>

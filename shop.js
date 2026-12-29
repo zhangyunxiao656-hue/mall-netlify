@@ -89,7 +89,7 @@ function render(cat){
       "<div class='price-row'><div class='price'>"+(FREE_WEEK?"免费 <small>原¥"+s.price+s.unit+"</small>":"¥"+s.price+" <small>"+s.unit+"</small>")+"</div></div>";
     var b=document.createElement("button");b.className="buy";b.textContent=s.auto?"立即购买":"下单";b.setAttribute("aria-label","下单"+s.name);
     b.onclick=function(ev){ev.stopPropagation();goOrder(i)};
-    d.setAttribute("role","button");d.setAttribute("tabindex","0");d.setAttribute("aria-label","查看详情"+s.name+"，¥"+s.price+s.unit);
+    d.setAttribute("role","button");d.setAttribute("tabindex","0");d.setAttribute("aria-label","查看详情"+s.name+"，"+(FREE_WEEK?"全部免费一星期":"¥"+s.price+s.unit));
     d.onclick=function(){location.href=DETAIL_PAGES[i]};
     d.onkeydown=function(ev){if(ev.target!==d)return;if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();location.href=DETAIL_PAGES[i]}};
     d.querySelector(".price-row").appendChild(b);
@@ -173,7 +173,7 @@ document.getElementById("orderBtn").onclick=function(){
   var tier=document.getElementById("tier").value;
   var dep=depositCalc();
   var audVal=document.getElementById("audience").value,sceneVal=document.getElementById("scene").value.trim();
-  var brief="提交简报\n身份/场景："+audVal+(sceneVal?"（"+sceneVal+"）":"")+"\n服务："+s.name+"（¥"+s.price+s.unit+"，起步价待确认）\n档位："+tier+"\n交付格式："+fmt+"\n科目/主题："+subject+"\n截止时间："+(document.getElementById("deadline").value||"未填")+"\n联系方式："+contact+"\n需求："+req+"\n资料清单："+matBrief()+(dep?("\n定金试算：报价 ¥"+dep.quote.toFixed(2)+"，50% 定金 ¥"+dep.deposit.toFixed(2)+"，尾款 ¥"+dep.rest.toFixed(2)+"（以报价单为准）"):"")+"\n原件在网页提交，并备注订单号。";
+  var brief="提交简报\n身份/场景："+audVal+(sceneVal?"（"+sceneVal+"）":"")+"\n服务："+s.name+"（"+(FREE_WEEK?"全部免费一星期，本单¥0不用付款":"¥"+s.price+s.unit+"，起步价待确认")+"）\n档位："+tier+"\n交付格式："+fmt+"\n科目/主题："+subject+"\n截止时间："+(document.getElementById("deadline").value||"未填")+"\n联系方式："+contact+"\n需求："+req+"\n资料清单："+matBrief()+(dep?("\n定金试算：报价 ¥"+dep.quote.toFixed(2)+"，50% 定金 ¥"+dep.deposit.toFixed(2)+"，尾款 ¥"+dep.rest.toFixed(2)+"（以报价单为准）"):"")+"\n原件在网页提交，并备注订单号。";
   var box=document.getElementById("result");box.style.display="block";
   var __bt=req.toLowerCase().replace(/\s/g,""),__banned=["代写","代考","降重","降ai","刷粉","刷单","伪造","破解账号","绕过验证码"];
   for(var __bi=0;__bi<__banned.length;__bi++){if(__bt.indexOf(__banned[__bi])>-1){box.style.background="#2a1f0d";box.style.color="#ffe1a8";box.style.borderColor="#ffb020";box.textContent="这类不接：代写、代考、降重、刷量、伪造、破解。可改排版、润色、改稿、讲解。";document.getElementById("req").focus();return}}
@@ -646,7 +646,7 @@ document.querySelectorAll("[data-bundle]").forEach(function(a){a.addEventListene
 function copy(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t);if(window.__island)window.__island(msg)}
 var cw=document.getElementById("copyWechat");if(cw&&cw.tagName==="BUTTON")cw.onclick=function(){location.href="chat"};
 function tog(id,cls,key){var b=document.getElementById(id);if(!b)return;if(localStorage.getItem(key)==="1"){document.documentElement.classList.add(cls);b.setAttribute("aria-pressed","true")}b.onclick=function(){var on=document.documentElement.classList.toggle(cls);b.setAttribute("aria-pressed",on);try{localStorage.setItem(key,on?"1":"0")}catch(e){}}}
-var ex=document.getElementById("exportBrief");if(ex)ex.onclick=function(){var ids=[["svc","服务"],["fmt","交付格式"],["audience","身份"],["scene","场景"],["tier","档位"],["subject","科目主题"],["deadline","截止时间"],["contact","联系方式"],["school","学校"],["req","需求说明"]];ids.forEach(function(p){var e=document.getElementById(p[0]);if(e)lines.push(p[1]+"："+(p[0]==="svc"?(e.options[e.selectedIndex]||{}).text||e.value:e.value))});var b=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="baoku-brief.txt";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)};
+var ex=document.getElementById("exportBrief");if(ex)ex.onclick=function(){var ids=[["svc","服务"],["fmt","交付格式"],["audience","身份"],["scene","场景"],["tier","档位"],["subject","科目主题"],["deadline","截止时间"],["contact","联系方式"],["school","学校"],["req","需求说明"]];ids.forEach(function(p){var e=document.getElementById(p[0]);if(e)lines.push(p[1]+"："+(p[0]==="svc"?(e.options[e.selectedIndex]||{}).text||e.value:e.value))});var b=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="需求提纲.txt";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)};
 }catch(e){}})();
 
 ;
@@ -680,7 +680,7 @@ var fab=document.getElementById("xmFab"),panel=document.getElementById("xmPanel"
 if(!panel||!msgs||!input||!chips){window.__xiaomo={open:function(){location.href="chat"}};return}
 var greeted=false;
 function add(text,me){var d=document.createElement("div");d.className="xm-msg "+(me?"me":"bot");d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;try{var h=JSON.parse(localStorage.getItem("xmChat")||"[]");h.push({t:text,me:!!me,at:Date.now()});localStorage.setItem("xmChat",JSON.stringify(h.slice(-30)))}catch(e){}}
-function answer(q){var s=q.toLowerCase();if(/格式|word|pdf|源文件/.test(s))return KB[8].a;var svc=[["简历","简历制作 ¥20 起哦，一页版加 Word/PDF 都给你哒～"],["翻译","翻译 ¥20 起呀，按字数和语种核对后确认哦～"],["论文","论文辅导与排版 ¥25/3000字哦，做结构梳理、润色与排版，需自备初稿哦～"],["ppt","PPT制作 ¥30 起呀，封面内页统一风格哦～"],["平面","平面设计 ¥30 起哦，海报封面都可以哒～"],["cad","CAD制图 ¥60 起呀，交工程图加DXF源文件哦～"],["视频","视频制作 ¥60 起哦，时长风格先告诉我呀～"],["电路","电路/PCB制作 ¥80 起呀，先核对需求再确认哦～"],["网站","网站制作 ¥100 起哦，功能页数说清更准哒～"],["3d","3D建模 ¥100 起呀，先看参考图再确认哦～"],["unity","Unity制作 ¥120 起哦，交脚本和接入说明哒～"],["ue","UE制作 ¥150 起呀，交源码和说明哦～"]];if(/代写|降重|降ai|代考/.test(s))return KB[10].a;if(/多少钱|价格|收费|报价|费用/.test(s)){for(var n=0;n<svc.length;n++){if(s.indexOf(svc[n][0])>-1)return svc[n][1]+" 复杂需求先核对报价，你确认再付哦～"}}for(var i=0;i<KB.length;i++){for(var j=0;j<KB[i].k.length;j++){if(s.indexOf(KB[i].k[j])>-1)return KB[i].a}}return "唔，这个怕答不准哦～下单页填清需求，我核对报价；或换个说法/点快捷问题～"}
+function answer(q){var s=q.toLowerCase();if(/格式|word|pdf|源文件/.test(s))return KB[8].a;var svc=[["简历","简历制作 ¥20 起哦，一页版加 Word/PDF 都给你哒～"],["翻译","翻译 ¥20 起呀，按字数和语种核对后确认哦～"],["论文","论文辅导与排版 ¥25/3000字哦，做结构梳理、润色与排版，需自备初稿哦～"],["ppt","PPT制作 ¥30 起呀，封面内页统一风格哦～"],["平面","平面设计 ¥30 起哦，海报封面都可以哒～"],["cad","CAD制图 ¥60 起呀，交工程图加DXF源文件哦～"],["视频","视频制作 ¥60 起哦，时长风格先告诉我呀～"],["电路","电路/PCB制作 ¥80 起呀，先核对需求再确认哦～"],["网站","网站制作 ¥100 起哦，功能页数说清更准哒～"],["3d","3D建模 ¥100 起呀，先看参考图再确认哦～"],["unity","Unity制作 ¥120 起哦，交脚本和接入说明哒～"],["ue","UE制作 ¥150 起呀，交源码和说明哦～"]];if(/代写|降重|降ai|代考/.test(s))return KB[10].a;if(/多少钱|价格|收费|报价|费用/.test(s)){for(var n=0;n<svc.length;n++){if(s.indexOf(svc[n][0])>-1)return svc[n][1]+" 复杂需求先核对报价，你确认再付哦～"}}if(typeof FREE_WEEK!=="undefined"&&FREE_WEEK&&/价格|多少钱|收费|报价|费用|付款|支付|扫码|定金|尾款|支付宝|密钥|解锁|怎么下单|流程/.test(s))return "全部免费一星期至1月5日哦～全部服务和资料库¥0，不用认证不用付款不用密钥，下单直接制作，交付文件本页直接下载～";for(var i=0;i<KB.length;i++){for(var j=0;j<KB[i].k.length;j++){if(s.indexOf(KB[i].k[j])>-1)return KB[i].a}}return "唔，这个怕答不准哦～下单页填清需求，我核对报价；或换个说法/点快捷问题～"}
 
 /* xm-order-query-v1 客服真查订单 */
 function xmApi(){return (window.SHOP_CONFIG&&SHOP_CONFIG.API_BASE)||"https://thorough-victory-production.up.railway.app"}
@@ -704,7 +704,7 @@ function xmNext(o){var m={pending_clarify:"下一步：先问清要求再报价�
  pay_expired:"付款超时已关闭，别再付。需要就重新下单报价哦～",
  amount_mismatch:"金额不符待核对，先别再付，我核对流水后告诉你哦～",
  disputed:"争议处理中，有结果马上告诉你哦～"};
- return m[o.status]||"下一步看「我的订单」里的最新动态哦～"}
+ if(o.free_week||o.pay_status==="free_week"||Number(o.pay_amount)===0){if(o.status==="preview")return "下一步：免费单，本页点交付文件直接下载，不用付尾款不用密钥哦～";if(o.status==="accepted")return "下一步：已验收，免费单点交付文件直接下载哦～"} return m[o.status]||"下一步看「我的订单」里的最新动态哦～"}
 function xmFmtOrder(d,files){var o=d.order||d;var L=[];
  L.push("查到啦～");
  L.push("订单号："+o.order_id);
@@ -795,7 +795,7 @@ function download(fid,name,orderId){
     var bin=atob(x.d.data_base64),arr=new Uint8Array(bin.length);
     for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
     var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([arr],{type:x.d.mime||"application/octet-stream"}));
-    a.download=x.d.name||name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+    a.download=name||x.d.name||"交付文件";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
   });}
 function renderOrder(o,files,box){
   var div=document.createElement("article");div.className="sample";
@@ -822,7 +822,7 @@ function renderOrder(o,files,box){
   }else if(["deposit_paid","in_progress","revising"].indexOf(st)>-1){
     html+="<p class='hint'>制作中，预览和验收都在本页。</p><div class='pay-row'><label class='bk-file-btn'>补充资料文件<input type='file' class='upMat'></label></div>";
   }else if(st==="preview"){
-    html+="<p class='hint'>预览在上，满意确认，要改提修改。</p><div class='pay-row'>"
+    html+="<p class='hint'>"+(o.free_week||o.pay_status==="free_week"||Number(o.pay_amount)===0?"免费单：交付文件在上，点开直接下载，不用付尾款不用密钥；要改提修改。":"预览在上，满意确认，要改提修改。")+"</p><div class='pay-row'>"
       +"<button class='btn btn-p' type='button' data-act='accept'>确认验收</button>"
       +"<button class='btn btn-s' type='button' data-act='revise'>提修改</button></div>";
   }else if(st==="accepted"){
@@ -841,7 +841,7 @@ function renderOrder(o,files,box){
   (files||[]).forEach(function(f){
     var b=document.createElement("button");b.type="button";b.className="btn btn-s";
     b.textContent=({delivery:"交付文件",preview:"预览文件",material:"资料文件"}[f.kind]||"文件")+"："+f.name;
-    b.onclick=function(){download(f.file_id,f.name,o.order_id)};links.appendChild(b);});
+    b.onclick=function(){var _sn=String(o.subject||o.service_type||"").replace(/[\\/:*?"<>|]/g,"").trim();var _fn=f.name||"交付文件";if(_sn&&_fn.indexOf(_sn)<0)_fn=_sn+"-"+_fn;download(f.file_id,_fn,o.order_id)};links.appendChild(b);});
   var _up=div.querySelector(".upMat");if(_up)_up.onchange=function(){
     var file=this.files[0];this.value="";if(!file)return;
     msg.innerHTML="";var _t=document.createElement("span");_t.textContent="已选："+file.name+"（"+Math.max(1,Math.round(file.size/1024))+" KB），还没上传。";

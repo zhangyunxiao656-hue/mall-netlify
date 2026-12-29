@@ -1525,13 +1525,23 @@ function loadResources(){
    return '<article class="card" style="margin-top:12px"><b>'+esc(r.title)+'</b> <span class="badge">'+esc(r.cat)+'</span>'+
    (r.cost?(r.trial_free?'<span class="badge">免费期免费</span>':'<span class="badge">'+r.cost+'积分解锁</span>'):'<span class="badge">免费</span>')+
    '<p class="mut">'+esc(r.desc)+'</p><p class="mut">'+esc(r.subject||'')+' · '+esc(r.nickname)+' · ✓ '+esc(r.school)+' · 下载 '+r.downloads+' · 赞 '+r.likes+'</p>'+
-   '<button class="btn sm" data-res-dl="'+esc(r.resource_id)+'" type="button">'+(r.unlocked?'打开资料':'积分解锁')+'</button> '+
+   '<button class="btn sm" data-res-dl="'+esc(r.resource_id)+'" data-res-title="'+esc(r.title)+'" type="button">'+(r.unlocked?'下载资料':'积分解锁')+'</button> '+
    '<button class="btn ghost sm" data-res-like="'+esc(r.resource_id)+'" type="button">'+(r.liked?'已赞':'点赞')+'</button></article>'}).join('')
    :'<p class="mut">暂无资料,来分享第一份。</p>';
   $('resList').querySelectorAll('[data-res-dl]').forEach(function(b){b.onclick=function(){
-   if(needVerify($('resMsg')))return;
+   var _free=Date.now()<Date.parse('2027-01-05T08:32:53+08:00');
+   if(!_free&&needVerify($('resMsg')))return;
    api('POST','/api/forum/resources/'+encodeURIComponent(b.dataset.resDl)+'/download',{}).then(function(x){
-    if(x.ok)window.open(x.d.link,'_blank','noopener,noreferrer');else{$('resMsg').textContent=x.d.detail||'打不开';$('resMsg').className='msg err'}});}});
+    if(!x.ok){$('resMsg').textContent=x.d.detail||'打不开';$('resMsg').className='msg err';return}
+    var link=String(x.d.link||'');
+    if(link.indexOf('/resources/')===0)link=((window.SHOP_CONFIG&&SHOP_CONFIG.API_BASE)||'https://thorough-victory-production.up.railway.app').replace(/\/$/,'')+'/api/forum/resource-file/'+link.slice(11);
+    var title=(b.dataset.resTitle||'资料').replace(/[\\/:*?"<>|]/g,'');
+    fetch(link).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){
+     var a=document.createElement('a');a.href=URL.createObjectURL(bl);
+     a.download=title+(link.slice(-3)==='.md'?'.md':'');a.click();
+     setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+    }).catch(function(){window.open(link,'_blank','noopener,noreferrer')});
+   });}});
   $('resList').querySelectorAll('[data-res-like]').forEach(function(b){b.onclick=function(){
    if(needVerify($('resMsg')))return;
    api('POST','/api/forum/resources/'+encodeURIComponent(b.dataset.resLike)+'/like',{}).then(loadResources);}});
@@ -1645,4 +1655,4 @@ t.addEventListener("input",save);x.addEventListener("input",save);}catch(e){}
 var q=new URLSearchParams(location.search).get("post");
 if(q)setTimeout(function(){if(window.openThread)openThread(q)},600);})();
 </script>
-</body></html>
+<script>/* free-week-banner-a */(function(){if(Date.now()<Date.parse("2027-01-05T08:32:53+08:00")){var b=document.createElement("div");b.id="freeWeekBanner";b.style.cssText="position:sticky;top:0;z-index:999;background:#16a34a;color:#fff;text-align:center;padding:10px 12px;font-weight:700;font-size:15px";b.textContent="商城全部免费一星期 · 全部服务和资料库全免费 · 不用认证不用付款 · 至1月5日";document.body.prepend(b);}})();</script></body></html>
