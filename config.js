@@ -38,7 +38,7 @@
     var ms = method === "GET" ? 9000 : 16000;
     /* bk-ip-direct 2026-12-28: 认证探针/注册登录绕同源代理直连主API看真实IP,
        经Netlify/Eurobase代理只看到代理出口IP,校园网识别不出;主API失败才切备 */
-    if(path.indexOf("/api/forum/verify/")===0 || path.indexOf("/api/auth/")===0) return direct(path, init, method, ms + 6000);
+    if(path.indexOf("/api/forum/verify/")===0 || path.indexOf("/api/auth/")===0 || path.indexOf("/api/admin/")===0 || path==="/api/orders" || path.indexOf("/api/orders/")===0) return direct(path, init, method, ms + 6000);
     if(!ORIGIN) return direct(path, init, method, ms);
     return attempt(ORIGIN + path, init, method === "GET" ? 9000 : 14000).then(function(r){
       if(r.status === 404 || r.status === 405 || r.status === 501 || (r.status >= 502 && r.status <= 504)) return direct(path, init, method, ms);
