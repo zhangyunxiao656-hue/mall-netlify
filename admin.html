@@ -122,14 +122,14 @@ document.getElementById("dash").innerHTML=
 "<p>异常：待审 "+d.alerts.pending_verify+" · 举报 "+d.alerts.reports+" · 投诉 "+d.alerts.complaints+" · 冻结 "+d.alerts.frozen+" · 登录失败账号 "+d.alerts.login_fail_accounts+"</p>"+
 "<p class=hint>"+esc2(d.note)+"</p>";
 drawChart()}).catch(function(e){document.getElementById("dashMsg").textContent="加载失败："+e.message})});
-if(token||sessTok())document.getElementById("dashLoad").click();
+if((typeof token!=="undefined"&&token)||(typeof sessTok==="function"&&sessTok()))document.getElementById("dashLoad").click();
 </script>
 <script>
 var API=(window.SHOP_CONFIG&&SHOP_CONFIG.API_BASE||"").replace(/\/$/,"");
 var LABELS={pending_clarify:"待问清要求",quoted:"待付款",deposit_paid:"已付定金",in_progress:"制作中",preview:"待验收",revising:"修改中",accepted:"已验收",balance_paid:"已付尾款",unlocked:"已解锁交付",delivered:"已交付",cancelled:"已取消",refunded:"已退款"};
 var token=sessionStorage.getItem("bk-admin")||"",orders=[];
 function sessTok(){try{return localStorage.getItem("bk_token")||""}catch(e){return ""}}
-function authHeaders(extra){var hd=Object.assign({},extra||{});if(sessTok())hd.Authorization="Bearer "+sessTok();if(token)hd["X-Admin-Token"]=token;return hd}
+function authHeaders(extra){var hd=Object.assign({},extra||{});if(sessTok()){hd.Authorization="Bearer "+sessTok();hd["X-Session-Token"]=sessTok()}if(token)hd["X-Admin-Token"]=token;return hd}
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function call(method,path,body){
