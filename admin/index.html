@@ -244,7 +244,7 @@ $("revLoad").onclick=function(){
         (r.approved?"":"<div class='row' style='margin-top:8px'><button type='button'>通过展示</button></div>");
       var b=d.querySelector("button");
       if(b)b.onclick=function(){b.disabled=true;
-        call("POST","/api/admin/reviews/"+encodeURIComponent(r.review_id)+"/approve",{})
+        call("POST","/api/admin/reviews/"+encodeURIComponent(r.review_id)+"/approve",{}).then(function(){b.disabled=false});};
         .then(function(y){if(y.ok)$("revLoad").click();else{b.disabled=false;alert(y.d.detail||"审核失败")}})};
       $("revs").appendChild(d);});
   })};
@@ -287,7 +287,7 @@ $("fvLoad").onclick=function(){call("GET","/api/admin/forum/verifications").then
      im.style.maxWidth="100%";im.style.borderRadius="8px";box.innerHTML="";box.appendChild(im)}
     else box.textContent=y.d.detail||"凭证图打不开"});};
   d.querySelectorAll("[data-a]").forEach(function(b){b.onclick=function(){b.disabled=true;
-   call("POST","/api/admin/forum/verifications/"+encodeURIComponent(r.verify_id)+"/"+b.getAttribute("data-a"),{})
+   call("POST","/api/admin/forum/verifications/"+encodeURIComponent(r.verify_id)+"/"+b.getAttribute("data-a"),{}).then(function(){b.disabled=false});};});
    .then(function(y){if(y.ok)$("fvLoad").click();else{b.disabled=false;alert(y.d.detail||"审核失败")}})}});
   $("fvs").appendChild(d)});})};
 if(token)$("token").value=token;
